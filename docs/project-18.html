@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registration Form | Core HTML</title>
+<meta name="description" content="Project 18 of Core HTML: Registration Form. Browsers can check a lot before a form is sent, with no script: lengths, patterns, number ranges, dates, email and web a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 07 · Forms · Project 18 of 41</p>
+    <h1>Registration Form</h1>
+    <div class="tags">
+      <span class="tag">Intermediate</span>
+      <span class="chip" style="background:#fff">Input types</span>
+      <span class="chip" style="background:#fff">Validation attributes</span>
+      <span class="chip" style="background:#fff">pattern</span>
+      <span class="chip" style="background:#fff">min, max, step</span>
+      <span class="chip" style="background:#fff">:user-invalid</span>
+      <span class="chip" style="background:#fff">autocomplete</span>
+      <span class="chip" style="background:#fff">Topics 38 and 39</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>Browsers can check a lot before a form is sent, with no script: lengths, patterns, number ranges, dates, email and web addresses. This registration form uses each of those.</p>
+        <p>It also shows the one style rule that is easy to get wrong. Painting :invalid fields red marks every empty required field before anyone has typed. :user-invalid waits until the person has touched the field.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/07-forms/18-registration-form/index.html</span></div>
+          <iframe src="demo/18/index.html" title="Live preview of Registration Form" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/18/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-18.svg"><img src="flows/project-18.svg" alt="Flow of Project 18, Registration Form, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A bouncer at the door with a clear list: the right length, the right shape, in the right range. Nobody gets through with a wrong value, and everyone is told why.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>Constraint validation exposes validity states such as patternMismatch, rangeUnderflow and typeMismatch on every control.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>Rules live in attributes</b> (Input): required, minlength, pattern, min and max describe what a good value looks like. <span class="mono">validation attributes</span></li><li><b>The browser checks on submit</b> (Check): The first invalid field is focused and a message is shown. No script is needed. <span class="mono">checkValidity()</span></li><li><b>The right type does extra work</b> (Work): date, number, tel and url each add their own keyboard, picker and shape check. <span class="mono">type</span></li><li><b>Error styling waits for the person</b> (Work): :user-invalid colours the field only after they have touched it. <span class="mono">:user-invalid</span></li><li><b>Valid input reaches the echo page</b> (Result): Only values that pass every rule are sent. <span class="mono">pages/echo.html</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Registration Form<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span><span class="k">&gt;</span>
+    <span class="k">&lt;h1</span><span class="k">&gt;</span>Registration Form<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>Every rule here is checked by the browser before the form is sent. There is no password field on purpose: this form sends by GET, which puts values in the address bar, and passwords must never travel that way.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;form</span> action=<span class="n">"pages/echo.html"</span> method=<span class="n">"get"</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> class=<span class="n">"field"</span><span class="k">&gt;</span>
+        <span class="k">&lt;label</span> for=<span class="n">"username"</span><span class="k">&gt;</span>Username<span class="k">&lt;/label</span><span class="k">&gt;</span>
+        <span class="k">&lt;input</span> type=<span class="n">"text"</span> id=<span class="n">"username"</span> name=<span class="n">"username"</span> autocomplete=<span class="n">"username"</span> required minlength=<span class="n">"3"</span> maxlength=<span class="n">"16"</span> pattern=<span class="n">"[a-z0-9_]+"</span> aria-describedby=<span class="n">"username-hint"</span><span class="k">&gt;</span>
+        <span class="k">&lt;small</span> id=<span class="n">"username-hint"</span><span class="k">&gt;</span>3 to 16 characters: lowercase letters, digits and underscores.<span class="k">&lt;/small</span><span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> class=<span class="n">"field"</span><span class="k">&gt;</span>
+        <span class="k">&lt;label</span> for=<span class="n">"fullname"</span><span class="k">&gt;</span>Full name<span class="k">&lt;/label</span><span class="k">&gt;</span>
+        <span class="k">&lt;input</span> type=<span class="n">"text"</span> id=<span class="n">"fullname"</span> name=<span class="n">"fullname"</span> autocomplete=<span class="n">"name"</span> required<span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> class=<span class="n">"field"</span><span class="k">&gt;</span>
+        <span class="k">&lt;label</span> for=<span class="n">"birth"</span><span class="k">&gt;</span>Date of birth<span class="k">&lt;/label</span><span class="k">&gt;</span>
+        <span class="k">&lt;input</span> type=<span class="n">"date"</span> id=<span class="n">"birth"</span> name=<span class="n">"birth"</span> autocomplete=<span class="n">"bday"</span> min=<span class="n">"1900-01-01"</span> max=<span class="n">"2012-12-31"</span> required<span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> class=<span class="n">"field"</span><span class="k">&gt;</span>
+        <span class="k">&lt;label</span> for=<span class="n">"age"</span><span class="k">&gt;</span>Years of experience<span class="k">&lt;/label</span><span class="k">&gt;</span>
+        <span class="k">&lt;input</span> type=<span class="n">"number"</span> id=<span class="n">"age"</span> name=<span class="n">"years"</span> min=<span class="n">"0"</span> max=<span class="n">"60"</span> step=<span class="n">"1"</span> inputmode=<span class="n">"numeric"</span><span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> class=<span class="n">"field"</span><span class="k">&gt;</span>
+        <span class="k">&lt;label</span> for=<span class="n">"phone"</span><span class="k">&gt;</span>Phone (optional)<span class="k">&lt;/label</span><span class="k">&gt;</span>
+        <span class="k">&lt;input</span> type=<span class="n">"tel"</span> id=<span class="n">"phone"</span> name=<span class="n">"phone"</span> autocomplete=<span class="n">"tel"</span> pattern=<span class="n">"[0-9 +]{7,20}"</span><span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> class=<span class="n">"field"</span><span class="k">&gt;</span>
+        <span class="k">&lt;label</span> for=<span class="n">"site"</span><span class="k">&gt;</span>Website (optional)<span class="k">&lt;/label</span><span class="k">&gt;</span>
+        <span class="k">&lt;input</span> type=<span class="n">"url"</span> id=<span class="n">"site"</span> name=<span class="n">"website"</span> autocomplete=<span class="n">"url"</span> placeholder=<span class="n">"https://example.com"</span><span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> class=<span class="n">"field"</span><span class="k">&gt;</span>
+        <span class="k">&lt;label</span><span class="k">&gt;</span><span class="k">&lt;input</span> type=<span class="n">"checkbox"</span> name=<span class="n">"terms"</span> value=<span class="n">"accepted"</span> required<span class="k">&gt;</span> I accept the terms<span class="k">&lt;/label</span><span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;button</span> type=<span class="n">"submit"</span> class=<span class="n">"btn"</span><span class="k">&gt;</span>Register<span class="k">&lt;/button</span><span class="k">&gt;</span>
+    <span class="k">&lt;/form</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.5; }
+<span class="t">header</span> { padding: 1rem; background-color: <span class="n">#123524</span>; color: <span class="n">#ffffff</span>; }
+<span class="t">header h1</span> { margin: 0; }
+<span class="t">main</span> { max-width: 36rem; margin: 0 auto; padding: 1rem; }
+
+<span class="t">.field</span> { margin-bottom: 1rem; }
+<span class="t">label</span> { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+label:has(input[type="checkbox"]) { display: flex; gap: 0.5rem; align-items: center; font-weight: 400; }
+<span class="t">input[type="text"], input[type="date"], input[type="number"], input[type="tel"], input[type="url"]</span> {
+  <span class="k">width</span>: 100%;
+  <span class="k">font</span>: inherit;
+  <span class="k">padding</span>: 0.55rem 0.7rem;
+  <span class="k">border</span>: 2px solid <span class="n">#5f6b76</span>;
+  <span class="k">border-radius</span>: 6px;
+  <span class="k">background-color</span>: <span class="n">#ffffff</span>;
+  <span class="k">color</span>: <span class="n">#1a1a1a</span>;
+}
+<span class="t">small</span> { color: <span class="n">#4a5560</span>; }
+
+<span class="c">/* :user-invalid matches only after the person has interacted with the field.
+   Plain :invalid would paint every empty required field red before anyone typed. */</span>
+input:user-invalid { border-color: <span class="n">#b3261e</span>; background-color: <span class="n">#fdecea</span>; }
+input:user-valid:not([type="checkbox"]) { border-color: <span class="n">#1b6e3c</span>; }
+
+<span class="k">input</span>:focus-visible, .btn:focus-visible { outline: 3px solid <span class="n">#f5a300</span>; outline-offset: 2px; }
+<span class="t">.btn</span> {
+  <span class="k">font</span>: inherit; font-weight: 600; padding: 0.65rem 1.25rem;
+  <span class="k">background-color</span>: <span class="n">#0b5cad</span>; color: <span class="n">#ffffff</span>; border: 0; border-radius: 8px; cursor: pointer;
+}</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>required</td><td>The field must be filled. For a checkbox it must be ticked.</td></tr>
+<tr><td>minlength=&quot;3&quot; maxlength=&quot;16&quot;</td><td>Length limits. maxlength stops typing at the limit, and minlength is checked when sending.</td></tr>
+<tr><td>pattern=&quot;[a-z0-9_]+&quot;</td><td>A regular expression the whole value must match. Always say what it allows in visible text, because the default message is vague.</td></tr>
+<tr><td>type=&quot;date&quot; min max</td><td>A date picker. min and max bound it. Dates go in the form year-month-day, whatever the picker shows.</td></tr>
+<tr><td>type=&quot;number&quot; min max step</td><td>Numbers only, within a range, in steps. inputmode=&quot;numeric&quot; asks phones for the number pad.</td></tr>
+<tr><td>type=&quot;tel&quot;</td><td>A phone number. The browser does not check its shape, so add a pattern. This one allows digits, spaces and a plus sign, 7 to 20 characters. Browsers compile patterns in strict mode, so a bracket or a dash in a character class has to be escaped; a pattern that does not compile is ignored and logs an error.</td></tr>
+<tr><td>type=&quot;url&quot;</td><td>Must start with a scheme such as https. The placeholder shows an example, and it is not a label.</td></tr>
+<tr><td>autocomplete=&quot;username&quot; / &quot;bday&quot; / &quot;tel&quot;</td><td>Standard tokens that let the browser fill in the field.</td></tr>
+<tr><td>:user-invalid</td><td>Matches an invalid field after the person has changed it and left it. Use it for error styling instead of :invalid.</td></tr>
+<tr><td>No password field</td><td>GET forms put values in the address, the history and server logs. A password belongs in a POST over HTTPS, handled by a server. This course does not collect any real data.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/07-forms/18-registration-form/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Change the username limit to 4 to 12 characters in the attributes and in the hint text.<details class="hint"><summary>Hint</summary><p>Three places: minlength, maxlength and the sentence under the field.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Make the website field required, and try a value without https.<details class="hint"><summary>Hint</summary><p>The url type needs a scheme before the rest. Then reload to clear it.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add a &quot;Country&quot; text field with autocomplete=&quot;country-name&quot; and a label.<details class="hint"><summary>Hint</summary><p>Copy a field block. The token is on the HTML autocomplete list.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a postal code field that accepts exactly six digits, with a pattern and a visible rule.<details class="hint"><summary>Hint</summary><p>pattern=&quot;[0-9]{6}&quot;, and tell the reader what is expected.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Use the title attribute or a hint to explain a pattern failure. Why is a visible hint better than title?<details class="hint"><summary>Hint</summary><p>title appears only on hover, and not on touch screens.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Write the error message yourself, in plain words, when the username is wrong, using the Constraint Validation API. Keep it out of this project if you have not met JavaScript.<details class="hint"><summary>Hint</summary><p>setCustomValidity(&quot;...&quot;) on the input, and reset it to an empty string when the value is fine.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 1, 2 and 4 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>Two fields with the same name</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-duplicate-field-name.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;form</span> action=<span class="n">"#"</span><span class="k">&gt;</span>
+    <span class="k">&lt;label</span> for=<span class="n">"a"</span><span class="k">&gt;</span>First<span class="k">&lt;/label</span><span class="k">&gt;</span>
+    <span class="k">&lt;input</span> type=<span class="n">"text"</span> id=<span class="n">"a"</span> name=<span class="n">"n"</span><span class="k">&gt;</span>
+    <span class="k">&lt;label</span> for=<span class="n">"b"</span><span class="k">&gt;</span>Second<span class="k">&lt;/label</span><span class="k">&gt;</span>
+    <span class="k">&lt;input</span> type=<span class="n">"text"</span> id=<span class="n">"b"</span> name=<span class="n">"n"</span><span class="k">&gt;</span>
+    <span class="k">&lt;button</span> type=<span class="n">"submit"</span><span class="k">&gt;</span>Send<span class="k">&lt;/button</span><span class="k">&gt;</span>
+  <span class="k">&lt;/form</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>Both values are sent under one key, and the server usually sees only one of them. (Radios and checkbox groups share a name on purpose; text fields should not.)</p>
+        </div>
+        <div class="broken-item">
+          <h3>An autocomplete token that does not exist</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-wrong-autocomplete.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;form</span> action=<span class="n">"#"</span><span class="k">&gt;</span>
+    <span class="k">&lt;label</span> for=<span class="n">"a"</span><span class="k">&gt;</span>Name<span class="k">&lt;/label</span><span class="k">&gt;</span>
+    <span class="k">&lt;input</span> type=<span class="n">"text"</span> id=<span class="n">"a"</span> name=<span class="n">"a"</span> autocomplete=<span class="n">"nam"</span><span class="k">&gt;</span>
+    <span class="k">&lt;button</span> type=<span class="n">"submit"</span><span class="k">&gt;</span>Send<span class="k">&lt;/button</span><span class="k">&gt;</span>
+  <span class="k">&lt;/form</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>An unknown token is ignored, so the browser does not fill the field. The list of valid tokens is in the HTML standard.</p>
+        </div>
+        <div class="broken-item">
+          <h3>An attribute that the input type does not support</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-maxlength-on-checkbox.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;form</span> action=<span class="n">"#"</span><span class="k">&gt;</span>
+    <span class="k">&lt;label</span> for=<span class="n">"a"</span><span class="k">&gt;</span>Agree<span class="k">&lt;/label</span><span class="k">&gt;</span>
+    <span class="k">&lt;input</span> type=<span class="n">"checkbox"</span> id=<span class="n">"a"</span> name=<span class="n">"a"</span> maxlength=<span class="n">"3"</span><span class="k">&gt;</span>
+    <span class="k">&lt;button</span> type=<span class="n">"submit"</span><span class="k">&gt;</span>Send<span class="k">&lt;/button</span><span class="k">&gt;</span>
+  <span class="k">&lt;/form</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>maxlength applies to text-like inputs. On a checkbox it does nothing, which hints that the author expected something that will not happen.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">07-forms/18-registration-form</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-17.html"><span class="k2">Previous</span><span class="v">17 Contact Form</span></a>
+      <a class="navcard" href="project-19.html"><span class="k2">Next</span><span class="v">19 Survey Design</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

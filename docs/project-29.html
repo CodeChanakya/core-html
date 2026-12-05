@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanban Board | Core HTML</title>
+<meta name="description" content="Project 29 of Core HTML: Kanban Board. Drag and drop feels natural with a mouse and does not exist at all for a keyboard, a screen reader or a switch device. A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 10 · Web APIs · Project 29 of 41</p>
+    <h1>Kanban Board</h1>
+    <div class="tags">
+      <span class="tag">Intermediate</span>
+      <span class="chip" style="background:#fff">draggable</span>
+      <span class="chip" style="background:#fff">Drag events</span>
+      <span class="chip" style="background:#fff">dataTransfer</span>
+      <span class="chip" style="background:#fff">Keyboard alternative</span>
+      <span class="chip" style="background:#fff">Topic 51</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>Drag and drop feels natural with a mouse and does not exist at all for a keyboard, a screen reader or a switch device. A board that can only be dragged shuts those people out of the one thing it is for.</p>
+        <p>This kanban board has three columns and four cards. You can drag a card to any column, and every card also has arrow buttons that do the same thing, so the board works without a pointer. A live message says what moved.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/10-web-apis/29-kanban-board/index.html</span></div>
+          <iframe src="demo/29/index.html" title="Live preview of Kanban Board" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/29/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-29.svg"><img src="flows/project-29.svg" alt="Flow of Project 29, Kanban Board, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>Moving sticky notes on a wall: you can pick one up and place it, or ask a friend to move it for you, and either way the wall says where it went.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>The HTML drag and drop API is not supported by touch screens in every browser; pointer events or a library are the usual fix for touch. On a board people rely on, add the arrow buttons first and treat dragging as an extra.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>A card is picked up</b> (Input): dragstart records which card it is and how it may move. <span class="mono">dragstart, dataTransfer</span></li><li><b>A list is hovered</b> (Work): dragover must call preventDefault to accept the drop, and the list lights up. <span class="mono">dragover</span></li><li><b>The card is released</b> (Work): drop appends the card to the list it landed on. <span class="mono">drop, append</span></li><li><b>The same move works from the buttons</b> (Check): Arrows call the same move() function. One path, so no mismatch. <span class="mono">move()</span></li><li><b>Counts, arrows and a message</b> (Result): refresh() updates the numbers and the disabled arrows, and the live region says what moved. <span class="mono">refresh(), role=&quot;status&quot;</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Kanban Board<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+  <span class="k">&lt;script</span> src=<span class="n">"board.js"</span> defer<span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span><span class="k">&gt;</span>
+    <span class="k">&lt;h1</span><span class="k">&gt;</span>Kanban Board<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>Drag a card to another column, or use the arrow buttons on it.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;div</span> class=<span class="n">"board"</span><span class="k">&gt;</span>
+    <span class="k">&lt;section</span> class=<span class="n">"col"</span> aria-labelledby=<span class="n">"h-todo"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-todo"</span><span class="k">&gt;</span>To do <span class="k">&lt;span</span> class=<span class="n">"count"</span><span class="k">&gt;</span>2<span class="k">&lt;/span</span><span class="k">&gt;</span><span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;ul</span> class=<span class="n">"cards"</span> id=<span class="n">"todo"</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span> class=<span class="n">"card"</span> id=<span class="n">"c1"</span> draggable=<span class="n">"true"</span><span class="k">&gt;</span>
+          <span class="k">&lt;span</span> class=<span class="n">"title"</span><span class="k">&gt;</span>Write the intro<span class="k">&lt;/span</span><span class="k">&gt;</span>
+          <span class="k">&lt;span</span> class=<span class="n">"moves"</span><span class="k">&gt;</span>
+            <span class="k">&lt;button</span> type=<span class="n">"button"</span> data-dir=<span class="n">"-1"</span> aria-label=<span class="n">"Move Write the intro left"</span><span class="k">&gt;</span>&amp;larr;<span class="k">&lt;/button</span><span class="k">&gt;</span>
+            <span class="k">&lt;button</span> type=<span class="n">"button"</span> data-dir=<span class="n">"1"</span> aria-label=<span class="n">"Move Write the intro right"</span><span class="k">&gt;</span>&amp;rarr;<span class="k">&lt;/button</span><span class="k">&gt;</span>
+          <span class="k">&lt;/span</span><span class="k">&gt;</span>
+        <span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span> class=<span class="n">"card"</span> id=<span class="n">"c2"</span> draggable=<span class="n">"true"</span><span class="k">&gt;</span>
+          <span class="k">&lt;span</span> class=<span class="n">"title"</span><span class="k">&gt;</span>Add a footer<span class="k">&lt;/span</span><span class="k">&gt;</span>
+          <span class="k">&lt;span</span> class=<span class="n">"moves"</span><span class="k">&gt;</span>
+            <span class="k">&lt;button</span> type=<span class="n">"button"</span> data-dir=<span class="n">"-1"</span> aria-label=<span class="n">"Move Add a footer left"</span><span class="k">&gt;</span>&amp;larr;<span class="k">&lt;/button</span><span class="k">&gt;</span>
+            <span class="k">&lt;button</span> type=<span class="n">"button"</span> data-dir=<span class="n">"1"</span> aria-label=<span class="n">"Move Add a footer right"</span><span class="k">&gt;</span>&amp;rarr;<span class="k">&lt;/button</span><span class="k">&gt;</span>
+          <span class="k">&lt;/span</span><span class="k">&gt;</span>
+        <span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+    <span class="k">&lt;section</span> class=<span class="n">"col"</span> aria-labelledby=<span class="n">"h-doing"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-doing"</span><span class="k">&gt;</span>Doing <span class="k">&lt;span</span> class=<span class="n">"count"</span><span class="k">&gt;</span>1<span class="k">&lt;/span</span><span class="k">&gt;</span><span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;ul</span> class=<span class="n">"cards"</span> id=<span class="n">"doing"</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span> class=<span class="n">"card"</span> id=<span class="n">"c3"</span> draggable=<span class="n">"true"</span><span class="k">&gt;</span>
+          <span class="k">&lt;span</span> class=<span class="n">"title"</span><span class="k">&gt;</span>Style the page<span class="k">&lt;/span</span><span class="k">&gt;</span>
+          <span class="k">&lt;span</span> class=<span class="n">"moves"</span><span class="k">&gt;</span>
+            <span class="k">&lt;button</span> type=<span class="n">"button"</span> data-dir=<span class="n">"-1"</span> aria-label=<span class="n">"Move Style the page left"</span><span class="k">&gt;</span>&amp;larr;<span class="k">&lt;/button</span><span class="k">&gt;</span>
+            <span class="k">&lt;button</span> type=<span class="n">"button"</span> data-dir=<span class="n">"1"</span> aria-label=<span class="n">"Move Style the page right"</span><span class="k">&gt;</span>&amp;rarr;<span class="k">&lt;/button</span><span class="k">&gt;</span>
+          <span class="k">&lt;/span</span><span class="k">&gt;</span>
+        <span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+    <span class="k">&lt;section</span> class=<span class="n">"col"</span> aria-labelledby=<span class="n">"h-done"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-done"</span><span class="k">&gt;</span>Done <span class="k">&lt;span</span> class=<span class="n">"count"</span><span class="k">&gt;</span>1<span class="k">&lt;/span</span><span class="k">&gt;</span><span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;ul</span> class=<span class="n">"cards"</span> id=<span class="n">"done"</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span> class=<span class="n">"card"</span> id=<span class="n">"c4"</span> draggable=<span class="n">"true"</span><span class="k">&gt;</span>
+          <span class="k">&lt;span</span> class=<span class="n">"title"</span><span class="k">&gt;</span>Pick a title<span class="k">&lt;/span</span><span class="k">&gt;</span>
+          <span class="k">&lt;span</span> class=<span class="n">"moves"</span><span class="k">&gt;</span>
+            <span class="k">&lt;button</span> type=<span class="n">"button"</span> data-dir=<span class="n">"-1"</span> aria-label=<span class="n">"Move Pick a title left"</span><span class="k">&gt;</span>&amp;larr;<span class="k">&lt;/button</span><span class="k">&gt;</span>
+            <span class="k">&lt;button</span> type=<span class="n">"button"</span> data-dir=<span class="n">"1"</span> aria-label=<span class="n">"Move Pick a title right"</span><span class="k">&gt;</span>&amp;rarr;<span class="k">&lt;/button</span><span class="k">&gt;</span>
+          <span class="k">&lt;/span</span><span class="k">&gt;</span>
+        <span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+    <span class="k">&lt;/div</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span> id=<span class="n">"live"</span> role=<span class="n">"status"</span><span class="k">&gt;</span>Nothing moved yet.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.5; }
+<span class="t">header</span> { padding: 1rem; background-color: <span class="n">#37474f</span>; color: <span class="n">#ffffff</span>; }
+<span class="t">header h1</span> { margin: 0; }
+<span class="t">main</span> { max-width: 56rem; margin: 0 auto; padding: 1rem; }
+:focus-visible { outline: 3px solid <span class="n">#f5a300</span>; outline-offset: 2px; }
+
+<span class="t">.board</span> { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+<span class="t">.col</span> { background-color: <span class="n">#eceff1</span>; border-radius: 10px; padding: 0.75rem; }
+<span class="t">.col h2</span> { margin: 0 0 0.5rem; font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem; }
+<span class="t">.count</span> { background-color: <span class="n">#37474f</span>; color: <span class="n">#ffffff</span>; border-radius: 999px; padding: 0 0.6rem; font-size: 0.9rem; }
+
+<span class="t">.cards</span> { list-style: none; margin: 0; padding: 0.25rem; min-height: 5rem; border: 2px dashed transparent; border-radius: 8px; display: grid; gap: 0.5rem; align-content: start; }
+<span class="t">.cards.over</span> { border-color: <span class="n">#37474f</span>; background-color: <span class="n">#dde4e8</span>; }
+<span class="t">.card</span> { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.6rem 0.75rem; background-color: <span class="n">#ffffff</span>; border: 1px solid <span class="n">#b0bec5</span>; border-radius: 8px; cursor: grab; }
+<span class="t">.card.dragging</span> { opacity: 0.4; }
+<span class="t">.moves</span> { display: flex; gap: 0.25rem; }
+<span class="t">.moves button</span> { font: inherit; min-width: 2.25rem; padding: 0.2rem 0.4rem; background-color: <span class="n">#ffffff</span>; color: <span class="n">#1a1a1a</span>; border: 2px solid <span class="n">#37474f</span>; border-radius: 6px; cursor: pointer; }
+.moves button:disabled { border-color: <span class="n">#c4ccd4</span>; color: <span class="n">#6b7681</span>; cursor: not-allowed; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>draggable=&quot;true&quot;</td><td>Makes an element draggable. Links and images already are; everything else needs this attribute.</td></tr>
+<tr><td>dragstart</td><td>Fires when the drag begins. The script remembers which card it is and calls setData so the browser has something to carry.</td></tr>
+<tr><td>dragover and preventDefault()</td><td>Fires continuously over a possible target. Calling preventDefault tells the browser &quot;yes, you may drop here&quot;. Without it, drop never fires.</td></tr>
+<tr><td>drop</td><td>Fires on the target when the mouse is released. The script moves the card with list.append(card).</td></tr>
+<tr><td>dragend</td><td>Fires on the dragged card whatever happens, so it is the place to undo the dragging style.</td></tr>
+<tr><td>effectAllowed = &quot;move&quot;</td><td>Shows a move cursor, not a copy cursor.</td></tr>
+<tr><td>The arrow buttons</td><td>The keyboard alternative. They call the same move() function, so there is only one place where cards change column.</td></tr>
+<tr><td>aria-label on each button</td><td>Each arrow is named for its card, so a screen reader says &quot;Move Add a footer right&quot;, not just &quot;right arrow&quot;.</td></tr>
+<tr><td>disabled at the ends</td><td>The left button on the first column and the right button on the last are switched off, so nothing offers a move that cannot happen.</td></tr>
+<tr><td>role=&quot;status&quot;</td><td>A live message: &quot;Moved Add a footer to Doing.&quot; A drag leaves no other sign for a screen reader user.</td></tr>
+<tr><td>list.closest(&quot;.col&quot;)</td><td>Walks up from the list to its column, so the script finds the heading and the count without using ids.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/10-web-apis/29-kanban-board/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Drag a card, and while you are dragging, notice what the page does. Which CSS makes that happen?<details class="hint"><summary>Hint</summary><p>The dragging class on the card makes it faded. The over class on the list shows where you can drop.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add a fifth card to the To do column. Do the counts and the buttons need any code change?<details class="hint"><summary>Hint</summary><p>Copy a li. refresh() runs on load and after each move, so the count and the arrows are right with no change.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Change the background of the columns to something that suits your own palette.<details class="hint"><summary>Hint</summary><p>It is the .col rule. Check the card text is still easy to read.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a fourth column called Review between Doing and Done.<details class="hint"><summary>Hint</summary><p>Copy a section and give the list a new id. The script finds every .cards list on its own.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Drop the card before the one you drop it on, instead of always at the end.<details class="hint"><summary>Hint</summary><p>In drop, find the card under the pointer with event.target.closest(&quot;.card&quot;) and use list.insertBefore.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Save the board in localStorage so cards stay where you put them after a reload. You will meet storage in the next-but-two project.<details class="hint"><summary>Hint</summary><p>Save an object that maps each card id to its list id, and restore it on load with list.append.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 2, 3 and 4 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A draggable attribute with the wrong value</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-draggable-typo.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;ul</span><span class="k">&gt;</span>
+    <span class="k">&lt;li</span> draggable=<span class="n">"yes"</span><span class="k">&gt;</span>Write the intro<span class="k">&lt;/li</span><span class="k">&gt;</span>
+  <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>draggable accepts true, false or auto. &quot;yes&quot; is ignored, so the card cannot be dragged and nothing says why.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A card button with no type</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-button-without-type.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;ul</span><span class="k">&gt;</span>
+    <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;button</span> aria-label=<span class="n">"Move right"</span><span class="k">&gt;</span>&amp;rarr;<span class="k">&lt;/button</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+  <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>Inside a form it would submit the form. Always type=&quot;button&quot; for buttons that only run a script.</p>
+        </div>
+        <div class="broken-item">
+          <h3>An arrow button with no accessible name</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-icon-button-without-name.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;button</span> type=<span class="n">"button"</span><span class="k">&gt;</span><span class="k">&lt;/button</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>A button with no text and no aria-label has no name at all. A screen reader says only &quot;button&quot;. The arrows on this board all carry a label for that reason.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">10-web-apis/29-kanban-board</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-28.html"><span class="k2">Previous</span><span class="v">28 Where Am I</span></a>
+      <a class="navcard" href="project-30.html"><span class="k2">Next</span><span class="v">30 Popover Help</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey Design | Core HTML</title>
+<meta name="description" content="Project 19 of Core HTML: Survey Design. A survey is a form where the design of the question is the whole job. The browser can help in three ways: group the opti">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 07 · Forms · Project 19 of 41</p>
+    <h1>Survey Design</h1>
+    <div class="tags">
+      <span class="tag">Intermediate</span>
+      <span class="chip" style="background:#fff">fieldset and legend</span>
+      <span class="chip" style="background:#fff">Radios</span>
+      <span class="chip" style="background:#fff">Checkbox groups</span>
+      <span class="chip" style="background:#fff">optgroup</span>
+      <span class="chip" style="background:#fff">range</span>
+      <span class="chip" style="background:#fff">datalist</span>
+      <span class="chip" style="background:#fff">Topic 40</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>A survey is a form where the design of the question is the whole job. The browser can help in three ways: group the options so they belong to their question, make the choices easy to hit, and offer the right control for the kind of answer.</p>
+        <p>Radios (pick exactly one) and checkboxes (pick any) are grouped in a fieldset, and the legend is the question. Without that grouping, a screen reader reads &quot;Forms&quot; with no hint what it belongs to. The page also has a menu with groups, a 0 to 10 slider and a text field with suggestions.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/07-forms/19-survey-design/index.html</span></div>
+          <iframe src="demo/19/index.html" title="Live preview of Survey Design" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/19/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-19.svg"><img src="flows/project-19.svg" alt="Flow of Project 19, Survey Design, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A multiple-choice exam paper: each question is printed once, with its options underneath. Without the question above them, the options mean nothing.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>fieldset exposes a group role, and the legend names it. Screen readers repeat the legend as the reader moves through the options, which is why the question belongs there and not in a paragraph above.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>A fieldset groups one question</b> (Input): The legend states the question, and the controls under it are its answers. <span class="mono">fieldset, legend</span></li><li><b>Radios share a name</b> (Work): Only one radio in a group can be chosen. Checkboxes share a name too, and each is sent separately. <span class="mono">name</span></li><li><b>Pick the control for the answer</b> (Work): A menu for long lists, a slider for a scale, a datalist for suggestions. <span class="mono">select, range, datalist</span></li><li><b>Each option is easy to hit</b> (Check): Wrapping the input in its label turns the whole line into a click target. <span class="mono">label</span></li><li><b>Answers arrive as name and value pairs</b> (Result): Checkboxes with one name arrive as repeated keys. <span class="mono">pages/echo.html</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Survey Design<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span><span class="k">&gt;</span>
+    <span class="k">&lt;h1</span><span class="k">&gt;</span>Survey Design<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>A short survey about this course. Related controls sit in a fieldset with a legend, so the question is read out with every option.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;form</span> action=<span class="n">"pages/echo.html"</span> method=<span class="n">"get"</span><span class="k">&gt;</span>
+      <span class="k">&lt;fieldset</span><span class="k">&gt;</span>
+        <span class="k">&lt;legend</span><span class="k">&gt;</span>How satisfied are you with the course so far?<span class="k">&lt;/legend</span><span class="k">&gt;</span>
+        <span class="k">&lt;div</span> class=<span class="n">"choices"</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span><span class="k">&gt;</span><span class="k">&lt;input</span> type=<span class="n">"radio"</span> name=<span class="n">"satisfaction"</span> id=<span class="n">"sat-1"</span> value=<span class="n">"1"</span><span class="k">&gt;</span> 1 Not at all<span class="k">&lt;/label</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span><span class="k">&gt;</span><span class="k">&lt;input</span> type=<span class="n">"radio"</span> name=<span class="n">"satisfaction"</span> id=<span class="n">"sat-2"</span> value=<span class="n">"2"</span><span class="k">&gt;</span> 2<span class="k">&lt;/label</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span><span class="k">&gt;</span><span class="k">&lt;input</span> type=<span class="n">"radio"</span> name=<span class="n">"satisfaction"</span> id=<span class="n">"sat-3"</span> value=<span class="n">"3"</span><span class="k">&gt;</span> 3<span class="k">&lt;/label</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span><span class="k">&gt;</span><span class="k">&lt;input</span> type=<span class="n">"radio"</span> name=<span class="n">"satisfaction"</span> id=<span class="n">"sat-4"</span> value=<span class="n">"4"</span><span class="k">&gt;</span> 4<span class="k">&lt;/label</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span><span class="k">&gt;</span><span class="k">&lt;input</span> type=<span class="n">"radio"</span> name=<span class="n">"satisfaction"</span> id=<span class="n">"sat-5"</span> value=<span class="n">"5"</span><span class="k">&gt;</span> 5 Very<span class="k">&lt;/label</span><span class="k">&gt;</span>
+        <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;/fieldset</span><span class="k">&gt;</span>
+
+      <span class="k">&lt;fieldset</span><span class="k">&gt;</span>
+        <span class="k">&lt;legend</span><span class="k">&gt;</span>Which topics did you use? Pick any.<span class="k">&lt;/legend</span><span class="k">&gt;</span>
+        <span class="k">&lt;div</span> class=<span class="n">"choices"</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span><span class="k">&gt;</span><span class="k">&lt;input</span> type=<span class="n">"checkbox"</span> name=<span class="n">"topics"</span> id=<span class="n">"topic-html"</span> value=<span class="n">"html"</span><span class="k">&gt;</span> HTML basics<span class="k">&lt;/label</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span><span class="k">&gt;</span><span class="k">&lt;input</span> type=<span class="n">"checkbox"</span> name=<span class="n">"topics"</span> id=<span class="n">"topic-forms"</span> value=<span class="n">"forms"</span><span class="k">&gt;</span> Forms<span class="k">&lt;/label</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span><span class="k">&gt;</span><span class="k">&lt;input</span> type=<span class="n">"checkbox"</span> name=<span class="n">"topics"</span> id=<span class="n">"topic-a11y"</span> value=<span class="n">"a11y"</span><span class="k">&gt;</span> Accessibility<span class="k">&lt;/label</span><span class="k">&gt;</span>
+        <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;/fieldset</span><span class="k">&gt;</span>
+
+      <span class="k">&lt;fieldset</span><span class="k">&gt;</span>
+        <span class="k">&lt;legend</span><span class="k">&gt;</span>More about you<span class="k">&lt;/legend</span><span class="k">&gt;</span>
+        <span class="k">&lt;div</span> class=<span class="n">"field"</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span> for=<span class="n">"role"</span><span class="k">&gt;</span>Your role<span class="k">&lt;/label</span><span class="k">&gt;</span>
+          <span class="k">&lt;select</span> id=<span class="n">"role"</span> name=<span class="n">"role"</span><span class="k">&gt;</span>
+            <span class="k">&lt;optgroup</span> label=<span class="n">"Building"</span><span class="k">&gt;</span>
+              <span class="k">&lt;option</span> value=<span class="n">"dev"</span><span class="k">&gt;</span>Developer<span class="k">&lt;/option</span><span class="k">&gt;</span>
+              <span class="k">&lt;option</span> value=<span class="n">"design"</span><span class="k">&gt;</span>Designer<span class="k">&lt;/option</span><span class="k">&gt;</span>
+            <span class="k">&lt;/optgroup</span><span class="k">&gt;</span>
+            <span class="k">&lt;optgroup</span> label=<span class="n">"Running"</span><span class="k">&gt;</span>
+              <span class="k">&lt;option</span> value=<span class="n">"ops"</span><span class="k">&gt;</span>Operations<span class="k">&lt;/option</span><span class="k">&gt;</span>
+              <span class="k">&lt;option</span> value=<span class="n">"support"</span><span class="k">&gt;</span>Support<span class="k">&lt;/option</span><span class="k">&gt;</span>
+            <span class="k">&lt;/optgroup</span><span class="k">&gt;</span>
+          <span class="k">&lt;/select</span><span class="k">&gt;</span>
+        <span class="k">&lt;/div</span><span class="k">&gt;</span>
+        <span class="k">&lt;div</span> class=<span class="n">"field"</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span> for=<span class="n">"rec"</span><span class="k">&gt;</span>How likely are you to recommend it, from 0 to 10?<span class="k">&lt;/label</span><span class="k">&gt;</span>
+          <span class="k">&lt;input</span> type=<span class="n">"range"</span> id=<span class="n">"rec"</span> name=<span class="n">"recommend"</span> min=<span class="n">"0"</span> max=<span class="n">"10"</span> step=<span class="n">"1"</span> value=<span class="n">"5"</span><span class="k">&gt;</span>
+        <span class="k">&lt;/div</span><span class="k">&gt;</span>
+        <span class="k">&lt;div</span> class=<span class="n">"field"</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span> for=<span class="n">"editor"</span><span class="k">&gt;</span>Favourite editor<span class="k">&lt;/label</span><span class="k">&gt;</span>
+          <span class="k">&lt;input</span> type=<span class="n">"text"</span> id=<span class="n">"editor"</span> name=<span class="n">"editor"</span> list=<span class="n">"editors"</span> autocomplete=<span class="n">"off"</span><span class="k">&gt;</span>
+          <span class="k">&lt;datalist</span> id=<span class="n">"editors"</span><span class="k">&gt;</span>
+            <span class="k">&lt;option</span> value=<span class="n">"VS Code"</span><span class="k">&gt;</span><span class="k">&lt;/option</span><span class="k">&gt;</span>
+            <span class="k">&lt;option</span> value=<span class="n">"Vim"</span><span class="k">&gt;</span><span class="k">&lt;/option</span><span class="k">&gt;</span>
+            <span class="k">&lt;option</span> value=<span class="n">"Sublime Text"</span><span class="k">&gt;</span><span class="k">&lt;/option</span><span class="k">&gt;</span>
+          <span class="k">&lt;/datalist</span><span class="k">&gt;</span>
+        <span class="k">&lt;/div</span><span class="k">&gt;</span>
+        <span class="k">&lt;div</span> class=<span class="n">"field"</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span> for=<span class="n">"comment"</span><span class="k">&gt;</span>Anything else?<span class="k">&lt;/label</span><span class="k">&gt;</span>
+          <span class="k">&lt;textarea</span> id=<span class="n">"comment"</span> name=<span class="n">"comment"</span> rows=<span class="n">"3"</span><span class="k">&gt;</span><span class="k">&lt;/textarea</span><span class="k">&gt;</span>
+        <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;/fieldset</span><span class="k">&gt;</span>
+      <span class="k">&lt;button</span> type=<span class="n">"submit"</span> class=<span class="n">"btn"</span><span class="k">&gt;</span>Send answers<span class="k">&lt;/button</span><span class="k">&gt;</span>
+    <span class="k">&lt;/form</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.5; }
+<span class="t">header</span> { padding: 1rem; background-color: <span class="n">#123524</span>; color: <span class="n">#ffffff</span>; }
+<span class="t">header h1</span> { margin: 0; }
+<span class="t">main</span> { max-width: 36rem; margin: 0 auto; padding: 1rem; }
+
+<span class="t">fieldset</span> { margin: 0 0 1.25rem; padding: 0.75rem 1rem 1rem; border: 2px solid <span class="n">#8a97a3</span>; border-radius: 10px; }
+<span class="t">legend</span> { font-weight: 700; padding: 0 0.5rem; color: <span class="n">#123524</span>; }
+
+<span class="t">.choices</span> { display: flex; flex-direction: column; gap: 0.25rem; }
+<span class="t">.choices label</span> { display: flex; gap: 0.5rem; align-items: center; font-weight: 400; }
+<span class="t">.field</span> { margin-bottom: 1rem; }
+<span class="t">.field label</span> { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+<span class="t">select, input[type="text"], textarea</span> {
+  <span class="k">width</span>: 100%; font: inherit; padding: 0.55rem 0.7rem;
+  <span class="k">border</span>: 2px solid <span class="n">#5f6b76</span>; border-radius: 6px; background-color: <span class="n">#ffffff</span>; color: <span class="n">#1a1a1a</span>;
+}
+<span class="t">input[type="range"]</span> { width: 100%; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-visible { outline: 3px solid <span class="n">#f5a300</span>; outline-offset: 2px; }
+<span class="t">.btn</span> {
+  <span class="k">font</span>: inherit; font-weight: 600; padding: 0.65rem 1.25rem;
+  <span class="k">background-color</span>: <span class="n">#0b5cad</span>; color: <span class="n">#ffffff</span>; border: 0; border-radius: 8px; cursor: pointer;
+}</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;fieldset&gt; and &lt;legend&gt;</td><td>The fieldset groups related controls. The legend is its caption, and it must be the first child. A screen reader reads the legend with each option inside.</td></tr>
+<tr><td>type=&quot;radio&quot; name=&quot;satisfaction&quot;</td><td>Radios that share a name form one group, and only one can be chosen. The value is what is sent for the selected one.</td></tr>
+<tr><td>&lt;label&gt;&lt;input type=&quot;radio&quot;&gt; text&lt;/label&gt;</td><td>The label wraps the input, so the whole text is clickable. Targets should be at least 24 pixels tall, and a row of text with padding is easier to hit than a bare circle.</td></tr>
+<tr><td>type=&quot;checkbox&quot; name=&quot;topics&quot;</td><td>Several checkboxes may share a name. Each ticked one is sent as its own name and value pair.</td></tr>
+<tr><td>&lt;optgroup label=&quot;...&quot;&gt;</td><td>Groups options in a menu under a heading. The heading cannot be chosen.</td></tr>
+<tr><td>type=&quot;range&quot; min max step value</td><td>A slider. It always has a value, so it is not &quot;not answered&quot;: the default of 5 is sent even if nobody touched it. Use it only when a middle default is meaningful.</td></tr>
+<tr><td>&lt;datalist id=&quot;editors&quot;&gt; and list=&quot;editors&quot;</td><td>Suggestions for a text field. The person can still type anything else.</td></tr>
+<tr><td>A required radio group</td><td>Putting required on any radio in a group makes the whole group required. This survey leaves it off so every question is optional.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/07-forms/19-survey-design/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Add a fourth topic checkbox, &quot;Layout&quot;, and check that it is sent when ticked.<details class="hint"><summary>Hint</summary><p>Copy a checkbox label. Give it its own id and value.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add a sixth satisfaction option, 0, and say whether it makes sense for this question.<details class="hint"><summary>Hint</summary><p>Scales often need an anchor on each end. Be consistent about what 1 and 5 mean.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Make the satisfaction question required, and test submitting without a choice.<details class="hint"><summary>Hint</summary><p>required on one radio of the group is enough.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Pre-select option 3 in the satisfaction group. Is that a good default? Why or why not?<details class="hint"><summary>Hint</summary><p>The checked attribute. A default nudges the answers, so think about whether you want that.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a fourth fieldset for contact preferences with two radios: email and phone.<details class="hint"><summary>Hint</summary><p>Every fieldset needs a legend as its first child.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Replace the 0 to 10 slider with 11 radios. Compare how each works with a keyboard and a screen reader, and decide which you would ship.<details class="hint"><summary>Hint</summary><p>A slider supports arrow keys and announces its value. Eleven radios are slower to scan but make &quot;no answer&quot; possible.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 1, 3 and 4 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A legend after the controls</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-legend-not-first.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;form</span> action=<span class="n">"#"</span><span class="k">&gt;</span>
+    <span class="k">&lt;fieldset</span><span class="k">&gt;</span>
+      <span class="k">&lt;label</span><span class="k">&gt;</span><span class="k">&lt;input</span> type=<span class="n">"radio"</span> name=<span class="n">"a"</span> value=<span class="n">"1"</span><span class="k">&gt;</span> One<span class="k">&lt;/label</span><span class="k">&gt;</span>
+      <span class="k">&lt;legend</span><span class="k">&gt;</span>Pick one<span class="k">&lt;/legend</span><span class="k">&gt;</span>
+    <span class="k">&lt;/fieldset</span><span class="k">&gt;</span>
+    <span class="k">&lt;button</span> type=<span class="n">"submit"</span><span class="k">&gt;</span>Send<span class="k">&lt;/button</span><span class="k">&gt;</span>
+  <span class="k">&lt;/form</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>legend must come first. Browsers move it, but assistive tools may not read the group name with the options.</p>
+        </div>
+        <div class="broken-item">
+          <h3>An input type that does not exist</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-bad-input-type.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;form</span> action=<span class="n">"#"</span><span class="k">&gt;</span>
+    <span class="k">&lt;label</span> for=<span class="n">"a"</span><span class="k">&gt;</span>Pick<span class="k">&lt;/label</span><span class="k">&gt;</span>
+    <span class="k">&lt;input</span> type=<span class="n">"radiobutton"</span> id=<span class="n">"a"</span> name=<span class="n">"a"</span><span class="k">&gt;</span>
+    <span class="k">&lt;button</span> type=<span class="n">"submit"</span><span class="k">&gt;</span>Send<span class="k">&lt;/button</span><span class="k">&gt;</span>
+  <span class="k">&lt;/form</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>An unknown type falls back to text. The author sees a text box where a radio button was meant.</p>
+        </div>
+        <div class="broken-item">
+          <h3>The same id on two options</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-duplicate-id.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;form</span> action=<span class="n">"#"</span><span class="k">&gt;</span>
+    <span class="k">&lt;label</span> for=<span class="n">"a"</span><span class="k">&gt;</span>One<span class="k">&lt;/label</span><span class="k">&gt;</span><span class="k">&lt;input</span> type=<span class="n">"radio"</span> id=<span class="n">"a"</span> name=<span class="n">"n"</span> value=<span class="n">"1"</span><span class="k">&gt;</span>
+    <span class="k">&lt;label</span> for=<span class="n">"a"</span><span class="k">&gt;</span>Two<span class="k">&lt;/label</span><span class="k">&gt;</span><span class="k">&lt;input</span> type=<span class="n">"radio"</span> id=<span class="n">"a"</span> name=<span class="n">"n"</span> value=<span class="n">"2"</span><span class="k">&gt;</span>
+    <span class="k">&lt;button</span> type=<span class="n">"submit"</span><span class="k">&gt;</span>Send<span class="k">&lt;/button</span><span class="k">&gt;</span>
+  <span class="k">&lt;/form</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>Both labels point at the first input. Clicking &quot;Two&quot; selects &quot;One&quot;, which is the most common copy-and-paste mistake in forms.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">07-forms/19-survey-design</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-18.html"><span class="k2">Previous</span><span class="v">18 Registration Form</span></a>
+      <a class="navcard" href="project-20.html"><span class="k2">Next</span><span class="v">20 Podcast Page</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

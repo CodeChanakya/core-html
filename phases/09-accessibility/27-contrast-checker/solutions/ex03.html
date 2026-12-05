@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contrast Checker</title>
+  <link rel="stylesheet" href="ex03.css">
+  <script src="../contrast.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Contrast Checker</h1>
+  </header>
+  <main>
+    <p>Enter a text color and a background color. The page works out the contrast ratio and says which WCAG levels it meets.</p>
+
+    <section aria-labelledby="h-colors">
+      <h2 id="h-colors">Colors</h2>
+      <div class="pair">
+        <div class="field">
+          <label for="fg-text">Text color</label>
+          <input type="text" id="fg-text" value="#1a1a1a" autocomplete="off" spellcheck="false" aria-describedby="error">
+          <input type="color" id="fg-pick" value="#1a1a1a" aria-label="Text color picker">
+        </div>
+        <div class="field">
+          <label for="bg-text">Background color</label>
+          <input type="text" id="bg-text" value="#ffffff" autocomplete="off" spellcheck="false" aria-describedby="error">
+          <input type="color" id="bg-pick" value="#ffffff" aria-label="Background color picker">
+        </div>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+      <p class="presets">
+        Try:
+        <button type="button" class="preset" data-fg="#767676" data-bg="#ffffff">Gray on white</button>
+        <button type="button" class="preset" data-fg="#ffffff" data-bg="#0b4f9c">White on blue</button>
+        <button type="button" class="preset" data-fg="#aaaaaa" data-bg="#ffffff">Pale gray on white</button>
+      </p>
+    </section>
+
+    <section aria-labelledby="h-result">
+      <h2 id="h-result">Result</h2>
+      <p class="big">Contrast ratio: <output id="ratio" for="fg-text bg-text">17.40:1</output></p>
+      <table>
+        <caption>WCAG 2 levels</caption>
+        <thead>
+          <tr><th scope="col">Level</th><th scope="col">Needs</th><th scope="col">Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">AA, normal text</th><td>4.5 to 1</td><td data-test="4.5">Pass</td></tr>
+          <tr><th scope="row">AA, large text and interface parts</th><td>3 to 1</td><td data-test="3">Pass</td></tr>
+          <tr><th scope="row">AAA, normal text</th><td>7 to 1</td><td data-test="7">Pass</td></tr>
+        </tbody>
+      </table>
+      <p>The result says Pass or Fail in words, never by color alone.</p>
+    </section>
+
+    <section aria-labelledby="h-preview">
+      <h2 id="h-preview">Preview</h2>
+      <p id="preview" class="preview">The quick brown fox jumps over the lazy dog.</p>
+    </section>
+  </main>
+</body>
+</html>

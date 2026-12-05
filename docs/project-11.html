@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button Kit | Core HTML</title>
+<meta name="description" content="Project 11 of Core HTML: Button Kit. A button looks simple, and it is where many pages go wrong. The rule is short: a button does something on this page, a l">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 06 · Structure and layout · Project 11 of 41</p>
+    <h1>Button Kit</h1>
+    <div class="tags">
+      <span class="tag">Beginner</span>
+      <span class="chip" style="background:#fff">button and its types</span>
+      <span class="chip" style="background:#fff">Button or link?</span>
+      <span class="chip" style="background:#fff">States: hover, focus, disabled</span>
+      <span class="chip" style="background:#fff">aria-label</span>
+      <span class="chip" style="background:#fff">Topic 28</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>A button looks simple, and it is where many pages go wrong. The rule is short: a button does something on this page, a link goes to another place. Styling a div to look like a button loses the keyboard support and the screen reader role that button gives you for free.</p>
+        <p>This kit has the usual variants and states, one class that works for both a button and a link, and the three things every button needs: a type, a visible name, and a visible focus ring.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/06-structure-and-layout/11-button-kit/index.html</span></div>
+          <iframe src="demo/11/index.html" title="Live preview of Button Kit" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/11/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-11.svg"><img src="flows/project-11.svg" alt="Flow of Project 11, Button Kit, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A set of light switches: each one does a job, shows when it is on or off, and has a clear mark when you reach for it with the keyboard.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>button has implicit ARIA role button, activates on Space and Enter, and takes part in forms. A div with role=button needs all of that added by hand.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>Choose button or link</b> (Input): A control that does something here is a button. One that goes somewhere is a link. <span class="mono">button, a</span></li><li><b>Give it a type and a name</b> (Check): type=&quot;button&quot; prevents surprise submits, and an icon-only button gets an aria-label. <span class="mono">type, aria-label</span></li><li><b>One class for every look</b> (Work): The .btn class works on both elements, with variant classes for color. <span class="mono">.btn</span></li><li><b>States change the look</b> (Work): hover, focus-visible, active and disabled each have a rule, so every state is visible. <span class="mono">:hover, :focus-visible</span></li><li><b>A kit anyone can use</b> (Result): Works with a mouse, a keyboard and a screen reader. <span class="mono">browser window</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Button Kit<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Button Kit<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>Buttons do things; links go places. Tab through this page and watch the focus ring move.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Variants<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span> class=<span class="n">"row"</span><span class="k">&gt;</span>
+    <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn primary"</span><span class="k">&gt;</span>Primary<span class="k">&lt;/button</span><span class="k">&gt;</span>
+    <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn secondary"</span><span class="k">&gt;</span>Secondary<span class="k">&lt;/button</span><span class="k">&gt;</span>
+    <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn danger"</span><span class="k">&gt;</span>Delete<span class="k">&lt;/button</span><span class="k">&gt;</span>
+    <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn primary"</span> disabled<span class="k">&gt;</span>Disabled<span class="k">&lt;/button</span><span class="k">&gt;</span>
+  <span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>A link that looks like a button<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span><span class="k">&lt;a</span> class=<span class="n">"btn primary"</span> href=<span class="n">"#top"</span><span class="k">&gt;</span>Go to the top<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Buttons that need a name<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span> class=<span class="n">"row"</span><span class="k">&gt;</span>
+    <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn secondary icon"</span> aria-label=<span class="n">"Close"</span><span class="k">&gt;</span>&amp;times;<span class="k">&lt;/button</span><span class="k">&gt;</span>
+    <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn secondary"</span> aria-pressed=<span class="n">"false"</span><span class="k">&gt;</span>Mute<span class="k">&lt;/button</span><span class="k">&gt;</span>
+    <span class="k">&lt;button</span> type=<span class="n">"reset"</span> class=<span class="n">"btn secondary"</span><span class="k">&gt;</span>Reset<span class="k">&lt;/button</span><span class="k">&gt;</span>
+  <span class="k">&lt;/p</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">body</span> {
+  <span class="k">font-family</span>: system-ui, sans-serif;
+  <span class="k">color</span>: <span class="n">#1a1a1a</span>;
+  <span class="k">max-width</span>: 44rem;
+  <span class="k">margin</span>: 2rem auto;
+  <span class="k">padding</span>: 0 1rem;
+}
+<span class="t">h1, h2</span> { color: <span class="n">#0b3d5c</span>; }
+<span class="t">.row</span> { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+
+<span class="c">/* One class for every button-shaped control, whether it is a button or a link. */</span>
+<span class="t">.btn</span> {
+  <span class="k">display</span>: inline-block;
+  <span class="k">font</span>: inherit;
+  <span class="k">font-weight</span>: 600;
+  <span class="k">padding</span>: 0.6rem 1.1rem;
+  <span class="k">border</span>: 2px solid transparent;
+  <span class="k">border-radius</span>: 8px;
+  <span class="k">text-decoration</span>: none;
+  <span class="k">cursor</span>: pointer;
+}
+
+<span class="t">.primary</span> { background-color: <span class="n">#0b5cad</span>; color: <span class="n">#ffffff</span>; }
+<span class="t">.secondary</span> { background-color: <span class="n">#ffffff</span>; color: <span class="n">#0b3d5c</span>; border-color: <span class="n">#0b3d5c</span>; }
+<span class="t">.danger</span> { background-color: <span class="n">#b3261e</span>; color: <span class="n">#ffffff</span>; }
+<span class="t">.icon</span> { width: 2.75rem; padding: 0.6rem 0; }
+
+<span class="c">/* States: hover for the mouse, focus-visible for the keyboard, active while pressed. */</span>
+.btn:hover { filter: brightness(1.12); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible {
+  <span class="k">outline</span>: 3px solid <span class="n">#f5a300</span>;
+  <span class="k">outline-offset</span>: 2px;
+}
+
+<span class="c">/* A disabled button cannot be clicked or focused. */</span>
+.btn:disabled {
+  <span class="k">opacity</span>: 0.5;
+  <span class="k">cursor</span>: not-allowed;
+}</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;button type=&quot;button&quot;&gt;</td><td>Always write the type. Inside a form, a button with no type is a submit button, which sends the form when someone only meant to click.</td></tr>
+<tr><td>type=&quot;submit&quot; / &quot;reset&quot;</td><td>submit sends the form and reset clears it. type=&quot;button&quot; does nothing by itself, and is what you give to buttons a script will handle.</td></tr>
+<tr><td>disabled</td><td>Greys the button out, stops clicks and removes it from the tab order. Use it sparingly: people cannot tell why it is off.</td></tr>
+<tr><td>&lt;a class=&quot;btn&quot; href=&quot;#top&quot;&gt;</td><td>A link styled as a button. It still goes somewhere, so it stays an a. Space and Enter work on a button, only Enter works on a link.</td></tr>
+<tr><td>aria-label=&quot;Close&quot;</td><td>A button that shows only a symbol still needs a name for screen readers. aria-label provides one.</td></tr>
+<tr><td>aria-pressed=&quot;false&quot;</td><td>Tells assistive tools this is a toggle that is currently off. A script must flip the value when it is pressed.</td></tr>
+<tr><td>.btn:hover</td><td>Pseudo-class for the pointer over the element.</td></tr>
+<tr><td>.btn:focus-visible</td><td>Applies when the browser shows keyboard focus. Never remove the outline without a replacement, or keyboard users lose their place.</td></tr>
+<tr><td>.btn:disabled</td><td>Matches disabled buttons. Disabled controls are exempt from contrast rules, which is why 50 percent opacity is acceptable here.</td></tr>
+<tr><td>font: inherit</td><td>Buttons do not inherit the page font by default. This line makes them match the text around them.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/06-structure-and-layout/11-button-kit/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Add a &quot;Save&quot; button with the primary look.<details class="hint"><summary>Hint</summary><p>Copy a primary button and change the text. Keep type=&quot;button&quot;.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Make the danger button turn darker on hover, without changing the others.<details class="hint"><summary>Hint</summary><p>Add a .danger:hover rule with a darker background-color.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Change the focus ring color to dark blue and check it is still easy to see.<details class="hint"><summary>Hint</summary><p>Edit the outline color in .btn:focus-visible.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add an icon button with a plus sign and a proper accessible name.<details class="hint"><summary>Hint</summary><p>The sign can be the character +. The name goes in aria-label.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a &quot;Link button&quot; that goes to a second page, and explain why it is an a, not a button.<details class="hint"><summary>Hint</summary><p>It goes somewhere, so it is a link. Style it with the .btn class.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Make the Mute button show its state: when aria-pressed is true it has a dark background. Use an attribute selector.<details class="hint"><summary>Hint</summary><p>The selector is .btn[aria-pressed=&quot;true&quot;]. Flip the attribute by hand in developer tools to test.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 1, 2 and 4 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A button with no type</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-no-type.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;form</span> action=<span class="n">"#"</span><span class="k">&gt;</span>
+    <span class="k">&lt;button</span><span class="k">&gt;</span>Clear<span class="k">&lt;/button</span><span class="k">&gt;</span>
+  <span class="k">&lt;/form</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>Inside a form, a button with no type is a submit button. This one will send the form when the visitor only wanted to clear it.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A link inside a button</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-link-in-button.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;button</span> type=<span class="n">"button"</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"#top"</span><span class="k">&gt;</span>Go<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/button</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>A button must not contain interactive content. Two controls inside each other confuse both the keyboard and screen readers.</p>
+        </div>
+        <div class="broken-item">
+          <h3>An input that should be a button</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-input-button.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;input</span> type=<span class="n">"button"</span> value=<span class="n">"Save"</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The button element can hold text, icons and markup. An input of type button only holds a plain value, and it is the older way.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">06-structure-and-layout/11-button-kit</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-10.html"><span class="k2">Previous</span><span class="v">10 Block vs Inline Lab</span></a>
+      <a class="navcard" href="project-12.html"><span class="k2">Next</span><span class="v">12 Head and Meta Lab</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

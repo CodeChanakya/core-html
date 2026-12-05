@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Block vs Inline Lab</title>
+  <link rel="stylesheet" href="ex01.css">
+</head>
+<body>
+  <h1>Block vs Inline Lab</h1>
+  <p>Every element is either a block or inline by default. Blocks stack and fill the width. Inline elements flow along the line of text.</p>
+
+  <h2>Block: one per line</h2>
+  <div class="block">Block one</div>
+  <div class="block">Block two</div>
+  <div class="block">Block three</div>
+  <div class="block">Block four</div>
+
+  <h2>Inline: side by side in the text</h2>
+  <p>A sentence with <span class="pill">one</span> <span class="pill">two</span> <span class="pill">three</span> <span class="pill">four</span> inline pills that sit on the same line.</p>
+
+  <h2>Inline-block: a line that respects width</h2>
+  <p>
+    <span class="chip">100 wide</span>
+    <span class="chip">100 wide</span>
+    <span class="chip">100 wide</span>
+  </p>
+
+  <h2>Box model: content, padding, border, margin</h2>
+  <div class="box content-box">content-box: 200 + 40 + 10 = 250 wide</div>
+  <div class="box border-box">border-box: 200 wide in total</div>
+
+  <h2>Hiding: two ways</h2>
+  <p class="gone">display: none takes no space and is gone for everyone.</p>
+  <p class="ghost">visibility: hidden keeps its space but cannot be seen.</p>
+  <p id="after-hidden">This paragraph follows the two hidden ones.</p>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fast and Findable | Core HTML</title>
+<meta name="description" content="Project 36 of Core HTML: Fast and Findable. A page can be correct and still be slow, or invisible to the people searching for it. Two groups need your help: the bro">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 11 · Quality and finishing · Project 36 of 41</p>
+    <h1>Fast and Findable</h1>
+    <div class="tags">
+      <span class="tag">Advanced</span>
+      <span class="chip" style="background:#fff">Lazy loading</span>
+      <span class="chip" style="background:#fff">Image size</span>
+      <span class="chip" style="background:#fff">defer</span>
+      <span class="chip" style="background:#fff">Meta description</span>
+      <span class="chip" style="background:#fff">Open Graph</span>
+      <span class="chip" style="background:#fff">JSON-LD</span>
+      <span class="chip" style="background:#fff">robots.txt</span>
+      <span class="chip" style="background:#fff">sitemap.xml</span>
+      <span class="chip" style="background:#fff">Topic 58</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>A page can be correct and still be slow, or invisible to the people searching for it. Two groups need your help: the browser, which has to download and draw the page, and the search engine, which has to work out what the page is about.</p>
+        <p>This page is built the fast way (a sized hero image first, later images that wait until they are near, a script that does not block) and the findable way (a description, a canonical link, Open Graph tags, structured data, robots.txt and sitemap.xml). A report table reads the head of the page and shows each item as a fact.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/11-quality/36-fast-and-findable/index.html</span></div>
+          <iframe src="demo/36/index.html" title="Live preview of Fast and Findable" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/36/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-36.svg"><img src="flows/project-36.svg" alt="Flow of Project 36, Fast and Findable, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A shop window and a street directory: the window must load quickly for the passer-by, and the directory entry must say what the shop sells.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>Page speed is measured in Largest Contentful Paint, Interaction to Next Paint and Cumulative Layout Shift. Sized images and a non-blocking script improve two of the three without any other change.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>The browser downloads the page</b> (Input): The head arrives first and says what else is needed. <span class="mono">link, script</span></li><li><b>It reserves space and defers work</b> (Work): Sized images hold their place. A deferred script waits until the page is read. <span class="mono">width, height, defer</span></li><li><b>It fetches later images late</b> (Work): Images far below the screen wait until the reader scrolls near. <span class="mono">loading=&quot;lazy&quot;</span></li><li><b>A crawler reads the head</b> (Check): Description, canonical link, Open Graph tags and JSON-LD say what the page is. <span class="mono">meta, link, ld+json</span></li><li><b>The report shows each fact</b> (Result): One row per item, in words. Files like robots.txt are asked for from the server. <span class="mono">table, fetch</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Fast and Findable<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"description"</span> content=<span class="n">"Kettles, teapots and mugs for slow mornings. Free delivery on every order over 40 euros."</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"canonical"</span> href=<span class="n">"https://example.com/kettle-shop/"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> property=<span class="n">"og:title"</span> content=<span class="n">"Fast and Findable"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> property=<span class="n">"og:description"</span> content=<span class="n">"Kettles, teapots and mugs for slow mornings. Free delivery on every order over 40 euros."</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> property=<span class="n">"og:type"</span> content=<span class="n">"website"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> property=<span class="n">"og:image"</span> content=<span class="n">"https://example.com/kettle-shop/share.png"</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"preconnect"</span> href=<span class="n">"https://fonts.gstatic.com"</span> crossorigin<span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+  <span class="k">&lt;script</span> type=<span class="n">"application/ld+json"</span><span class="k">&gt;</span>
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Kettle Shop",
+    "url": "https://example.com/kettle-shop/"
+  }
+  <span class="k">&lt;/script</span><span class="k">&gt;</span>
+  <span class="k">&lt;script</span> src=<span class="n">"report.js"</span> defer<span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span><span class="k">&gt;</span>
+    <span class="k">&lt;h1</span><span class="k">&gt;</span>Fast and Findable<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span><span class="k">&gt;</span>
+    <span class="k">&lt;img</span> id=<span class="n">"hero"</span> src=<span class="n">"photo-hero.svg"</span> alt=<span class="n">"A row of kettles on a shelf"</span> width=<span class="n">"600"</span> height=<span class="n">"240"</span> fetchpriority=<span class="n">"high"</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>This page is built to load quickly and to be understood by a search engine. The table lists what its head says.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-rep"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-rep"</span><span class="k">&gt;</span>Head report<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;table</span><span class="k">&gt;</span>
+        <span class="k">&lt;tbody</span><span class="k">&gt;</span>
+          <span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span>Title<span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;td</span> id=<span class="n">"r-title"</span><span class="k">&gt;</span>Checking<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
+          <span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span>Description<span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;td</span> id=<span class="n">"r-desc"</span><span class="k">&gt;</span>Checking<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
+          <span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span>Canonical link<span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;td</span> id=<span class="n">"r-canonical"</span><span class="k">&gt;</span>Checking<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
+          <span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span>Open Graph<span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;td</span> id=<span class="n">"r-og"</span><span class="k">&gt;</span>Checking<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
+          <span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span>Structured data<span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;td</span> id=<span class="n">"r-jsonld"</span><span class="k">&gt;</span>Checking<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
+          <span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span>Lazy loaded<span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;td</span> id=<span class="n">"r-lazy"</span><span class="k">&gt;</span>Checking<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
+          <span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span>Images without a size<span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;td</span> id=<span class="n">"r-unsized"</span><span class="k">&gt;</span>Checking<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
+          <span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span>Scripts that block<span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;td</span> id=<span class="n">"r-blocking"</span><span class="k">&gt;</span>Checking<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
+          <span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span>robots.txt<span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;td</span> id=<span class="n">"r-robots"</span><span class="k">&gt;</span>Checking<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
+          <span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span>sitemap.xml<span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;td</span> id=<span class="n">"r-sitemap"</span><span class="k">&gt;</span>Checking<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
+        <span class="k">&lt;/tbody</span><span class="k">&gt;</span>
+      <span class="k">&lt;/table</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-shop"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-shop"</span><span class="k">&gt;</span>The shelf<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> class=<span class="n">"spacer"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;ul</span> class=<span class="n">"shelf"</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;img</span> src=<span class="n">"photo-1.svg"</span> alt=<span class="n">"A copper kettle"</span> width=<span class="n">"200"</span> height=<span class="n">"140"</span> loading=<span class="n">"lazy"</span><span class="k">&gt;</span><span class="k">&lt;span</span><span class="k">&gt;</span>Copper kettle<span class="k">&lt;/span</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;img</span> src=<span class="n">"photo-2.svg"</span> alt=<span class="n">"A blue teapot"</span> width=<span class="n">"200"</span> height=<span class="n">"140"</span> loading=<span class="n">"lazy"</span><span class="k">&gt;</span><span class="k">&lt;span</span><span class="k">&gt;</span>Blue teapot<span class="k">&lt;/span</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;img</span> src=<span class="n">"photo-3.svg"</span> alt=<span class="n">"A set of white mugs"</span> width=<span class="n">"200"</span> height=<span class="n">"140"</span> loading=<span class="n">"lazy"</span><span class="k">&gt;</span><span class="k">&lt;span</span><span class="k">&gt;</span>White mugs<span class="k">&lt;/span</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.5; }
+<span class="t">header</span> { padding: 1rem; background-color: <span class="n">#00695c</span>; color: <span class="n">#ffffff</span>; }
+<span class="t">header h1</span> { margin: 0; }
+<span class="t">main</span> { max-width: 44rem; margin: 0 auto; padding: 1rem; }
+<span class="t">h2</span> { color: <span class="n">#00695c</span>; }
+<span class="t">img</span> { max-width: 100%; height: auto; display: block; }
+<span class="t">#hero</span> { border-radius: 8px; margin-bottom: 1rem; }
+
+<span class="t">table</span> { border-collapse: collapse; width: 100%; }
+<span class="t">th, td</span> { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid <span class="n">#c4ccd4</span>; }
+<span class="t">th</span> { width: 45%; font-weight: 600; }
+
+<span class="t">.spacer</span> { height: 70vh; }
+<span class="t">.shelf</span> { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; }
+<span class="t">.shelf li</span> { display: grid; gap: 0.25rem; }
+<span class="t">.shelf img</span> { border-radius: 6px; background-color: <span class="n">#e0f2f1</span>; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;meta name=&quot;description&quot;&gt;</td><td>The text a search engine often shows under the page title. Aim for about 50 to 160 characters.</td></tr>
+<tr><td>&lt;link rel=&quot;canonical&quot;&gt;</td><td>Names the one true address of the page, so copies and tracking links do not split its ranking.</td></tr>
+<tr><td>&lt;meta property=&quot;og:...&quot;&gt;</td><td>Open Graph tags decide how the page looks when its link is shared in a chat or a post.</td></tr>
+<tr><td>&lt;script type=&quot;application/ld+json&quot;&gt;</td><td>Structured data in JSON-LD form. It is data for machines and is never run. It tells a search engine what kind of thing the page is.</td></tr>
+<tr><td>width and height on &lt;img&gt;</td><td>Lets the browser reserve the space before the image arrives, so the page does not jump when it loads.</td></tr>
+<tr><td>loading=&quot;lazy&quot;</td><td>Tells the browser to fetch an image only when it is near the screen. Do not use it for the first image people see.</td></tr>
+<tr><td>fetchpriority=&quot;high&quot;</td><td>Marks the hero image as the most important download.</td></tr>
+<tr><td>&lt;script defer&gt;</td><td>Downloads while the page is read and runs afterwards, so it does not block drawing.</td></tr>
+<tr><td>&lt;link rel=&quot;preconnect&quot;&gt;</td><td>Opens the connection to another site early, so a later request from there starts faster.</td></tr>
+<tr><td>robots.txt</td><td>A file at the root of a site that tells crawlers what they may visit and where the sitemap is.</td></tr>
+<tr><td>sitemap.xml</td><td>A list of the pages of a site for search engines to find.</td></tr>
+<tr><td>document.currentScript.src</td><td>The address of the running script. Files next to it are found from there, wherever the page is.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/11-quality/36-fast-and-findable/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+        <p><b>This project needs a local web server.</b> The page asks the server for robots.txt and sitemap.xml, and browsers will not fetch files from a double-clicked page. Open a terminal in the repository folder, run <span class="mono">python3 -m http.server 8080</span>, and open <span class="mono">http://localhost:8080/phases/11-quality/36-fast-and-findable/index.html</span>. In VS Code, the Live Server extension does the same. Without it the last two rows say &quot;Could not check&quot;.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Open the page and read the table. Which row would you check first if the page felt slow, and which if it did not show in search?<details class="hint"><summary>Hint</summary><p>Slow: scripts that block and images without a size. Not found: description, canonical, robots.txt and sitemap.xml.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Change the colour of the table borders in the CSS.<details class="hint"><summary>Hint</summary><p>Change the border-bottom colour on th and td.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Shorten the meta description to a few words and reload. What does the report say?<details class="hint"><summary>Hint</summary><p>Too short, with the character count. Very short descriptions give search engines nothing to show.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Remove the width and height from one shelf image. What does the report say, and what happens while the page loads?<details class="hint"><summary>Hint</summary><p>The row shows 1. The browser cannot reserve space, so the content below jumps when the image arrives.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a fourth shelf item and give it loading=&quot;lazy&quot; with a size.<details class="hint"><summary>Hint</summary><p>Copy a list item and change the file, alt text and name. The report shows 4 of 5 images.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Add a row that checks whether every image on the page has a non-empty alt, and show the count of images that do not.<details class="hint"><summary>Hint</summary><p>Filter document.images for getAttribute(&quot;alt&quot;) === null, and think about when an empty alt is correct.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 2 and 3 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A page whose script is missing</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-missing-script.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span> id=<span class="n">"r-title"</span><span class="k">&gt;</span>Checking<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;script</span> src=<span class="n">"missing-report.js"</span> defer<span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The table stays on &quot;Checking&quot; forever and nothing says why. A missing script is quiet.</p>
+        </div>
+        <div class="broken-item">
+          <h3>An image with no alt</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-image-without-alt.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;img</span> src=<span class="n">"photo.png"</span> width=<span class="n">"200"</span> height=<span class="n">"140"</span> loading=<span class="n">"lazy"</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>Fast does not mean accessible. Without alt, a screen reader may read the file name, and a search engine cannot index the picture.</p>
+        </div>
+        <div class="broken-item">
+          <h3>Two cells with the same id</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-duplicate-id.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span> id=<span class="n">"r-title"</span><span class="k">&gt;</span>One<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span> id=<span class="n">"r-title"</span><span class="k">&gt;</span>Two<span class="k">&lt;/p</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The script fills only the first. The second stays &quot;Checking&quot; and looks like the report is broken.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">11-quality/36-fast-and-findable</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-35.html"><span class="k2">Previous</span><span class="v">35 Encoding Lab</span></a>
+      <a class="navcard" href="project-37.html"><span class="k2">Next</span><span class="v">37 Portfolio Site</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

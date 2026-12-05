@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Greenfield Library: opening hours and new books</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header>
+    <h1>Greenfield Library</h1>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#hours">Opening hours</a></li>
+        <li><a href="#new">New this month</a></li>
+        <li><a href="#join">Newsletter</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="hours" aria-labelledby="h-hours">
+      <h2 id="h-hours">Opening hours</h2>
+      <ul>
+        <li>Monday to Friday: 9:00 to 18:00</li>
+        <li>Saturday: 10:00 to 16:00</li>
+        <li>Sunday: closed</li>
+      </ul>
+    </section>
+
+    <section id="new" aria-labelledby="h-new">
+      <h2 id="h-new">New this month</h2>
+      <figure>
+        <img src="images/books.svg" alt="A stack of three hardback books: green at the bottom, then yellow, then blue" width="240" height="160">
+        <figcaption>Three new arrivals on the front desk.</figcaption>
+      </figure>
+      <p>Read the <a href="#join">full list of new titles in the newsletter</a>.</p>
+      <img class="divider" src="images/divider.svg" alt="" width="240" height="12">
+    </section>
+
+    <section id="join" aria-labelledby="h-join">
+      <h2 id="h-join">Join the newsletter</h2>
+      <form action="pages/echo.html" method="get">
+        <p>
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hint">
+        </p>
+        <p id="email-hint" class="hint">We send one email a month.</p>
+        <button type="submit" class="btn">Sign up</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Greenfield Library. A page for the Core HTML course.</p>
+  </footer>
+</body>
+</html>

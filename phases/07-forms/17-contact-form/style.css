@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; line-height: 1.5; }
+header { padding: 1rem; background-color: #123524; color: #ffffff; }
+header h1 { margin: 0; }
+main { max-width: 36rem; margin: 0 auto; padding: 1rem; }
+
+.field { margin-bottom: 1rem; }
+label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+/* A label wrapped around a checkbox reads better in a row. */
+label:has(input[type="checkbox"]) { display: flex; gap: 0.5rem; align-items: center; font-weight: 400; }
+input[type="text"], input[type="email"], select, textarea {
+  width: 100%;
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+  border: 2px solid #5f6b76;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #1a1a1a;
+}
+small { color: #4a5560; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-visible {
+  outline: 3px solid #f5a300;
+  outline-offset: 2px;
+}
+.btn {
+  font: inherit; font-weight: 600; padding: 0.65rem 1.25rem;
+  background-color: #0b5cad; color: #ffffff; border: 0; border-radius: 8px; cursor: pointer;
+}

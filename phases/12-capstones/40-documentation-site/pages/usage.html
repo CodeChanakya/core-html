@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use Tidy | Tidy docs</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <p class="brand">Tidy docs</p>
+  </header>
+  <div class="layout">
+    <nav aria-label="Documentation" class="side">
+      <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="install.html">Install</a></li>
+          <li><a href="usage.html" aria-current="page">Usage</a></li>
+          <li><a href="trouble.html">Troubleshooting</a></li>
+      </ul>
+    </nav>
+    <main id="content">
+      <nav aria-label="Breadcrumb" class="crumbs">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li aria-current="page">Usage</li>
+        </ol>
+      </nav>
+      <nav aria-label="On this page" class="toc">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#basic">Basic use</a></li>
+          <li><a href="#options">Options</a></li>
+          <li><a href="#undo">Undo</a></li>
+        </ul>
+      </nav>
+      <h1>Use Tidy</h1>
+      <h2 id="basic">Basic use</h2>
+      <p>Give Tidy a folder. Files move into folders named after their type, such as <code>images</code> and <code>documents</code>.</p>
+      <pre tabindex="0"><code>tidy ~/Downloads</code></pre>
+      <h2 id="options">Options</h2>
+      <div class="scroll" tabindex="0">
+        <table>
+          <caption>Options for the tidy command</caption>
+          <thead>
+            <tr><th scope="col">Option</th><th scope="col">What it does</th><th scope="col">Default</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><code>--dry-run</code></th><td>Show what would move and move nothing</td><td>Off</td></tr>
+            <tr><th scope="row"><code>--by-date</code></th><td>Also sort into folders by year</td><td>Off</td></tr>
+            <tr><th scope="row"><code>--ignore</code></th><td>Skip files that match a pattern</td><td>None</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 id="undo">Undo</h2>
+      <p>Run <code>tidy --undo</code> to put every file from the last run back where it was.</p>
+
+      <nav aria-label="Pages" class="pager">
+        <a rel="prev" href="install.html">Previous: Install</a>
+        <a rel="next" href="trouble.html">Next: Troubleshooting</a>
+      </nav>
+    </main>
+  </div>
+  <footer>
+    <p>Tidy is a made-up tool used to teach page building.</p>
+  </footer>
+</body>
+</html>

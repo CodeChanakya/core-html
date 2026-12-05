@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard Lab | Core HTML</title>
+<meta name="description" content="Project 25 of Core HTML: Keyboard Lab. The quickest accessibility test there is: put the mouse aside and use the page. Everyone who cannot use a mouse, because">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 09 · Accessibility · Project 25 of 41</p>
+    <h1>Keyboard Lab</h1>
+    <div class="tags">
+      <span class="tag">Intermediate</span>
+      <span class="chip" style="background:#fff">Tab order</span>
+      <span class="chip" style="background:#fff">Focus styles</span>
+      <span class="chip" style="background:#fff">Skip links</span>
+      <span class="chip" style="background:#fff">tabindex</span>
+      <span class="chip" style="background:#fff">Escape and focus return</span>
+      <span class="chip" style="background:#fff">Topic 47</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>The quickest accessibility test there is: put the mouse aside and use the page. Everyone who cannot use a mouse, because of a tremor, an injury, a screen reader or just a broken trackpad, depends on the keyboard. The built-in elements already work. Trouble starts when a page takes that away.</p>
+        <p>This lab shows the rules in a small page: Tab follows the HTML order, focus is always visible, a skip link jumps past the navigation, a scrolling box can be reached, and a help panel closes with Escape and gives focus back.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/09-accessibility/25-keyboard-lab/index.html</span></div>
+          <iframe src="demo/25/index.html" title="Live preview of Keyboard Lab" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/25/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-25.svg"><img src="flows/project-25.svg" alt="Flow of Project 25, Keyboard Lab, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>Finding your way in a dark room by touch: you need a rail to follow, a light that shows where your hand is, and a way back to where you started.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>Moving focus on purpose, with tabindex=&quot;-1&quot; and focus(), is the tool for single page apps and dialogs: after an action that changes the page, put focus where the user should continue from. Positive tabindex values are almost always a mistake.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>Tab moves through the page</b> (Input): The browser walks the focusable elements in the order they appear in the HTML. <span class="mono">Tab, Shift+Tab</span></li><li><b>A ring shows where you are</b> (Work): :focus-visible draws a clear outline on the element that has focus. <span class="mono">:focus-visible</span></li><li><b>The skip link jumps ahead</b> (Work): Past the navigation straight into main content, on every page. <span class="mono">skip link</span></li><li><b>Escape closes, focus returns</b> (Check): The help panel closes and focus goes back to the button that opened it. <span class="mono">Escape, focus()</span></li><li><b>Everything can be done without a mouse</b> (Result): Press the keys yourself and watch where focus goes after each one. <span class="mono">press, focused</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Keyboard Lab<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+  <span class="k">&lt;script</span> src=<span class="n">"keyboard.js"</span> defer<span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;a</span> class=<span class="n">"skip"</span> href=<span class="n">"#main"</span><span class="k">&gt;</span>Skip to main content<span class="k">&lt;/a</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span><span class="k">&gt;</span>
+    <span class="k">&lt;h1</span><span class="k">&gt;</span>Keyboard Lab<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+    <span class="k">&lt;nav</span> aria-label=<span class="n">"Main"</span><span class="k">&gt;</span>
+      <span class="k">&lt;ul</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"#order"</span><span class="k">&gt;</span>Tab order<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"#tools"</span><span class="k">&gt;</span>Focus tools<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+    <span class="k">&lt;/nav</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;main</span> id=<span class="n">"main"</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>Put your mouse aside. Press Tab to move forward, Shift and Tab to move back, Enter or Space to press a button.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> id=<span class="n">"order"</span> aria-labelledby=<span class="n">"h-order"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-order"</span><span class="k">&gt;</span>Tab order<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>Tab follows the order of the HTML, not the picture on screen. A button, a link and a field are all reachable by default.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span> class=<span class="n">"row"</span><span class="k">&gt;</span>
+        <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn"</span> id=<span class="n">"btn-a"</span><span class="k">&gt;</span>Button A<span class="k">&lt;/button</span><span class="k">&gt;</span>
+        <span class="k">&lt;a</span> href=<span class="n">"#order"</span> id=<span class="n">"link-b"</span><span class="k">&gt;</span>Link B<span class="k">&lt;/a</span><span class="k">&gt;</span>
+        <span class="k">&lt;input</span> type=<span class="n">"text"</span> id=<span class="n">"field-c"</span> name=<span class="n">"c"</span> aria-label=<span class="n">"Field C"</span><span class="k">&gt;</span>
+      <span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;section</span> class=<span class="n">"scroller"</span> tabindex=<span class="n">"0"</span> aria-label=<span class="n">"Scrollable notes"</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>This box scrolls. Because it can scroll, it must be focusable, or a keyboard user could never read the lower lines. tabindex="0" puts it in the Tab order, and the arrow keys then scroll it.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>Line two of the notes.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>Line three of the notes.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>Line four of the notes.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>Line five of the notes.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;/section</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> id=<span class="n">"tools"</span> aria-labelledby=<span class="n">"h-tools"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-tools"</span><span class="k">&gt;</span>Focus tools<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> class=<span class="n">"disclosure"</span><span class="k">&gt;</span>
+        <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn"</span> id=<span class="n">"open-help"</span> data-toggle=<span class="n">"help"</span> aria-expanded=<span class="n">"false"</span> aria-controls=<span class="n">"help"</span><span class="k">&gt;</span>Open help<span class="k">&lt;/button</span><span class="k">&gt;</span>
+        <span class="k">&lt;div</span> id=<span class="n">"help"</span> class=<span class="n">"panel"</span> hidden<span class="k">&gt;</span>
+          <span class="k">&lt;p</span><span class="k">&gt;</span>Press Escape to close this panel. Focus goes back to the button that opened it.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+        <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span><span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn"</span> id=<span class="n">"jump"</span> data-focus=<span class="n">"results-title"</span><span class="k">&gt;</span>Jump to results<span class="k">&lt;/button</span><span class="k">&gt;</span><span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"results-title"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"results-title"</span> tabindex=<span class="n">"-1"</span><span class="k">&gt;</span>Results<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>After you press Jump, keyboard focus moves here, so the next Tab starts from this point.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.5; }
+
+<span class="c">/* The skip link waits off screen and appears when it has focus. */</span>
+<span class="t">.skip</span> { position: absolute; left: 0.5rem; top: -4rem; padding: 0.5rem 1rem; background-color: <span class="n">#ffffff</span>; color: <span class="n">#1a1a1a</span>; border: 2px solid <span class="n">#1a1a1a</span>; border-radius: 8px; z-index: 10; }
+.skip:focus { top: 0.5rem; }
+
+<span class="t">header</span> { padding: 1rem; background-color: <span class="n">#4a148c</span>; color: <span class="n">#ffffff</span>; }
+<span class="t">header h1</span> { margin: 0 0 0.5rem; }
+<span class="t">nav ul</span> { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+<span class="t">nav a</span> { color: <span class="n">#ffffff</span>; }
+<span class="t">main</span> { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+<span class="t">h2</span> { color: <span class="n">#4a148c</span>; }
+<span class="t">a</span> { color: <span class="n">#0b4f9c</span>; }
+
+<span class="c">/* Never remove the focus outline without putting a better one in its place. */</span>
+:focus-visible { outline: 3px solid <span class="n">#f5a300</span>; outline-offset: 2px; }
+header :focus-visible { outline-color: <span class="n">#ffffff</span>; }
+
+<span class="t">.row</span> { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+<span class="t">.btn</span> { font: inherit; font-weight: 600; padding: 0.5rem 1rem; background-color: <span class="n">#4a148c</span>; color: <span class="n">#ffffff</span>; border: 0; border-radius: 8px; cursor: pointer; }
+<span class="t">input</span> { font: inherit; padding: 0.4rem 0.6rem; border: 2px solid <span class="n">#4a5560</span>; border-radius: 6px; }
+<span class="t">.scroller</span> { height: 5rem; overflow: auto; border: 2px solid <span class="n">#4a5560</span>; border-radius: 8px; padding: 0.5rem 1rem; }
+<span class="t">.panel</span> { margin-top: 0.5rem; padding: 0.5rem 1rem; background-color: <span class="n">#f3eaf9</span>; border-radius: 8px; }
+<span class="t">[hidden]</span> { display: none; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;a class=&quot;skip&quot; href=&quot;#main&quot;&gt;</td><td>The first link on the page. It stays off screen and appears when focused, so a keyboard user can jump past the navigation to the content.</td></tr>
+<tr><td>id=&quot;main&quot; on &lt;main&gt;</td><td>The target of the skip link. The browser moves focus there when the link is followed.</td></tr>
+<tr><td>Tab order = HTML order</td><td>The order of focusable elements is the order they appear in the source. Changing it with CSS only changes the picture, not the keyboard path.</td></tr>
+<tr><td>:focus-visible</td><td>Shows the focus ring when the user is navigating by keyboard, and usually not on a mouse click. Never remove it without a replacement.</td></tr>
+<tr><td>tabindex=&quot;0&quot;</td><td>Puts an element that is not normally focusable into the Tab order. Use it on a scrollable box so the keyboard can scroll it.</td></tr>
+<tr><td>tabindex=&quot;-1&quot;</td><td>Makes an element focusable by script but keeps it out of the Tab order. Used for the heading that receives focus after Jump.</td></tr>
+<tr><td>tabindex=&quot;3&quot; (never)</td><td>A positive value forces an element to the front of the Tab order and nearly always creates a mess. Use 0 or -1 only.</td></tr>
+<tr><td>aria-expanded</td><td>Tells a screen reader whether the button opened its panel. It is updated on every click and every Escape.</td></tr>
+<tr><td>[hidden]</td><td>Hides the panel from sight, from the Tab order and from screen readers at once. The script just flips the attribute.</td></tr>
+<tr><td>event.key === &quot;Escape&quot;</td><td>Closes the panel and calls button.focus(), so the user is back where they started rather than at the top of the page.</td></tr>
+<tr><td>&lt;section aria-label=&quot;Scrollable notes&quot;&gt;</td><td>A section with a name becomes a region landmark. A focusable scroll box needs that name, so a screen reader can announce what it has landed on.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/09-accessibility/25-keyboard-lab/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Tab through the whole page and write down the order. Then swap two buttons in the HTML and tab again: does the order follow the code?<details class="hint"><summary>Hint</summary><p>It does. Tab follows the source order, so write the HTML in the order a keyboard user should meet things.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add outline: none to :focus-visible, reload and try the page with only the keyboard. Then put it back.<details class="hint"><summary>Hint</summary><p>You will not be able to tell where you are. That is the failure the rule exists to prevent.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add a second skip link, &quot;Skip to focus tools&quot;, that jumps straight to that section.<details class="hint"><summary>Hint</summary><p>Same pattern as the first: an anchor with a class of skip, placed after it, pointing at #tools. Give the two links different positions so they do not overlap when focused.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a second help panel, &quot;Open tips&quot;, with its own button and text. Does the script need to change?<details class="hint"><summary>Hint</summary><p>No. The script handles every button with data-toggle, each with its own panel and its own Escape.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Make the focus ring on the navigation links thicker and a different color, keeping enough contrast with the dark header.<details class="hint"><summary>Hint</summary><p>Change the header :focus-visible rule. A ring must contrast at least 3 to 1 with what is next to it.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Open a dialog from a button using showModal(), and explain what the browser does with focus on opening and on closing.<details class="hint"><summary>Hint</summary><p>Focus moves into the dialog and stays inside it, the page behind becomes inert, Escape closes it, and focus returns to the opening button.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 3, 4 and 5 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A skip link that points nowhere</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-missing-skip-target.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;a</span> href=<span class="n">"#main"</span><span class="k">&gt;</span>Skip to main content<span class="k">&lt;/a</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span><span class="k">&gt;</span>
+    <span class="k">&lt;h1</span><span class="k">&gt;</span>Home<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The link is there but main has no id, so following it does nothing. A keyboard user is left tabbing through the whole navigation on every page.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A div pretending to be a button</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-div-as-button.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> role=<span class="n">"button"</span> tabindex=<span class="n">"0"</span><span class="k">&gt;</span>Save<span class="k">&lt;/div</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>A div with a role and a tabindex looks like a button to a screen reader but ignores Enter and Space unless you code both keys yourself. A real button does it all.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A button nested inside a link</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-button-inside-link.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;a</span> href=<span class="n">"next.html"</span><span class="k">&gt;</span><span class="k">&lt;button</span> type=<span class="n">"button"</span><span class="k">&gt;</span>Next page<span class="k">&lt;/button</span><span class="k">&gt;</span><span class="k">&lt;/a</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>One control inside another gives the keyboard two tab stops for one action, and screen readers announce a link and a button at once. Pick one: a link goes somewhere, a button does something.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">09-accessibility/25-keyboard-lab</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-24.html"><span class="k2">Previous</span><span class="v">24 Fix the Inaccessible Page</span></a>
+      <a class="navcard" href="project-26.html"><span class="k2">Next</span><span class="v">26 ARIA Widgets</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Form</title>
+  <link rel="stylesheet" href="ex03.css">
+</head>
+<body>
+  <header>
+    <h1>Contact Form</h1>
+  </header>
+  <main>
+    <p>Fields marked required must be filled in. Nothing is stored: after you send, an echo page shows what the form would have sent.</p>
+    <form action="../pages/echo.html" method="get">
+      <div class="field">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hint">
+        <small id="email-hint">We only use it to reply to you.</small>
+      </div>
+      <div class="field">
+        <label for="topic">Topic</label>
+        <select id="topic" name="topic" required>
+          <option value="">Choose a topic</option>
+          <option value="question">A question</option>
+          <option value="bug">A problem with the site</option>
+          <option value="other">Something else</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+      </div>
+      <div class="field">
+        <label><input type="checkbox" name="copy" value="yes"> Send me a copy</label>
+      </div>
+      <button type="submit" class="btn">Send message</button>
+    </form>
+  </main>
+</body>
+</html>

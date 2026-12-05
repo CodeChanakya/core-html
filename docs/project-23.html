@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVG Icon Set | Core HTML</title>
+<meta name="description" content="Project 23 of Core HTML: SVG Icon Set. Icons used to be small picture files, one per size and one per color. SVG draws them from a few lines of text instead: t">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 08 · Media and graphics · Project 23 of 41</p>
+    <h1>SVG Icon Set</h1>
+    <div class="tags">
+      <span class="tag">Intermediate</span>
+      <span class="chip" style="background:#fff">Inline SVG</span>
+      <span class="chip" style="background:#fff">symbol and use</span>
+      <span class="chip" style="background:#fff">currentColor</span>
+      <span class="chip" style="background:#fff">Icon accessibility</span>
+      <span class="chip" style="background:#fff">Topic 44</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>Icons used to be small picture files, one per size and one per color. SVG draws them from a few lines of text instead: they are sharp at any size, they change color with CSS, and the whole set costs a few hundred bytes.</p>
+        <p>This page defines eight icons once, in a sprite, and uses them in a grid, in buttons and in a rating. It also settles the part that is easy to forget: an icon beside a word is decoration, an icon on its own needs a name, and an icon that carries meaning needs a label.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/08-media/23-svg-icon-set/index.html</span></div>
+          <iframe src="demo/23/index.html" title="Live preview of SVG Icon Set" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/23/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-23.svg"><img src="flows/project-23.svg" alt="Flow of Project 23, SVG Icon Set, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A stamp collection: carve each stamp once, then press it wherever you need it, in any color of ink and any size.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>External sprites (icons.svg#id) are subject to same-origin rules, so inline sprites are the more portable choice. Build tools often inline the sprite into every page, or into a hidden block at the top of the body, exactly as here.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>Define each icon once</b> (Input): A symbol holds the lines and a viewBox that sets its drawing grid. <span class="mono">symbol, viewBox</span></li><li><b>Use it by reference</b> (Work): use href=&quot;#i-home&quot; draws a copy, wherever it is placed. <span class="mono">use</span></li><li><b>CSS decides how it looks</b> (Work): Size from width and height, color from currentColor, outline from fill: none. <span class="mono">currentColor</span></li><li><b>Give each case the right name</b> (Check): Beside text: hidden. Alone: aria-label. Meaningful on its own: role=&quot;img&quot; with a label. <span class="mono">aria-hidden, aria-label</span></li><li><b>Sharp at any size</b> (Result): The same eight definitions render crisply from 16 to 48 pixels and beyond. <span class="mono">Vector</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>SVG Icon Set<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="c">&lt;!-- The sprite: every icon is defined once here and drawn wherever it is used. --&gt;</span>
+  <span class="k">&lt;svg</span> class=<span class="n">"sprite"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span>
+    <span class="k">&lt;symbol</span> id=<span class="n">"i-home"</span> viewBox=<span class="n">"0 0 24 24"</span><span class="k">&gt;</span><span class="k">&lt;path</span> d=<span class="n">"M3 11 L12 3 L21 11 M5 10 V21 H19 V10 M10 21 V14 H14 V21"</span><span class="k">/&gt;</span><span class="k">&lt;/symbol</span><span class="k">&gt;</span>
+    <span class="k">&lt;symbol</span> id=<span class="n">"i-search"</span> viewBox=<span class="n">"0 0 24 24"</span><span class="k">&gt;</span><span class="k">&lt;circle</span> cx=<span class="n">"11"</span> cy=<span class="n">"11"</span> r=<span class="n">"7"</span><span class="k">/&gt;</span><span class="k">&lt;path</span> d=<span class="n">"M16 16 L21 21"</span><span class="k">/&gt;</span><span class="k">&lt;/symbol</span><span class="k">&gt;</span>
+    <span class="k">&lt;symbol</span> id=<span class="n">"i-star"</span> viewBox=<span class="n">"0 0 24 24"</span><span class="k">&gt;</span><span class="k">&lt;path</span> d=<span class="n">"M12 3 L14.8 9 L21 9.7 L16.3 14 L17.6 20.5 L12 17.2 L6.4 20.5 L7.7 14 L3 9.7 L9.2 9 Z"</span><span class="k">/&gt;</span><span class="k">&lt;/symbol</span><span class="k">&gt;</span>
+    <span class="k">&lt;symbol</span> id=<span class="n">"i-heart"</span> viewBox=<span class="n">"0 0 24 24"</span><span class="k">&gt;</span><span class="k">&lt;path</span> d=<span class="n">"M12 21 C4 14 3 9 5.5 6.5 C8 4 11 5 12 7.5 C13 5 16 4 18.5 6.5 C21 9 20 14 12 21 Z"</span><span class="k">/&gt;</span><span class="k">&lt;/symbol</span><span class="k">&gt;</span>
+    <span class="k">&lt;symbol</span> id=<span class="n">"i-bell"</span> viewBox=<span class="n">"0 0 24 24"</span><span class="k">&gt;</span><span class="k">&lt;path</span> d=<span class="n">"M6 17 V11 A6 6 0 0 1 18 11 V17 L20 19 H4 Z M10 21 H14"</span><span class="k">/&gt;</span><span class="k">&lt;/symbol</span><span class="k">&gt;</span>
+    <span class="k">&lt;symbol</span> id=<span class="n">"i-mail"</span> viewBox=<span class="n">"0 0 24 24"</span><span class="k">&gt;</span><span class="k">&lt;rect</span> x=<span class="n">"3"</span> y=<span class="n">"5"</span> width=<span class="n">"18"</span> height=<span class="n">"14"</span> rx=<span class="n">"2"</span><span class="k">/&gt;</span><span class="k">&lt;path</span> d=<span class="n">"M3 7 L12 13 L21 7"</span><span class="k">/&gt;</span><span class="k">&lt;/symbol</span><span class="k">&gt;</span>
+    <span class="k">&lt;symbol</span> id=<span class="n">"i-download"</span> viewBox=<span class="n">"0 0 24 24"</span><span class="k">&gt;</span><span class="k">&lt;path</span> d=<span class="n">"M12 4 V15 M7 10 L12 15 L17 10 M4 20 H20"</span><span class="k">/&gt;</span><span class="k">&lt;/symbol</span><span class="k">&gt;</span>
+    <span class="k">&lt;symbol</span> id=<span class="n">"i-check"</span> viewBox=<span class="n">"0 0 24 24"</span><span class="k">&gt;</span><span class="k">&lt;path</span> d=<span class="n">"M4 12 L10 18 L20 6"</span><span class="k">/&gt;</span><span class="k">&lt;/symbol</span><span class="k">&gt;</span>
+  <span class="k">&lt;/svg</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;header</span><span class="k">&gt;</span>
+    <span class="k">&lt;h1</span><span class="k">&gt;</span>SVG Icon Set<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span><span class="k">&gt;</span>
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-set"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-set"</span><span class="k">&gt;</span>The set<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>Eight icons, drawn once and used many times. They stay sharp at any size and take their color from the text around them.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;ul</span> class=<span class="n">"grid"</span><span class="k">&gt;</span>
+      <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;svg</span> class=<span class="n">"icon"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"#i-home"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span><span class="k">&lt;span</span><span class="k">&gt;</span>Home<span class="k">&lt;/span</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;svg</span> class=<span class="n">"icon"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"#i-search"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span><span class="k">&lt;span</span><span class="k">&gt;</span>Search<span class="k">&lt;/span</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;svg</span> class=<span class="n">"icon"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"#i-star"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span><span class="k">&lt;span</span><span class="k">&gt;</span>Star<span class="k">&lt;/span</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;svg</span> class=<span class="n">"icon"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"#i-heart"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span><span class="k">&lt;span</span><span class="k">&gt;</span>Heart<span class="k">&lt;/span</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;svg</span> class=<span class="n">"icon"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"#i-bell"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span><span class="k">&lt;span</span><span class="k">&gt;</span>Bell<span class="k">&lt;/span</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;svg</span> class=<span class="n">"icon"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"#i-mail"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span><span class="k">&lt;span</span><span class="k">&gt;</span>Mail<span class="k">&lt;/span</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;svg</span> class=<span class="n">"icon"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"#i-download"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span><span class="k">&lt;span</span><span class="k">&gt;</span>Download<span class="k">&lt;/span</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;svg</span> class=<span class="n">"icon"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"#i-check"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span><span class="k">&lt;span</span><span class="k">&gt;</span>Check<span class="k">&lt;/span</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-use"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-use"</span><span class="k">&gt;</span>Using them<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>An icon next to a visible word is decoration, so the screen reader skips it.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>
+        <span class="k">&lt;a</span> class=<span class="n">"btn"</span> href=<span class="n">"#h-use"</span><span class="k">&gt;</span><span class="k">&lt;svg</span> class=<span class="n">"icon"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"#i-home"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span> Home<span class="k">&lt;/a</span><span class="k">&gt;</span>
+        <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn"</span><span class="k">&gt;</span><span class="k">&lt;svg</span> class=<span class="n">"icon"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"#i-download"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span> Download<span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>An icon on its own has no words, so the button needs a name.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>
+        <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn"</span> aria-label=<span class="n">"Search"</span><span class="k">&gt;</span><span class="k">&lt;svg</span> class=<span class="n">"icon"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"#i-search"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span><span class="k">&lt;/button</span><span class="k">&gt;</span>
+        <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn"</span> aria-label=<span class="n">"Notifications"</span><span class="k">&gt;</span><span class="k">&lt;svg</span> class=<span class="n">"icon"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"#i-bell"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span><span class="k">&lt;/button</span><span class="k">&gt;</span>
+        <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn"</span> aria-label=<span class="n">"Favorite"</span><span class="k">&gt;</span><span class="k">&lt;svg</span> class=<span class="n">"icon"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"#i-heart"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span><span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>Icons that carry meaning on their own get a label.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span> class=<span class="n">"rating"</span><span class="k">&gt;</span><span class="k">&lt;span</span> role=<span class="n">"img"</span> aria-label=<span class="n">"Rated 4 out of 5"</span><span class="k">&gt;</span><span class="k">&lt;svg</span> class=<span class="n">"icon"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"#i-star"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span><span class="k">&lt;svg</span> class=<span class="n">"icon"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"#i-star"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span><span class="k">&lt;svg</span> class=<span class="n">"icon"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"#i-star"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span><span class="k">&lt;svg</span> class=<span class="n">"icon"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"#i-star"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span><span class="k">&lt;svg</span> class=<span class="n">"icon dim"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"#i-star"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span><span class="k">&lt;/span</span><span class="k">&gt;</span><span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-size"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-size"</span><span class="k">&gt;</span>Size and color from CSS<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span> class=<span class="n">"sizes"</span><span class="k">&gt;</span>
+        <span class="k">&lt;svg</span> class=<span class="n">"icon small"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"#i-mail"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span>
+        <span class="k">&lt;svg</span> class=<span class="n">"icon"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"#i-mail"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span>
+        <span class="k">&lt;svg</span> class=<span class="n">"icon large"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"#i-mail"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span>
+        <span class="k">&lt;svg</span> class=<span class="n">"icon large accent"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"#i-mail"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span>
+      <span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.5; }
+<span class="t">header</span> { padding: 1rem; background-color: <span class="n">#0b4f9c</span>; color: <span class="n">#ffffff</span>; }
+<span class="t">header h1</span> { margin: 0; }
+<span class="t">main</span> { max-width: 44rem; margin: 0 auto; padding: 1rem; }
+
+<span class="c">/* The sprite takes no space on the page. */</span>
+<span class="t">.sprite</span> { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+<span class="c">/* One rule draws every icon: outline only, in the color of the surrounding text. */</span>
+<span class="t">.icon</span> {
+  <span class="k">width</span>: 24px; height: 24px; vertical-align: middle;
+  <span class="k">fill</span>: none; stroke: currentColor; stroke-width: 2;
+  <span class="k">stroke-linecap</span>: round; stroke-linejoin: round;
+}
+<span class="t">.icon.small</span> { width: 16px; height: 16px; }
+<span class="t">.icon.large</span> { width: 48px; height: 48px; }
+<span class="t">.icon.accent</span> { color: <span class="n">#b3261e</span>; }
+<span class="t">.icon.dim</span> { opacity: 0.35; }
+
+<span class="t">.grid</span> { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: 0.75rem; padding: 0; }
+<span class="t">.grid li</span> { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; padding: 0.75rem; border: 1px solid <span class="n">#c4ccd4</span>; border-radius: 8px; color: <span class="n">#0b4f9c</span>; }
+<span class="t">.grid span</span> { color: <span class="n">#1a1a1a</span>; font-size: 0.9rem; }
+
+<span class="t">.btn</span> {
+  <span class="k">display</span>: inline-flex; align-items: center; gap: 0.4rem;
+  <span class="k">font</span>: inherit; font-weight: 600; text-decoration: none; padding: 0.5rem 0.9rem;
+  <span class="k">background-color</span>: <span class="n">#0b4f9c</span>; color: <span class="n">#ffffff</span>;
+  <span class="k">border</span>: 0; border-radius: 8px; cursor: pointer;
+}
+.btn:hover { background-color: <span class="n">#083a73</span>; }
+.btn:focus-visible { outline: 3px solid <span class="n">#f5a300</span>; outline-offset: 2px; }
+<span class="t">.rating</span> { color: <span class="n">#7a4b00</span>; }
+<span class="t">.sizes</span> { display: flex; align-items: center; gap: 1rem; color: <span class="n">#0b4f9c</span>; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;svg class=&quot;sprite&quot; aria-hidden=&quot;true&quot;&gt;</td><td>A hidden container for the icon definitions. It is hidden from assistive tools and takes no space.</td></tr>
+<tr><td>&lt;symbol id=&quot;i-home&quot; viewBox=&quot;0 0 24 24&quot;&gt;</td><td>One reusable icon. The viewBox is the drawing grid: 24 by 24 units, scaled to whatever size you ask for.</td></tr>
+<tr><td>&lt;use href=&quot;#i-home&quot;&gt;</td><td>Draws a copy of the symbol here. The copy follows the CSS of the svg it sits in.</td></tr>
+<tr><td>stroke: currentColor</td><td>Draw the lines in the text color of the element. Change the color of the button and the icon changes with it.</td></tr>
+<tr><td>fill: none</td><td>Outline icons are only lines. Without this, shapes would be filled black.</td></tr>
+<tr><td>width and height in CSS</td><td>An svg with a viewBox scales to fit. One .icon rule sets the default; .small and .large change it.</td></tr>
+<tr><td>aria-hidden=&quot;true&quot;</td><td>Hides a decorative icon from screen readers. The visible word beside it carries the meaning.</td></tr>
+<tr><td>aria-label on a button</td><td>Gives an icon-only button its name. Without it the button is announced as just &quot;button&quot;.</td></tr>
+<tr><td>role=&quot;img&quot; with aria-label</td><td>Makes a group of shapes count as one picture with a text alternative, here the rating.</td></tr>
+<tr><td>vertical-align: middle</td><td>Lines the icon up with the middle of neighbouring text.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/08-media/23-svg-icon-set/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Change the color of every icon in the grid by changing one CSS value.<details class="hint"><summary>Hint</summary><p>The icons use currentColor, so change the color of .grid li.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Make the star icon filled in when you hover a button that contains it.<details class="hint"><summary>Hint</summary><p>.btn:hover .icon { fill: currentColor; }</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add a ninth icon, a plus sign, to the sprite and the grid.<details class="hint"><summary>Hint</summary><p>A plus is two lines: M12 5 V19 and M5 12 H19. Add a symbol and a list item.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a medium size between small and large, and show all four in the size row.<details class="hint"><summary>Hint</summary><p>Copy a rule, name it .medium, give it 32px.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Move the symbols into a file called icons.svg and reference them as icons.svg#i-home. Why does it only work through a local web server such as python3 -m http.server?<details class="hint"><summary>Hint</summary><p>Browsers block use references to other files from file://, the same origin rule as caption tracks in project 21.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Make the heart draw itself on hover with stroke-dasharray, and switch the animation off for people who ask for reduced motion.<details class="hint"><summary>Hint</summary><p>Animate stroke-dashoffset and wrap the animation in a prefers-reduced-motion: no-preference media query.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 1, 3 and 4 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>An SVG file used as an img with no alt</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-image-without-alt.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;img</span> src=<span class="n">"icon.svg"</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>Every img needs alt text. An icon that is decoration should have alt=&quot;&quot; so it is skipped; a meaningful one should say what it shows.</p>
+        </div>
+        <div class="broken-item">
+          <h3>An icon taken from a sprite file that does not exist</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-missing-sprite-file.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;svg</span> class=<span class="n">"icon"</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span><span class="k">&lt;use</span> href=<span class="n">"missing-icons.svg#i-home"</span><span class="k">&gt;</span><span class="k">&lt;/use</span><span class="k">&gt;</span><span class="k">&lt;/svg</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The page validates and the icon is simply absent: an empty gap where it should be. Only the Network panel in the developer tools shows the 404.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A symbol outside an svg</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-symbol-outside-svg.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;symbol</span> id=<span class="n">"i-home"</span> viewBox=<span class="n">"0 0 24 24"</span><span class="k">&gt;</span><span class="k">&lt;/symbol</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>symbol only has a meaning inside an svg element. Anywhere else it is an unknown element the browser does nothing with.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">08-media/23-svg-icon-set</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-22.html"><span class="k2">Previous</span><span class="v">22 Canvas Sketchpad</span></a>
+      <a class="navcard" href="project-24.html"><span class="k2">Next</span><span class="v">24 Fix the Inaccessible Page</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

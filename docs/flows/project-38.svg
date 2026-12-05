@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 891" width="880" height="891" role="img" aria-labelledby="t d">
+<title id="t">Project 38 flow: Event Page</title><desc id="d">Flow of Project 38, Event Page: 1. A visitor wants to attend; 2. They read the schedule; 3. They open the questions; 4. The form checks itself; 5. The choices reach the echo page</desc>
+<rect width="880" height="891" rx="18" fill="#F8FAFC"/>
+<clipPath id="c"><rect width="880" height="891" rx="18"/></clipPath>
+<g clip-path="url(#c)">
+<rect x="0" y="0" width="880" height="86" fill="#0E1726"/>
+<rect x="0" y="86" width="880" height="5" fill="#B83A0E"/>
+<text x="30" y="34" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#F4A582" letter-spacing="1.2">PHASE 12 · CAPSTONES · PROJECT 38 OF 41</text>
+<text x="30" y="68" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#FFFFFF">Event Page</text>
+<rect x="30" y="112" width="820" height="55" rx="12" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="50" y="135" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#B83A0E" letter-spacing="1.1">IN EVERYDAY WORDS</text>
+<text x="50" y="158" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="15.5" font-style="italic" fill="#1E293B">A notice board outside a hall: when, where, what is on, and a sign-up sheet at the bottom.</text>
+<text x="30" y="193" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#475569" letter-spacing="1.1">HOW IT FLOWS, STEP BY STEP</text>
+<rect x="30" y="207" width="820" height="72" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="30" y="207" width="7" height="72" rx="3" fill="#334155"/>
+<circle cx="73" cy="243.0" r="17" fill="#334155"/>
+<text x="73" y="249.0" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="106" y="235" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">A visitor wants to attend</text>
+<text x="106" y="257" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#475569">They need the date, the place and the price quickly.</text>
+<rect x="756" y="221" width="74" height="22" rx="11" fill="#334155" fill-opacity="0.12"/>
+<text x="793" y="236" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#334155" text-anchor="middle" letter-spacing="1">INPUT</text>
+<text x="830" y="263" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="11" fill="#64748B" text-anchor="end">time, dl, address</text>
+<path d="M73 282 L73 298 M67 292 L73 299 L79 292" stroke="#94A3B8" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="303" width="820" height="90" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="30" y="303" width="7" height="90" rx="3" fill="#0F766E"/>
+<circle cx="73" cy="348.0" r="17" fill="#0F766E"/>
+<text x="73" y="354.0" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="106" y="331" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">They read the schedule</text>
+<text x="106" y="353" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#475569">A table with headers lets a reader, or a screen reader, find a time and a</text>
+<text x="106" y="371" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#475569">room.</text>
+<rect x="756" y="317" width="74" height="22" rx="11" fill="#0F766E" fill-opacity="0.12"/>
+<text x="793" y="332" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle" letter-spacing="1">WORK</text>
+<text x="830" y="377" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="11" fill="#64748B" text-anchor="end">table, th scope</text>
+<path d="M73 396 L73 412 M67 406 L73 413 L79 406" stroke="#94A3B8" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="417" width="820" height="72" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="30" y="417" width="7" height="72" rx="3" fill="#0F766E"/>
+<circle cx="73" cy="453.0" r="17" fill="#0F766E"/>
+<text x="73" y="459.0" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="106" y="445" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">They open the questions</text>
+<text x="106" y="467" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#475569">Folded answers keep the page short without hiding anything from search.</text>
+<rect x="756" y="431" width="74" height="22" rx="11" fill="#0F766E" fill-opacity="0.12"/>
+<text x="793" y="446" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle" letter-spacing="1">WORK</text>
+<text x="830" y="473" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="11" fill="#64748B" text-anchor="end">details, summary</text>
+<path d="M73 492 L73 508 M67 502 L73 509 L79 502" stroke="#94A3B8" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="513" width="820" height="72" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="30" y="513" width="7" height="72" rx="3" fill="#B45309"/>
+<circle cx="73" cy="549.0" r="17" fill="#B45309"/>
+<text x="73" y="555.0" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="106" y="541" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">The form checks itself</text>
+<text x="106" y="563" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#475569">Required fields and the email type catch mistakes first.</text>
+<rect x="756" y="527" width="74" height="22" rx="11" fill="#B45309" fill-opacity="0.12"/>
+<text x="793" y="542" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#B45309" text-anchor="middle" letter-spacing="1">CHECK</text>
+<text x="830" y="569" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="11" fill="#64748B" text-anchor="end">required, type="email"</text>
+<path d="M73 588 L73 604 M67 598 L73 605 L79 598" stroke="#94A3B8" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="609" width="820" height="72" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="30" y="609" width="7" height="72" rx="3" fill="#B83A0E"/>
+<circle cx="73" cy="645.0" r="17" fill="#B83A0E"/>
+<text x="73" y="651.0" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="106" y="637" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">The choices reach the echo page</text>
+<text x="106" y="659" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#475569">Ticket, track and details appear as names and values.</text>
+<rect x="756" y="623" width="74" height="22" rx="11" fill="#B83A0E" fill-opacity="0.12"/>
+<text x="793" y="638" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#B83A0E" text-anchor="middle" letter-spacing="1">RESULT</text>
+<text x="830" y="665" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="11" fill="#64748B" text-anchor="end">pages/echo.html</text>
+<rect x="30" y="709" width="402" height="128" rx="12" fill="#FEF2F2" stroke="#FCA5A5"/>
+<text x="48" y="734" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C" letter-spacing="1.1">IF IT GOES WRONG</text>
+<text x="48" y="757" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.2" fill="#450A0A">Building the schedule with divs and CSS columns.</text>
+<text x="48" y="776" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.2" fill="#450A0A">It looks like a table, but a screen reader cannot</text>
+<text x="48" y="795" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.2" fill="#450A0A">tell which time belongs to which room.</text>
+<rect x="448" y="709" width="402" height="128" rx="12" fill="#F0FDFA" stroke="#5EEAD4"/>
+<text x="466" y="734" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#0F766E" letter-spacing="1.1">FOR EXPERTS</text>
+<text x="466" y="757" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.2" fill="#042F2E">Event pages can also carry JSON-LD with an Event</text>
+<text x="466" y="776" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.2" fill="#042F2E">type, so a search engine can show the date and</text>
+<text x="466" y="795" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.2" fill="#042F2E">place in its results. The same facts, written once</text>
+<text x="466" y="814" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.2" fill="#042F2E">for people and once for machines.</text>
+<circle cx="36" cy="863" r="6" fill="#334155"/>
+<text x="48" y="867" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#475569">Input</text>
+<circle cx="136" cy="863" r="6" fill="#0F766E"/>
+<text x="148" y="867" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#475569">Work</text>
+<circle cx="236" cy="863" r="6" fill="#B45309"/>
+<text x="248" y="867" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#475569">Check</text>
+<circle cx="336" cy="863" r="6" fill="#6D28D9"/>
+<text x="348" y="867" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#475569">Store</text>
+<circle cx="436" cy="863" r="6" fill="#B83A0E"/>
+<text x="448" y="867" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#475569">Result</text>
+<text x="850" y="867" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#64748B" text-anchor="end">CodeChanakya · Core HTML</text>
+</g>
+<rect x="0.5" y="0.5" width="879" height="890" rx="18" fill="none" stroke="#CBD5E1"/>
+</svg>

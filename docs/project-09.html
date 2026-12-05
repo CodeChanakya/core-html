@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timetable and Price Table | Core HTML</title>
+<meta name="description" content="Project 9 of Core HTML: Timetable and Price Table. Tables are the right element for data with two dimensions: a schedule, a price list, a comparison. They are the wrong el">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 05 · Lists and tables · Project 09 of 41</p>
+    <h1>Timetable and Price Table</h1>
+    <div class="tags">
+      <span class="tag">Beginner</span>
+      <span class="chip" style="background:#fff">table, tr, td, th</span>
+      <span class="chip" style="background:#fff">caption</span>
+      <span class="chip" style="background:#fff">thead, tbody, tfoot</span>
+      <span class="chip" style="background:#fff">scope</span>
+      <span class="chip" style="background:#fff">colspan and rowspan</span>
+      <span class="chip" style="background:#fff">Topics 22 and 23</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>Tables are the right element for data with two dimensions: a schedule, a price list, a comparison. They are the wrong element for page layout, which is a job for CSS.</p>
+        <p>Two tables give you both common shapes. The timetable has headers along the top and down the side, plus one cell that spans two columns. The price table has a footer row and a cell that spans two rows. In both, every header says what it is a header for, so a screen reader can announce &quot;Room B, 09:00, Git for beginners&quot; when you move to a cell.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/05-lists-and-tables/09-timetable-and-price-table/index.html</span></div>
+          <iframe src="demo/09/index.html" title="Live preview of Timetable and Price Table" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/09/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-09.svg"><img src="flows/project-09.svg" alt="Flow of Project 09, Timetable and Price Table, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A train timetable: names down the side, times along the top, and each cell makes sense only with both of them.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>Browsers build an accessibility table model from th, scope, colspan and rowspan. Complex tables with several header levels need the headers attribute or should be split into simpler tables.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>You lay the data on a grid</b> (Input): Rows for one thing each, columns for one kind of value, and a caption naming the table. <span class="mono">table, caption</span></li><li><b>Header cells name their direction</b> (Work): th with scope=&quot;col&quot; heads a column, and th with scope=&quot;row&quot; heads a row. <span class="mono">th scope</span></li><li><b>Spans merge cells</b> (Check): colspan joins columns and rowspan joins rows. The rows around it have fewer td cells. <span class="mono">colspan, rowspan</span></li><li><b>CSS tidies the grid</b> (Work): border-collapse merges borders and nth-child stripes the body rows. <span class="mono">border-collapse</span></li><li><b>Two tables you can navigate by header</b> (Result): A screen reader says the row and column header with every cell. <span class="mono">browser window</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Timetable and Price Table<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Timetable and Price Table<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>Two tables for a one-day workshop. A table is for data that has rows and columns, and every cell should be understood by its row and its column.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Timetable<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;table</span> class=<span class="n">"timetable"</span><span class="k">&gt;</span>
+    <span class="k">&lt;caption</span><span class="k">&gt;</span>Workshop timetable, Saturday<span class="k">&lt;/caption</span><span class="k">&gt;</span>
+    <span class="k">&lt;thead</span><span class="k">&gt;</span>
+      <span class="k">&lt;tr</span><span class="k">&gt;</span>
+        <span class="k">&lt;th</span> scope=<span class="n">"col"</span><span class="k">&gt;</span>Time<span class="k">&lt;/th</span><span class="k">&gt;</span>
+        <span class="k">&lt;th</span> scope=<span class="n">"col"</span><span class="k">&gt;</span>Room A<span class="k">&lt;/th</span><span class="k">&gt;</span>
+        <span class="k">&lt;th</span> scope=<span class="n">"col"</span><span class="k">&gt;</span>Room B<span class="k">&lt;/th</span><span class="k">&gt;</span>
+      <span class="k">&lt;/tr</span><span class="k">&gt;</span>
+    <span class="k">&lt;/thead</span><span class="k">&gt;</span>
+    <span class="k">&lt;tbody</span><span class="k">&gt;</span>
+      <span class="k">&lt;tr</span><span class="k">&gt;</span>
+        <span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span>09:00<span class="k">&lt;/th</span><span class="k">&gt;</span>
+        <span class="k">&lt;td</span><span class="k">&gt;</span>HTML basics<span class="k">&lt;/td</span><span class="k">&gt;</span>
+        <span class="k">&lt;td</span><span class="k">&gt;</span>Git for beginners<span class="k">&lt;/td</span><span class="k">&gt;</span>
+      <span class="k">&lt;/tr</span><span class="k">&gt;</span>
+      <span class="k">&lt;tr</span><span class="k">&gt;</span>
+        <span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span>10:30<span class="k">&lt;/th</span><span class="k">&gt;</span>
+        <span class="k">&lt;td</span> colspan=<span class="n">"2"</span><span class="k">&gt;</span>Break, tea and snacks<span class="k">&lt;/td</span><span class="k">&gt;</span>
+      <span class="k">&lt;/tr</span><span class="k">&gt;</span>
+      <span class="k">&lt;tr</span><span class="k">&gt;</span>
+        <span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span>11:00<span class="k">&lt;/th</span><span class="k">&gt;</span>
+        <span class="k">&lt;td</span><span class="k">&gt;</span>Forms<span class="k">&lt;/td</span><span class="k">&gt;</span>
+        <span class="k">&lt;td</span><span class="k">&gt;</span>Command line tour<span class="k">&lt;/td</span><span class="k">&gt;</span>
+      <span class="k">&lt;/tr</span><span class="k">&gt;</span>
+    <span class="k">&lt;/tbody</span><span class="k">&gt;</span>
+  <span class="k">&lt;/table</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Prices<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;table</span> class=<span class="n">"prices"</span><span class="k">&gt;</span>
+    <span class="k">&lt;caption</span><span class="k">&gt;</span>Ticket prices in rupees<span class="k">&lt;/caption</span><span class="k">&gt;</span>
+    <span class="k">&lt;thead</span><span class="k">&gt;</span>
+      <span class="k">&lt;tr</span><span class="k">&gt;</span>
+        <span class="k">&lt;th</span> scope=<span class="n">"col"</span><span class="k">&gt;</span>Ticket<span class="k">&lt;/th</span><span class="k">&gt;</span>
+        <span class="k">&lt;th</span> scope=<span class="n">"col"</span><span class="k">&gt;</span>Price<span class="k">&lt;/th</span><span class="k">&gt;</span>
+        <span class="k">&lt;th</span> scope=<span class="n">"col"</span><span class="k">&gt;</span>Includes<span class="k">&lt;/th</span><span class="k">&gt;</span>
+      <span class="k">&lt;/tr</span><span class="k">&gt;</span>
+    <span class="k">&lt;/thead</span><span class="k">&gt;</span>
+    <span class="k">&lt;tbody</span><span class="k">&gt;</span>
+      <span class="k">&lt;tr</span><span class="k">&gt;</span>
+        <span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span>Student<span class="k">&lt;/th</span><span class="k">&gt;</span>
+        <span class="k">&lt;td</span><span class="k">&gt;</span>500<span class="k">&lt;/td</span><span class="k">&gt;</span>
+        <span class="k">&lt;td</span> rowspan=<span class="n">"2"</span><span class="k">&gt;</span>Lunch and notes<span class="k">&lt;/td</span><span class="k">&gt;</span>
+      <span class="k">&lt;/tr</span><span class="k">&gt;</span>
+      <span class="k">&lt;tr</span><span class="k">&gt;</span>
+        <span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span>Standard<span class="k">&lt;/th</span><span class="k">&gt;</span>
+        <span class="k">&lt;td</span><span class="k">&gt;</span>900<span class="k">&lt;/td</span><span class="k">&gt;</span>
+      <span class="k">&lt;/tr</span><span class="k">&gt;</span>
+    <span class="k">&lt;/tbody</span><span class="k">&gt;</span>
+    <span class="k">&lt;tfoot</span><span class="k">&gt;</span>
+      <span class="k">&lt;tr</span><span class="k">&gt;</span>
+        <span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span>Group of ten<span class="k">&lt;/th</span><span class="k">&gt;</span>
+        <span class="k">&lt;td</span> colspan=<span class="n">"2"</span><span class="k">&gt;</span>7,000 for the group<span class="k">&lt;/td</span><span class="k">&gt;</span>
+      <span class="k">&lt;/tr</span><span class="k">&gt;</span>
+    <span class="k">&lt;/tfoot</span><span class="k">&gt;</span>
+  <span class="k">&lt;/table</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">body</span> {
+  <span class="k">font-family</span>: system-ui, sans-serif;
+  <span class="k">color</span>: <span class="n">#1a1a1a</span>;
+  <span class="k">max-width</span>: 44rem;
+  <span class="k">margin</span>: 2rem auto;
+  <span class="k">padding</span>: 0 1rem;
+}
+
+<span class="t">h1, h2</span> { color: <span class="n">#0b3d5c</span>; }
+
+<span class="c">/* Collapse the double borders between cells into one. */</span>
+<span class="t">table</span> {
+  <span class="k">border-collapse</span>: collapse;
+  <span class="k">width</span>: 100%;
+  <span class="k">margin-bottom</span>: 1.5rem;
+}
+
+<span class="t">caption</span> {
+  <span class="k">text-align</span>: left;
+  <span class="k">font-weight</span>: 700;
+  <span class="k">padding</span>: 0.5rem 0;
+}
+
+<span class="t">th, td</span> {
+  <span class="k">border</span>: 1px solid <span class="n">#8a97a3</span>;
+  <span class="k">padding</span>: 0.5rem 0.75rem;
+  <span class="k">text-align</span>: left;
+}
+
+<span class="c">/* Column headers get a tinted background; row headers stay plain. */</span>
+<span class="t">thead th</span> { background-color: <span class="n">#dbe9f4</span>; }
+
+<span class="c">/* Stripe every second body row so the eye can follow it across. */</span>
+tbody tr:nth-child(even) { background-color: <span class="n">#f3f6f9</span>; }
+
+<span class="t">tfoot th, tfoot td</span> { background-color: <span class="n">#f0e6d2</span>; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;table&gt;</td><td>The whole table. It contains rows, and each row contains cells.</td></tr>
+<tr><td>&lt;caption&gt;</td><td>The title of the table. It is the first child of table, and screen readers announce it before the table starts. Better than a heading placed above, because it is part of the table.</td></tr>
+<tr><td>&lt;thead&gt; &lt;tbody&gt; &lt;tfoot&gt;</td><td>Group the rows into a header, a body and a footer. The groups help styling and help assistive tools understand the table. Browsers add a tbody for you if you leave it out, but write it anyway.</td></tr>
+<tr><td>&lt;tr&gt;</td><td>A table row.</td></tr>
+<tr><td>&lt;th scope=&quot;col&quot;&gt;</td><td>A header cell for a column. scope=&quot;col&quot; says the cells below it are described by it.</td></tr>
+<tr><td>&lt;th scope=&quot;row&quot;&gt;</td><td>A header cell for a row: the time down the side. scope=&quot;row&quot; says the cells to its right belong to it. Header cells are how a screen reader knows what each data cell means.</td></tr>
+<tr><td>&lt;td&gt;</td><td>A data cell.</td></tr>
+<tr><td>colspan=&quot;2&quot;</td><td>The cell stretches across two columns. The row then has fewer td elements, since the one cell covers two.</td></tr>
+<tr><td>rowspan=&quot;2&quot;</td><td>The cell stretches down two rows. The row below leaves that column out.</td></tr>
+<tr><td>border-collapse: collapse</td><td>Merges the borders of neighbouring cells into one line, so the table is not drawn with double lines.</td></tr>
+<tr><td>tbody tr:nth-child(even)</td><td>Selects every second body row. Striping helps readers follow a row across a wide table.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/05-lists-and-tables/09-timetable-and-price-table/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Add a 12:30 row to the timetable with a different session in each room.<details class="hint"><summary>Hint</summary><p>A row needs a th with scope=&quot;row&quot; and two td cells.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add a &quot;Room C&quot; column to the timetable.<details class="hint"><summary>Hint</summary><p>Every row needs one more cell, including the break row. Its colspan changes from 2 to 3.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add a third ticket type, &quot;Early bird&quot;, between Student and Standard.<details class="hint"><summary>Hint</summary><p>The rowspan on &quot;Lunch and notes&quot; must grow to cover all three rows.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Make the timetable&#x27;s Room A column 50% wider, using the col element and a width.<details class="hint"><summary>Hint</summary><p>colgroup and col sit between caption and thead.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Right-align the numbers in the price column so the digits line up.<details class="hint"><summary>Hint</summary><p>Give the cells a class and use text-align: right in the CSS.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Rebuild the timetable with the days as columns and the times as rows, for a whole week. Check that every header cell still has its scope.<details class="hint"><summary>Hint</summary><p>The caption still names the table. Every cell must be reachable from a column header and a row header.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 1, 3 and 5 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A table inside a paragraph</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-table-in-paragraph.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>Prices:
+    <span class="k">&lt;table</span><span class="k">&gt;</span>
+      <span class="k">&lt;caption</span><span class="k">&gt;</span>Prices<span class="k">&lt;/caption</span><span class="k">&gt;</span>
+      <span class="k">&lt;tbody</span><span class="k">&gt;</span>
+        <span class="k">&lt;tr</span><span class="k">&gt;</span>
+          <span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span>Student<span class="k">&lt;/th</span><span class="k">&gt;</span>
+          <span class="k">&lt;td</span><span class="k">&gt;</span>500<span class="k">&lt;/td</span><span class="k">&gt;</span>
+        <span class="k">&lt;/tr</span><span class="k">&gt;</span>
+      <span class="k">&lt;/tbody</span><span class="k">&gt;</span>
+    <span class="k">&lt;/table</span><span class="k">&gt;</span>
+  <span class="k">&lt;/p</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>A paragraph cannot hold a table. The parser closes the paragraph just before the table, and the final closing p is left over.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A cell directly inside the table</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-cell-outside-row.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;table</span><span class="k">&gt;</span>
+    <span class="k">&lt;caption</span><span class="k">&gt;</span>Prices<span class="k">&lt;/caption</span><span class="k">&gt;</span>
+    <span class="k">&lt;td</span><span class="k">&gt;</span>Student<span class="k">&lt;/td</span><span class="k">&gt;</span>
+  <span class="k">&lt;/table</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>td belongs inside a tr. Browsers repair it by adding the missing tbody and tr, so the table appears, but the page source no longer matches the page.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A span that is not a number</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-bad-colspan.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;table</span><span class="k">&gt;</span>
+    <span class="k">&lt;caption</span><span class="k">&gt;</span>Prices<span class="k">&lt;/caption</span><span class="k">&gt;</span>
+    <span class="k">&lt;tbody</span><span class="k">&gt;</span>
+      <span class="k">&lt;tr</span><span class="k">&gt;</span>
+        <span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span>Student<span class="k">&lt;/th</span><span class="k">&gt;</span>
+        <span class="k">&lt;td</span> colspan=<span class="n">"two"</span><span class="k">&gt;</span>500<span class="k">&lt;/td</span><span class="k">&gt;</span>
+      <span class="k">&lt;/tr</span><span class="k">&gt;</span>
+    <span class="k">&lt;/tbody</span><span class="k">&gt;</span>
+  <span class="k">&lt;/table</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>colspan takes a whole number. With &quot;two&quot; the browser falls back to 1, and the cell sits in a single column.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">05-lists-and-tables/09-timetable-and-price-table</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-08.html"><span class="k2">Previous</span><span class="v">08 Menu Board</span></a>
+      <a class="navcard" href="project-10.html"><span class="k2">Next</span><span class="v">10 Block vs Inline Lab</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

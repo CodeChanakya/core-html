@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Embeds and Dialog</title>
+  <link rel="stylesheet" href="ex01.css">
+  <script src="../dialog.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Embeds and Dialog</h1>
+  </header>
+  <main>
+    <section aria-labelledby="h-frame">
+      <h2 id="h-frame">An embedded page</h2>
+      <p>An iframe shows another page inside this one. Always give it a title.</p>
+      <iframe src="../pages/embed.html" title="A small page about iframes" width="600" height="180" loading="lazy" sandbox></iframe>
+    </section>
+
+    <section aria-labelledby="h-faq">
+      <h2 id="h-faq">Questions</h2>
+      <details open>
+        <summary>What does details do?</summary>
+        <p>It shows or hides content when the summary is clicked, with no script.</p>
+      </details>
+      <details>
+        <summary>Is it keyboard friendly?</summary>
+        <p>Yes. Tab to the summary and press Enter or Space.</p>
+      </details>
+      <details>
+        <summary>Can I style it?</summary>
+        <p>Yes. The summary and the content are ordinary elements.</p>
+      </details>
+    </section>
+
+    <section aria-labelledby="h-dialog">
+      <h2 id="h-dialog">A dialog</h2>
+      <button type="button" id="open-dialog" class="btn">Open the dialog</button>
+      <p id="result" role="status">No choice made yet.</p>
+      <dialog id="dlg" aria-labelledby="dlg-title">
+        <h3 id="dlg-title">Delete this note?</h3>
+        <p>This cannot be undone.</p>
+        <form method="dialog">
+          <button type="submit" value="cancel" class="btn">Cancel</button>
+          <button type="submit" value="delete" class="btn danger">Delete</button>
+        </form>
+      </dialog>
+    </section>
+  </main>
+</body>
+</html>

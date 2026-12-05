@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popover Help | Core HTML</title>
+<meta name="description" content="Project 30 of Core HTML: Popover Help. Help bubbles, menus and notices used to need a script that opened them, closed them, handled Escape, handled clicks outs">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 10 · Web APIs · Project 30 of 41</p>
+    <h1>Popover Help</h1>
+    <div class="tags">
+      <span class="tag">Intermediate</span>
+      <span class="chip" style="background:#fff">popover</span>
+      <span class="chip" style="background:#fff">popovertarget</span>
+      <span class="chip" style="background:#fff">Light dismiss</span>
+      <span class="chip" style="background:#fff">Top layer</span>
+      <span class="chip" style="background:#fff">Topic 52</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>Help bubbles, menus and notices used to need a script that opened them, closed them, handled Escape, handled clicks outside and gave focus back, and every site wrote it slightly differently and slightly wrong. The popover attribute moves all of that into the browser.</p>
+        <p>This page has two help bubbles that close on Escape or on a click elsewhere, and a notice that stays open until its Close button is pressed. There is not a line of JavaScript.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/10-web-apis/30-popover-help/index.html</span></div>
+          <iframe src="demo/30/index.html" title="Live preview of Popover Help" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/30/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-30.svg"><img src="flows/project-30.svg" alt="Flow of Project 30, Popover Help, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A shop assistant who knows when to speak and when to step back: they appear when called, leave when you move away, and take you back to where you were.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>A popover is not a modal. The page behind stays interactive, and nothing traps focus. For something the user must answer before going on, use dialog with showModal(), which blocks the page and traps focus.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>A button points at a popover</b> (Input): popovertarget holds the id of the element to open. That is the whole wiring. <span class="mono">popovertarget</span></li><li><b>The browser opens it in the top layer</b> (Work): Above everything, regardless of z-index or overflow on its parents. <span class="mono">popover, top layer</span></li><li><b>Light dismiss closes it</b> (Work): Escape, or a click elsewhere, closes an auto popover. Opening another closes it too. <span class="mono">auto</span></li><li><b>Focus goes back to the button</b> (Check): The user stays where they were. No script, no lost place. <span class="mono">focus return</span></li><li><b>A manual popover stays</b> (Result): The notice stays until the Close button, which uses popovertargetaction=&quot;hide&quot;. <span class="mono">popover=&quot;manual&quot;</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Popover Help<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span><span class="k">&gt;</span>
+    <span class="k">&lt;h1</span><span class="k">&gt;</span>Popover Help<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>Help bubbles with no JavaScript. The browser opens them, closes them, handles Escape and returns focus.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-auto"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-auto"</span><span class="k">&gt;</span>Help bubbles<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>These close on Escape, or when you click anywhere else. Opening one closes the other.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>
+        <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn"</span> id=<span class="n">"b-html"</span> popovertarget=<span class="n">"tip-html"</span><span class="k">&gt;</span>What is HTML?<span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> id=<span class="n">"tip-html"</span> popover<span class="k">&gt;</span>
+        <span class="k">&lt;h3</span><span class="k">&gt;</span>HTML<span class="k">&lt;/h3</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>The language that gives a web page its structure: headings, paragraphs, links, images and forms.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>
+        <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn"</span> id=<span class="n">"b-css"</span> popovertarget=<span class="n">"tip-css"</span><span class="k">&gt;</span>What is CSS?<span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> id=<span class="n">"tip-css"</span> popover<span class="k">&gt;</span>
+        <span class="k">&lt;h3</span><span class="k">&gt;</span>CSS<span class="k">&lt;/h3</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>The language that says how that structure looks: colors, sizes, spacing and layout.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-manual"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-manual"</span><span class="k">&gt;</span>A notice that stays<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>This one stays open until you close it, even if you click elsewhere.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>
+        <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn"</span> id=<span class="n">"b-notice"</span> popovertarget=<span class="n">"notice"</span><span class="k">&gt;</span>Show notice<span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> id=<span class="n">"notice"</span> popover=<span class="n">"manual"</span><span class="k">&gt;</span>
+        <span class="k">&lt;h3</span><span class="k">&gt;</span>New in this version<span class="k">&lt;/h3</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>Every project now has a Fix It exercise.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+        <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn"</span> id=<span class="n">"b-close"</span> popovertarget=<span class="n">"notice"</span> popovertargetaction=<span class="n">"hide"</span><span class="k">&gt;</span>Close<span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.5; }
+<span class="t">header</span> { padding: 1rem; background-color: <span class="n">#6a1b9a</span>; color: <span class="n">#ffffff</span>; }
+<span class="t">header h1</span> { margin: 0; }
+<span class="t">main</span> { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+<span class="t">h2</span> { color: <span class="n">#6a1b9a</span>; }
+:focus-visible { outline: 3px solid <span class="n">#f5a300</span>; outline-offset: 2px; }
+
+<span class="t">.btn</span> { font: inherit; font-weight: 600; padding: 0.5rem 1rem; background-color: <span class="n">#6a1b9a</span>; color: <span class="n">#ffffff</span>; border: 0; border-radius: 8px; cursor: pointer; }
+
+<span class="c">/* A popover is hidden until it is open. When open it sits in the top layer, above everything else. */</span>
+<span class="t">[popover]</span> { max-width: 20rem; padding: 1rem 1.25rem; color: <span class="n">#1a1a1a</span>; background-color: <span class="n">#ffffff</span>; border: 2px solid <span class="n">#6a1b9a</span>; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
+<span class="t">[popover] h3</span> { margin: 0 0 0.25rem; color: <span class="n">#6a1b9a</span>; }
+<span class="t">[popover] p</span> { margin: 0 0 0.5rem; }
+[popover]:popover-open { animation: pop 150ms ease-out; }
+#notice::backdrop { background-color: rgba(0, 0, 0, 0.2); }
+
+<span class="t">@keyframes pop</span> { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { [popover]:popover-open { animation: none; } }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;div popover&gt;</td><td>The element is hidden until opened. When open it is drawn in the top layer, above all other content, no matter its z-index or its parents.</td></tr>
+<tr><td>popovertarget=&quot;tip-html&quot;</td><td>On a button: toggles the popover with that id. The browser also tells a screen reader the button is expanded or collapsed.</td></tr>
+<tr><td>popover (auto)</td><td>Light dismiss: Escape closes it, a click outside closes it, and opening another auto popover closes this one.</td></tr>
+<tr><td>popover=&quot;manual&quot;</td><td>No light dismiss. It stays open until something closes it, here the Close button.</td></tr>
+<tr><td>popovertargetaction=&quot;hide&quot;</td><td>Says what the button does: show, hide or toggle (the default).</td></tr>
+<tr><td>:popover-open</td><td>A pseudo-class that matches a popover while it is open. Use it for open-only styling and animation.</td></tr>
+<tr><td>::backdrop</td><td>The layer behind a popover in the top layer. Here the notice dims the page slightly.</td></tr>
+<tr><td>Focus returns on close</td><td>When a popover closes, focus goes back to the button that opened it. No script is needed to keep the place.</td></tr>
+<tr><td>prefers-reduced-motion</td><td>People who ask for less movement get no animation. A fade or a small scale is still motion.</td></tr>
+<tr><td>Not a dialog</td><td>A popover is not modal: the page behind stays usable. Use dialog with showModal() when the user must answer first.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/10-web-apis/30-popover-help/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Open a help bubble, then press Escape. Where does keyboard focus go? Open the other one: what happens to the first?<details class="hint"><summary>Hint</summary><p>Focus returns to the button that opened it. With auto popovers, opening one closes the other.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add a third help bubble that explains the word &quot;browser&quot;.<details class="hint"><summary>Hint</summary><p>Copy a button and a div. Match the id and the popovertarget.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Change the border color and the corner radius of the bubbles.<details class="hint"><summary>Hint</summary><p>They are all [popover] rules in the CSS.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Turn the first help bubble into a manual one, and give it a Close button. What changes about Escape?<details class="hint"><summary>Hint</summary><p>Add popover=&quot;manual&quot; and a button with popovertargetaction=&quot;hide&quot;. Escape then does nothing.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Make the notice open and close with the same button, using popovertargetaction=&quot;toggle&quot;.<details class="hint"><summary>Hint</summary><p>toggle is the default, so removing popovertargetaction does the same thing.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Give the popovers a small arrow that points at their button, using CSS anchor positioning. Look up anchor-name and position-anchor.<details class="hint"><summary>Hint</summary><p>Give each button an anchor-name and each popover a position-anchor. Check the browser support first.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 2, 3 and 4 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>Two popovers with the same id</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-duplicate-popover-id.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;button</span> type=<span class="n">"button"</span> popovertarget=<span class="n">"tip"</span><span class="k">&gt;</span>Help<span class="k">&lt;/button</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> id=<span class="n">"tip"</span> popover<span class="k">&gt;</span>First<span class="k">&lt;/div</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> id=<span class="n">"tip"</span> popover<span class="k">&gt;</span>Second<span class="k">&lt;/div</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The button always opens the first one. The second can never be reached, and the page gives no sign of it. Every popover needs its own id.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A popover value that does not exist</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-bad-popover-value.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> id=<span class="n">"tip"</span> popover=<span class="n">"sticky"</span><span class="k">&gt;</span>Help<span class="k">&lt;/div</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>popover accepts auto, manual or hint (or nothing, which means auto). &quot;sticky&quot; is not a value, so the browser falls back to auto and the bubble closes when you did not want it to.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A popover button with no type</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-button-without-type.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;button</span> popovertarget=<span class="n">"tip"</span><span class="k">&gt;</span>Help<span class="k">&lt;/button</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> id=<span class="n">"tip"</span> popover<span class="k">&gt;</span>Help text<span class="k">&lt;/div</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>In a form, an untyped button also submits the form. Always type=&quot;button&quot; for buttons that only open or close something.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">10-web-apis/30-popover-help</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-29.html"><span class="k2">Previous</span><span class="v">29 Kanban Board</span></a>
+      <a class="navcard" href="project-31.html"><span class="k2">Next</span><span class="v">31 Notes with Storage</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

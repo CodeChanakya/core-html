@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encoding Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="encoding.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Encoding Lab</h1>
+  </header>
+  <main>
+    <p>Every page is bytes on the wire. This page is saved as UTF-8, and its first line in the head says so. Type anything below and see the same text counted four ways.</p>
+
+    <p>
+      <label for="text">Your text</label>
+      <input type="text" id="text" value="Hello" autocomplete="off">
+    </p>
+
+    <section aria-labelledby="h-count">
+      <h2 id="h-count">Four ways to count</h2>
+      <dl class="counts">
+        <div><dt>UTF-8 bytes</dt><dd id="n-bytes"></dd></div>
+        <div><dt>Code points</dt><dd id="n-points"></dd></div>
+        <div><dt>UTF-16 units</dt><dd id="n-units"></dd></div>
+        <div><dt>Graphemes (what you see)</dt><dd id="n-graphemes"></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="h-view">
+      <h2 id="h-view">Under the surface</h2>
+      <dl class="views">
+        <dt>Bytes in hex</dt>
+        <dd><code id="hex"></code></dd>
+        <dt>Code points</dt>
+        <dd><code id="points"></code></dd>
+        <dt>Safe to put in HTML</dt>
+        <dd><code id="escaped"></code></dd>
+        <dt>Read with the wrong table</dt>
+        <dd><code id="mojibake"></code></dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="h-dir">
+      <h2 id="h-dir">Direction</h2>
+      <p>Some languages run right to left. The dir attribute tells the browser, and lang tells a screen reader how to pronounce it.</p>
+      <p id="rtl" dir="rtl" lang="ar">مرحبا بالعالم</p>
+    </section>
+  </main>
+</body>
+</html>

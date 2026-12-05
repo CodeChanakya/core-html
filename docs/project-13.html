@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layout Lab | Core HTML</title>
+<meta name="description" content="Project 13 of Core HTML: Layout Lab. Putting things where you want them is the part of web design that frustrates most beginners. It gets easier once you kno">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 06 · Structure and layout · Project 13 of 41</p>
+    <h1>Layout Lab</h1>
+    <div class="tags">
+      <span class="tag">Intermediate</span>
+      <span class="chip" style="background:#fff">float and clear</span>
+      <span class="chip" style="background:#fff">Flexbox</span>
+      <span class="chip" style="background:#fff">Grid</span>
+      <span class="chip" style="background:#fff">grid-template-areas</span>
+      <span class="chip" style="background:#fff">Topic 30</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>Putting things where you want them is the part of web design that frustrates most beginners. It gets easier once you know that there are three tools and each has one job. Float wraps text around a picture. Flexbox lays items in a line, along one axis. Grid lays them in rows and columns, along two.</p>
+        <p>The lab uses all three on one page.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/06-structure-and-layout/13-layout-lab/index.html</span></div>
+          <iframe src="demo/13/index.html" title="Live preview of Layout Lab" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/13/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-13.svg"><img src="flows/project-13.svg" alt="Flow of Project 13, Layout Lab, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>Three ways to arrange a room: wrap text around a picture, line chairs up along one wall, or mark out a grid on the floor.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>Flexbox and grid are layout modes, not properties of the children. The parent sets the mode and the children obey. Grid is two-dimensional, flexbox is content-driven in one dimension.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>Pick the tool for the job</b> (Input): Float wraps text, flexbox arranges along one axis, grid arranges rows and columns. <span class="mono">float, flex, grid</span></li><li><b>Float moves one element aside</b> (Work): The image goes left and the text flows around, then a clear fix contains it. <span class="mono">float, clear</span></li><li><b>Flexbox shares one line</b> (Work): Items sit side by side and share space, spread by justify-content. <span class="mono">display: flex</span></li><li><b>Grid places in two directions</b> (Work): Columns are declared once, and rows appear as items fill them. Areas give regions names. <span class="mono">display: grid</span></li><li><b>Boxes where you expected</b> (Result): Look at the page: the cards share a row, and the sidebar sits beside the main area. <span class="mono">browser window</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Layout Lab<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Layout Lab<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>Three tools, three jobs. Float wraps text around a picture, flexbox lines things up in one direction, and grid arranges rows and columns together.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Float: text wraps around a picture<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> class=<span class="n">"float-demo"</span><span class="k">&gt;</span>
+    <span class="k">&lt;img</span> class=<span class="n">"float-img"</span> src=<span class="n">"images/hills.svg"</span> alt=<span class="n">"Blue hills under a pale sky with a yellow sun"</span> width=<span class="n">"160"</span> height=<span class="n">"120"</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>Float was invented to let text flow around a picture, as in a magazine. It was later pushed into building whole page layouts, which it was never made for. Today it is the right tool for exactly this job and not much else.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;/div</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Flexbox: one direction<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> class=<span class="n">"flex-row"</span><span class="k">&gt;</span>
+    <span class="k">&lt;span</span><span class="k">&gt;</span>Logo<span class="k">&lt;/span</span><span class="k">&gt;</span>
+    <span class="k">&lt;span</span><span class="k">&gt;</span>Home<span class="k">&lt;/span</span><span class="k">&gt;</span>
+    <span class="k">&lt;span</span><span class="k">&gt;</span>About<span class="k">&lt;/span</span><span class="k">&gt;</span>
+    <span class="k">&lt;span</span><span class="k">&gt;</span>Contact<span class="k">&lt;/span</span><span class="k">&gt;</span>
+  <span class="k">&lt;/div</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> class=<span class="n">"cards-flex"</span><span class="k">&gt;</span>
+    <span class="k">&lt;div</span> class=<span class="n">"card"</span><span class="k">&gt;</span>Card one<span class="k">&lt;/div</span><span class="k">&gt;</span>
+    <span class="k">&lt;div</span> class=<span class="n">"card"</span><span class="k">&gt;</span>Card two<span class="k">&lt;/div</span><span class="k">&gt;</span>
+    <span class="k">&lt;div</span> class=<span class="n">"card"</span><span class="k">&gt;</span>Card three<span class="k">&lt;/div</span><span class="k">&gt;</span>
+  <span class="k">&lt;/div</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Grid: rows and columns<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> class=<span class="n">"grid"</span><span class="k">&gt;</span>
+    <span class="k">&lt;div</span> class=<span class="n">"cell"</span><span class="k">&gt;</span>1<span class="k">&lt;/div</span><span class="k">&gt;</span>
+    <span class="k">&lt;div</span> class=<span class="n">"cell"</span><span class="k">&gt;</span>2<span class="k">&lt;/div</span><span class="k">&gt;</span>
+    <span class="k">&lt;div</span> class=<span class="n">"cell"</span><span class="k">&gt;</span>3<span class="k">&lt;/div</span><span class="k">&gt;</span>
+    <span class="k">&lt;div</span> class=<span class="n">"cell"</span><span class="k">&gt;</span>4<span class="k">&lt;/div</span><span class="k">&gt;</span>
+    <span class="k">&lt;div</span> class=<span class="n">"cell"</span><span class="k">&gt;</span>5<span class="k">&lt;/div</span><span class="k">&gt;</span>
+    <span class="k">&lt;div</span> class=<span class="n">"cell"</span><span class="k">&gt;</span>6<span class="k">&lt;/div</span><span class="k">&gt;</span>
+  <span class="k">&lt;/div</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Grid areas: a page layout<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> class=<span class="n">"layout"</span><span class="k">&gt;</span>
+    <span class="k">&lt;div</span> class=<span class="n">"area-header"</span><span class="k">&gt;</span>Header<span class="k">&lt;/div</span><span class="k">&gt;</span>
+    <span class="k">&lt;div</span> class=<span class="n">"area-side"</span><span class="k">&gt;</span>Sidebar<span class="k">&lt;/div</span><span class="k">&gt;</span>
+    <span class="k">&lt;div</span> class=<span class="n">"area-main"</span><span class="k">&gt;</span>Main content<span class="k">&lt;/div</span><span class="k">&gt;</span>
+    <span class="k">&lt;div</span> class=<span class="n">"area-footer"</span><span class="k">&gt;</span>Footer<span class="k">&lt;/div</span><span class="k">&gt;</span>
+  <span class="k">&lt;/div</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">body</span> {
+  <span class="k">font-family</span>: system-ui, sans-serif;
+  <span class="k">color</span>: <span class="n">#1a1a1a</span>;
+  <span class="k">max-width</span>: 44rem;
+  <span class="k">margin</span>: 2rem auto;
+  <span class="k">padding</span>: 0 1rem;
+  <span class="k">line-height</span>: 1.5;
+}
+<span class="t">*</span> { box-sizing: border-box; }
+<span class="t">h1, h2</span> { color: <span class="n">#0b3d5c</span>; }
+
+<span class="c">/* FLOAT: the image moves left, and the text flows around it. */</span>
+<span class="t">.float-img</span> { float: left; margin: 0 1rem 0.5rem 0; }
+<span class="c">/* A float takes its box out of the flow, so the parent needs to be told to contain it. */</span>
+.float-demo::after { content: ""; display: block; clear: both; }
+
+<span class="c">/* FLEX: one axis. justify-content spreads items along it. */</span>
+<span class="t">.flex-row</span> {
+  <span class="k">display</span>: flex;
+  <span class="k">justify-content</span>: space-between;
+  <span class="k">align-items</span>: center;
+  <span class="k">padding</span>: 0.75rem 1rem;
+  <span class="k">background-color</span>: <span class="n">#0b3d5c</span>;
+  <span class="k">color</span>: <span class="n">#ffffff</span>;
+}
+<span class="t">.cards-flex</span> { display: flex; gap: 1rem; margin-top: 1rem; }
+<span class="t">.card</span> {
+  <span class="k">flex</span>: 1;
+  <span class="k">padding</span>: 1rem;
+  <span class="k">background-color</span>: <span class="n">#dbe9f4</span>;
+  <span class="k">border</span>: 1px solid <span class="n">#5b8db8</span>;
+  <span class="k">text-align</span>: center;
+}
+
+<span class="c">/* GRID: two axes. repeat(3, 1fr) makes three equal columns. */</span>
+<span class="t">.grid</span> {
+  <span class="k">display</span>: grid;
+  <span class="k">grid-template-columns</span>: repeat(3, 1fr);
+  <span class="k">gap</span>: 1rem;
+}
+<span class="t">.cell</span> {
+  <span class="k">padding</span>: 1rem;
+  <span class="k">background-color</span>: <span class="n">#d9f0e3</span>;
+  <span class="k">border</span>: 1px solid <span class="n">#4c9a6a</span>;
+  <span class="k">text-align</span>: center;
+}
+
+<span class="c">/* GRID AREAS: name the regions, then place elements in them. */</span>
+<span class="t">.layout</span> {
+  <span class="k">display</span>: grid;
+  <span class="k">grid-template-columns</span>: 12rem 1fr;
+  <span class="k">grid-template-areas</span>:
+    "header header"
+    "side   main"
+    "footer footer";
+  <span class="k">gap</span>: 0.5rem;
+}
+.layout &gt; div { padding: 1rem; background-color: <span class="n">#f0e6d2</span>; border: 1px solid <span class="n">#b59a5b</span>; }
+<span class="t">.area-header</span> { grid-area: header; }
+<span class="t">.area-side</span> { grid-area: side; }
+<span class="t">.area-main</span> { grid-area: main; }
+<span class="t">.area-footer</span> { grid-area: footer; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>float: left</td><td>Moves the element to the left and lets the text flow around it. The element leaves the normal flow, so its parent may collapse around it.</td></tr>
+<tr><td>clear: both</td><td>Pushes an element below any floats. The ::after trick on the parent stretches it to contain the float.</td></tr>
+<tr><td>display: flex</td><td>Makes the children flex items laid out in a row, along the main axis.</td></tr>
+<tr><td>justify-content: space-between</td><td>Spreads items along the main axis, with the first at the start and the last at the end.</td></tr>
+<tr><td>align-items: center</td><td>Aligns items across the other axis, here vertically.</td></tr>
+<tr><td>flex: 1</td><td>Each card grows to take an equal share of the space.</td></tr>
+<tr><td>gap</td><td>Space between items, for both flex and grid. Better than margins on the children.</td></tr>
+<tr><td>display: grid</td><td>Makes the children grid items placed in rows and columns.</td></tr>
+<tr><td>grid-template-columns: repeat(3, 1fr)</td><td>Three columns, each one fraction of the free space. Six cells fill two rows automatically.</td></tr>
+<tr><td>grid-template-areas</td><td>Names the regions of the layout as a picture in text. Each element then picks its region with grid-area. The sidebar is a fixed 12rem and the main area takes the rest.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/06-structure-and-layout/13-layout-lab/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Float the image to the right instead of the left, and fix its margin.<details class="hint"><summary>Hint</summary><p>float: right, and swap the margin so the gap is on the left.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add a fourth card to the flex row and check all four share one line.<details class="hint"><summary>Hint</summary><p>Copy a card. flex: 1 gives each an equal share.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Change the grid to four columns. How many rows are the six cells now?<details class="hint"><summary>Hint</summary><p>Change the number in repeat(). Two rows, the second one partly empty.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Make the flex row stack its items in a column, and explain which axis justify-content now works on.<details class="hint"><summary>Hint</summary><p>flex-direction: column swaps the main axis.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Make the sidebar twice as wide. Which single value do you change?<details class="hint"><summary>Hint</summary><p>The first value in grid-template-columns.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Rebuild the card row with grid instead of flexbox, so the three cards stay equal. When would you still pick flexbox?<details class="hint"><summary>Hint</summary><p>grid-template-columns: repeat(3, 1fr). Flexbox is better when the number of items is unknown.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 1, 2 and 3 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>Floating with an old attribute</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-align-attribute.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;img</span> src=<span class="n">"x.svg"</span> alt=<span class="n">"Sun"</span> width=<span class="n">"10"</span> height=<span class="n">"10"</span> align=<span class="n">"right"</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The align attribute on images did what float does now. It was removed from the standard, and CSS replaced it.</p>
+        </div>
+        <div class="broken-item">
+          <h3>Centering with a removed element</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-center-tag.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;center</span><span class="k">&gt;</span>Centered<span class="k">&lt;/center</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The center element is gone from HTML. In CSS, margin: 0 auto centers a block, and flexbox or grid centers anything.</p>
+        </div>
+        <div class="broken-item">
+          <h3>Layout written on the element</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-inline-float.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> style=<span class="n">"float: left; width: 50%"</span><span class="k">&gt;</span>Left<span class="k">&lt;/div</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>Layout rules in style attributes cannot be reused, cannot respond to screen size, and beat almost every rule in the style sheet.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">06-structure-and-layout/13-layout-lab</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-12.html"><span class="k2">Previous</span><span class="v">12 Head and Meta Lab</span></a>
+      <a class="navcard" href="project-14.html"><span class="k2">Next</span><span class="v">14 Responsive Landing Page</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

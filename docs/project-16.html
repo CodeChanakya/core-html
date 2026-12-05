@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embeds and Dialog | Core HTML</title>
+<meta name="description" content="Project 16 of Core HTML: Embeds and Dialog. Three elements that used to need a library: bring in another page, hide and show a block, and show a modal dialog. The b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 06 · Structure and layout · Project 16 of 41</p>
+    <h1>Embeds and Dialog</h1>
+    <div class="tags">
+      <span class="tag">Intermediate</span>
+      <span class="chip" style="background:#fff">iframe</span>
+      <span class="chip" style="background:#fff">sandbox</span>
+      <span class="chip" style="background:#fff">details and summary</span>
+      <span class="chip" style="background:#fff">dialog</span>
+      <span class="chip" style="background:#fff">method=&quot;dialog&quot;</span>
+      <span class="chip" style="background:#fff">Topics 33 to 35</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>Three elements that used to need a library: bring in another page, hide and show a block, and show a modal dialog. The browser now does all three, and does them with proper keyboard support and focus handling.</p>
+        <p>The page uses an iframe with a title and a sandbox, a two-item FAQ with details, and a confirmation dialog. It has one small script, only to open the dialog. Closing, the Escape key, focus and the dimmed backdrop all come from the element.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/06-structure-and-layout/16-embeds-and-dialog/index.html</span></div>
+          <iframe src="demo/16/index.html" title="Live preview of Embeds and Dialog" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/16/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-16.svg"><img src="flows/project-16.svg" alt="Flow of Project 16, Embeds and Dialog, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A window, a drawer and a notice on the door: show another room, hide what you do not need yet, and stop everything until someone answers.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>dialog opened with show() is not modal and has no backdrop or inert page. Only showModal() puts it in the top layer.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>iframe brings in a document</b> (Input): The embedded page keeps its own styles and scripts, and sandbox limits what it may do. <span class="mono">iframe sandbox</span></li><li><b>details hides and shows</b> (Work): The browser provides the toggle, the arrow and the keyboard support. <span class="mono">details, summary</span></li><li><b>showModal() opens the dialog</b> (Work): The rest of the page becomes inert, focus moves into the dialog and a backdrop dims the page. <span class="mono">dialog.showModal()</span></li><li><b>A form closes it</b> (Check): A form with method=&quot;dialog&quot; closes the dialog and hands its button value to returnValue. <span class="mono">method=&quot;dialog&quot;</span></li><li><b>The page reacts</b> (Result): The status line says what was chosen, or that the dialog was closed with Escape. <span class="mono">#result</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Embeds and Dialog<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+  <span class="k">&lt;script</span> src=<span class="n">"dialog.js"</span> defer<span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span><span class="k">&gt;</span>
+    <span class="k">&lt;h1</span><span class="k">&gt;</span>Embeds and Dialog<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span><span class="k">&gt;</span>
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-frame"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-frame"</span><span class="k">&gt;</span>An embedded page<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>An iframe shows another page inside this one. Always give it a title.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;iframe</span> src=<span class="n">"pages/embed.html"</span> title=<span class="n">"A small page about iframes"</span> width=<span class="n">"600"</span> height=<span class="n">"180"</span> loading=<span class="n">"lazy"</span> sandbox<span class="k">&gt;</span><span class="k">&lt;/iframe</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-faq"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-faq"</span><span class="k">&gt;</span>Questions<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;details</span> open<span class="k">&gt;</span>
+        <span class="k">&lt;summary</span><span class="k">&gt;</span>What does details do?<span class="k">&lt;/summary</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>It shows or hides content when the summary is clicked, with no script.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;/details</span><span class="k">&gt;</span>
+      <span class="k">&lt;details</span><span class="k">&gt;</span>
+        <span class="k">&lt;summary</span><span class="k">&gt;</span>Is it keyboard friendly?<span class="k">&lt;/summary</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>Yes. Tab to the summary and press Enter or Space.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;/details</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-dialog"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-dialog"</span><span class="k">&gt;</span>A dialog<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;button</span> type=<span class="n">"button"</span> id=<span class="n">"open-dialog"</span> class=<span class="n">"btn"</span><span class="k">&gt;</span>Open the dialog<span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span> id=<span class="n">"result"</span> role=<span class="n">"status"</span><span class="k">&gt;</span>No choice made yet.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;dialog</span> id=<span class="n">"dlg"</span> aria-labelledby=<span class="n">"dlg-title"</span><span class="k">&gt;</span>
+        <span class="k">&lt;h3</span> id=<span class="n">"dlg-title"</span><span class="k">&gt;</span>Delete this note?<span class="k">&lt;/h3</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>This cannot be undone.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+        <span class="k">&lt;form</span> method=<span class="n">"dialog"</span><span class="k">&gt;</span>
+          <span class="k">&lt;button</span> type=<span class="n">"submit"</span> value=<span class="n">"cancel"</span> class=<span class="n">"btn"</span><span class="k">&gt;</span>Cancel<span class="k">&lt;/button</span><span class="k">&gt;</span>
+          <span class="k">&lt;button</span> type=<span class="n">"submit"</span> value=<span class="n">"delete"</span> class=<span class="n">"btn danger"</span><span class="k">&gt;</span>Delete<span class="k">&lt;/button</span><span class="k">&gt;</span>
+        <span class="k">&lt;/form</span><span class="k">&gt;</span>
+      <span class="k">&lt;/dialog</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.5; }
+<span class="t">header</span> { padding: 1rem; background-color: <span class="n">#123524</span>; color: <span class="n">#ffffff</span>; }
+<span class="t">header h1</span> { margin: 0; }
+<span class="t">main</span> { max-width: 44rem; margin: 0 auto; padding: 1rem; }
+<span class="t">h2</span> { color: <span class="n">#123524</span>; }
+<span class="t">iframe</span> { max-width: 100%; border: 2px solid <span class="n">#8a97a3</span>; border-radius: 8px; }
+
+<span class="t">details</span> { border: 1px solid <span class="n">#8a97a3</span>; border-radius: 8px; padding: 0.5rem 1rem; margin-bottom: 0.5rem; }
+<span class="t">summary</span> { cursor: pointer; font-weight: 600; }
+
+<span class="t">.btn</span> {
+  <span class="k">font</span>: inherit; font-weight: 600; padding: 0.6rem 1.1rem;
+  <span class="k">background-color</span>: <span class="n">#0b5cad</span>; color: <span class="n">#ffffff</span>;
+  <span class="k">border</span>: 0; border-radius: 8px; cursor: pointer;
+}
+<span class="t">.danger</span> { background-color: <span class="n">#b3261e</span>; }
+.btn:focus-visible { outline: 3px solid <span class="n">#f5a300</span>; outline-offset: 2px; }
+
+<span class="c">/* The browser draws the dialog in the top layer, and ::backdrop is the dimmed page behind it. */</span>
+<span class="t">dialog</span> { border: 0; border-radius: 12px; padding: 1.5rem; max-width: 24rem; }
+dialog::backdrop { background-color: rgba(0, 0, 0, 0.5); }
+<span class="t">dialog form</span> { display: flex; gap: 0.75rem; justify-content: flex-end; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;iframe src=&quot;pages/embed.html&quot;&gt;</td><td>Shows another document inside this page. It has its own history, styles and scripts.</td></tr>
+<tr><td>title=&quot;...&quot;</td><td>Required for accessibility: screen readers announce the frame by its title.</td></tr>
+<tr><td>sandbox</td><td>With no value, it applies every restriction: no scripts, no forms, no top-level navigation and a unique origin. Add tokens such as allow-scripts only for what the embedded page truly needs.</td></tr>
+<tr><td>loading=&quot;lazy&quot;</td><td>The frame loads when it nears the screen. Good for embeds below the fold.</td></tr>
+<tr><td>&lt;details open&gt;</td><td>A disclosure widget. The open attribute shows it expanded. The browser adds the arrow and toggles on click, Enter and Space.</td></tr>
+<tr><td>&lt;summary&gt;</td><td>The always-visible label of the details. It must be the first child.</td></tr>
+<tr><td>&lt;dialog&gt;</td><td>A dialog box. After showModal(), it sits above the page, the rest of the page is inert, focus moves inside and Escape closes it.</td></tr>
+<tr><td>&lt;form method=&quot;dialog&quot;&gt;</td><td>A form whose submit button just closes the dialog and passes its value on. No script is needed for the closing.</td></tr>
+<tr><td>dialog.returnValue</td><td>The value of the button that closed the dialog. After Escape it is empty.</td></tr>
+<tr><td>aria-labelledby=&quot;dlg-title&quot;</td><td>Names the dialog using its heading.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/06-structure-and-layout/16-embeds-and-dialog/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Add a third question to the FAQ.<details class="hint"><summary>Hint</summary><p>Copy a details block. Only one of them should have open.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Change the dialog text so it asks about something else, and keep the buttons clear.<details class="hint"><summary>Hint</summary><p>Buttons should say what they do: &quot;Delete&quot;, not &quot;OK&quot;.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Make the iframe 100% wide, and check there is no horizontal scroll at 390px.<details class="hint"><summary>Hint</summary><p>width=&quot;100%&quot; is fine, or leave the attribute and let max-width do it.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Make all details close when another opens, using the name attribute.<details class="hint"><summary>Hint</summary><p>Give both details name=&quot;faq&quot;. Browsers make them an exclusive group.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Style the dialog backdrop in a different color, and make the Cancel button the one that has focus first.<details class="hint"><summary>Hint</summary><p>Add autofocus to the button that should start with focus.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Change the sandbox to allow scripts and add a script to embed.html that changes its heading. Why is allow-scripts together with allow-same-origin a risk?<details class="hint"><summary>Hint</summary><p>With both, the embedded page can remove its own sandbox.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 1, 2 and 4 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>An iframe with no title</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-iframe-without-title.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;iframe</span> src=<span class="n">"x.html"</span><span class="k">&gt;</span><span class="k">&lt;/iframe</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>A screen reader announces the frame as &quot;frame&quot; with nothing else. With a title it says what is inside.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A summary with no details</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-summary-outside-details.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;summary</span><span class="k">&gt;</span>Orphan<span class="k">&lt;/summary</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The summary only works as the first child of a details element. By itself it is just an unlabelled bit of text.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A details element with no summary</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-details-without-summary.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;details</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>Hidden text<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;/details</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>Without a summary the browser invents a label such as &quot;Details&quot;, which says nothing about what is inside.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">06-structure-and-layout/16-embeds-and-dialog</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-15.html"><span class="k2">Previous</span><span class="v">15 Semantic Blog Page</span></a>
+      <a class="navcard" href="project-17.html"><span class="k2">Next</span><span class="v">17 Contact Form</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

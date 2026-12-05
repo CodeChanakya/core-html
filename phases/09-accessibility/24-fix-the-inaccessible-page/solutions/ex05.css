@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; line-height: 1.5; }
+
+/* A skip link is the first thing a keyboard user reaches. It stays off screen until it has focus. */
+.skip { position: absolute; left: 0.5rem; top: -4rem; padding: 0.5rem 1rem; background-color: #ffffff; color: #1a1a1a; border: 2px solid #1a1a1a; border-radius: 8px; z-index: 10; }
+.skip:focus { top: 0.5rem; }
+
+header { padding: 1rem; background-color: #1b5e20; color: #ffffff; }
+header h1 { margin: 0 0 0.5rem; }
+nav ul { display: flex; gap: 1rem; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+nav a { color: #ffffff; }
+
+main { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+footer { max-width: 40rem; margin: 0 auto; padding: 1rem; color: #4a5560; }
+h2 { color: #1b5e20; }
+a { color: #0b4f9c; }
+:focus-visible { outline: 3px solid #f5a300; outline-offset: 2px; }
+
+.hint { color: #4a5560; font-size: 0.9rem; margin-top: 0; }
+input { font: inherit; padding: 0.4rem 0.6rem; border: 2px solid #4a5560; border-radius: 6px; }
+label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+.btn { font: inherit; font-weight: 600; padding: 0.55rem 1.1rem; background-color: #1b5e20; color: #ffffff; border: 0; border-radius: 8px; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; }
+caption { text-align: left; font-weight: 600; padding-bottom: 0.25rem; }
+th, td { border: 1px solid #c4ccd4; padding: 0.4rem 0.6rem; text-align: left; }

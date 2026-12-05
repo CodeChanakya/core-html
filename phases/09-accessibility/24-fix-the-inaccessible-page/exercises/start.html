@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Page</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; }
+    .top { background: #2e7d32; padding: 1rem; color: #fff; }
+    .big { font-size: 2rem; font-weight: bold; }
+    .grey { color: #aaaaaa; }
+    .go { background: #2e7d32; color: #fff; padding: 0.5rem 1rem; display: inline-block; cursor: pointer; }
+    .wrap { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="big">Greenfield Library</div>
+    <div>
+      <a href="#hours">Opening hours</a> | <a href="#new">New this month</a> | <a href="#join">Newsletter</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <h4 id="hours">Opening hours</h4>
+    <p class="grey">Monday to Friday: 9:00 to 18:00. Saturday: 10:00 to 16:00. Closed on Sunday.</p>
+
+    <h4 id="new">New this month</h4>
+    <img src="../images/books.svg" width="240" height="160">
+    <p>Three new books arrived. To see the whole list, <a href="#join">click here</a>.</p>
+    <img src="../images/divider.svg" width="240" height="12">
+
+    <h4 id="join">Join the newsletter</h4>
+    <form action="../pages/echo.html" method="get">
+      <input type="text" name="email" placeholder="Email address">
+      <div class="go" onclick="document.querySelector('form').submit()">Sign up</div>
+    </form>
+  </div>
+</body>
+</html>

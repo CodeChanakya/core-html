@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canvas Sketchpad | Core HTML</title>
+<meta name="description" content="Project 22 of Core HTML: Canvas Sketchpad. Every other element in this course is a thing the browser already knows how to draw. A canvas is blank: a grid of pixels">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 08 · Media and graphics · Project 22 of 41</p>
+    <h1>Canvas Sketchpad</h1>
+    <div class="tags">
+      <span class="tag">Intermediate</span>
+      <span class="chip" style="background:#fff">canvas</span>
+      <span class="chip" style="background:#fff">2D context</span>
+      <span class="chip" style="background:#fff">Pointer events</span>
+      <span class="chip" style="background:#fff">Keyboard alternative</span>
+      <span class="chip" style="background:#fff">Topic 43</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>Every other element in this course is a thing the browser already knows how to draw. A canvas is blank: a grid of pixels, and your script decides what goes on each one. It is how games, charts and drawing tools are made in a web page.</p>
+        <p>This page is a sketchpad: you drag to draw, pick a color and a brush size, stamp shapes, and clear. The page also has stamp buttons, because a drawing surface that only works with a mouse leaves keyboard users with nothing.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/08-media/22-canvas-sketchpad/index.html</span></div>
+          <iframe src="demo/22/index.html" title="Live preview of Canvas Sketchpad" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/22/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-22.svg"><img src="flows/project-22.svg" alt="Flow of Project 22, Canvas Sketchpad, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A whiteboard: a pen that follows your hand, a marker box for colors, a sponge to wipe it all away.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>A canvas has no memory of shapes: once painted, they are only pixels. To move, undo or select something, keep your own list of what you drew and redraw it. For sharp lines on high-density screens, scale the canvas by devicePixelRatio.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>A pointer moves over the canvas</b> (Input): Mouse, pen and touch all produce the same pointer events. <span class="mono">pointerdown, pointermove</span></li><li><b>The position is converted</b> (Work): Screen coordinates are scaled to canvas pixels, because the canvas may be shown smaller than it really is. <span class="mono">getBoundingClientRect</span></li><li><b>A line is added to the path</b> (Work): lineTo extends the path to the new point and stroke paints it with the chosen color and width. <span class="mono">ctx.lineTo, ctx.stroke</span></li><li><b>The tools set the rules</b> (Check): Swatches set the color, the slider the width, and aria-pressed says which swatch is on. <span class="mono">aria-pressed</span></li><li><b>Pixels on the canvas</b> (Result): The picture is nothing but pixels. <span class="mono">getImageData</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Canvas Sketchpad<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+  <span class="k">&lt;script</span> src=<span class="n">"sketch.js"</span> defer<span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span><span class="k">&gt;</span>
+    <span class="k">&lt;h1</span><span class="k">&gt;</span>Canvas Sketchpad<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>Drag on the white area to draw. A canvas is a grid of pixels; the page paints on it with a script.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;canvas</span> id=<span class="n">"pad"</span> width=<span class="n">"400"</span> height=<span class="n">"240"</span><span class="k">&gt;</span>
+      Your browser does not support the canvas element, so the sketchpad is not available.
+    <span class="k">&lt;/canvas</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;div</span> class=<span class="n">"tools"</span> role=<span class="n">"group"</span> aria-label=<span class="n">"Drawing tools"</span><span class="k">&gt;</span>
+      <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"swatch"</span> data-color=<span class="n">"#1a1a1a"</span> aria-pressed=<span class="n">"true"</span><span class="k">&gt;</span>Black<span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"swatch"</span> data-color=<span class="n">"#c62828"</span> aria-pressed=<span class="n">"false"</span><span class="k">&gt;</span>Red<span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"swatch"</span> data-color=<span class="n">"#1565c0"</span> aria-pressed=<span class="n">"false"</span><span class="k">&gt;</span>Blue<span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;label</span> for=<span class="n">"size"</span><span class="k">&gt;</span>Brush size<span class="k">&lt;/label</span><span class="k">&gt;</span>
+      <span class="k">&lt;input</span> type=<span class="n">"range"</span> id=<span class="n">"size"</span> min=<span class="n">"1"</span> max=<span class="n">"30"</span> value=<span class="n">"4"</span><span class="k">&gt;</span>
+      <span class="k">&lt;output</span> id=<span class="n">"size-out"</span> for=<span class="n">"size"</span><span class="k">&gt;</span>4<span class="k">&lt;/output</span><span class="k">&gt;</span>
+    <span class="k">&lt;/div</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;div</span> class=<span class="n">"tools"</span> role=<span class="n">"group"</span> aria-label=<span class="n">"Shapes and clear"</span><span class="k">&gt;</span>
+      <span class="k">&lt;button</span> type=<span class="n">"button"</span> id=<span class="n">"stamp-circle"</span> class=<span class="n">"btn"</span><span class="k">&gt;</span>Stamp a circle<span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;button</span> type=<span class="n">"button"</span> id=<span class="n">"stamp-square"</span> class=<span class="n">"btn"</span><span class="k">&gt;</span>Stamp a square<span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;button</span> type=<span class="n">"button"</span> id=<span class="n">"clear"</span> class=<span class="n">"btn"</span><span class="k">&gt;</span>Clear<span class="k">&lt;/button</span><span class="k">&gt;</span>
+    <span class="k">&lt;/div</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.5; }
+<span class="t">header</span> { padding: 1rem; background-color: <span class="n">#0e5a4a</span>; color: <span class="n">#ffffff</span>; }
+<span class="t">header h1</span> { margin: 0; }
+<span class="t">main</span> { max-width: 44rem; margin: 0 auto; padding: 1rem; }
+
+<span class="c">/* The drawing surface. touch-action stops the page from scrolling while you draw on a touch screen. */</span>
+<span class="t">canvas</span> {
+  <span class="k">display</span>: block; max-width: 100%; height: auto;
+  <span class="k">box-shadow</span>: 0 0 0 2px <span class="n">#4a5560</span>; border-radius: 8px; background-color: <span class="n">#ffffff</span>;
+  <span class="k">touch-action</span>: none; cursor: crosshair;
+}
+
+<span class="t">.tools</span> { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.75rem; }
+<span class="t">.swatch, .btn</span> {
+  <span class="k">font</span>: inherit; font-weight: 600; padding: 0.45rem 0.9rem;
+  <span class="k">background-color</span>: <span class="n">#ffffff</span>; color: <span class="n">#1a1a1a</span>;
+  <span class="k">border</span>: 2px solid <span class="n">#4a5560</span>; border-radius: 8px; cursor: pointer;
+}
+<span class="t">.swatch</span> { border-left-width: 12px; }
+<span class="t">.swatch[aria-pressed="true"]</span> { background-color: <span class="n">#e6f2ef</span>; outline: 2px solid <span class="n">#0e5a4a</span>; }
+<span class="t">.btn</span> { background-color: <span class="n">#0e5a4a</span>; color: <span class="n">#ffffff</span>; border-color: <span class="n">#0e5a4a</span>; }
+.swatch:focus-visible, .btn:focus-visible, input:focus-visible { outline: 3px solid <span class="n">#f5a300</span>; outline-offset: 2px; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;canvas width=&quot;400&quot; height=&quot;240&quot;&gt;</td><td>The drawing surface. width and height set the number of pixels, not the size on the screen; CSS can scale it.</td></tr>
+<tr><td>Text inside canvas</td><td>Fallback content for browsers without canvas support. It is also all a screen reader finds, so say what is there.</td></tr>
+<tr><td>canvas.getContext(&quot;2d&quot;)</td><td>Gets the object with the drawing commands: lines, rectangles, arcs, text and fills.</td></tr>
+<tr><td>ctx.fillRect(x, y, w, h)</td><td>Fills a rectangle. (0, 0) is the top left corner; x grows to the right and y grows downward.</td></tr>
+<tr><td>beginPath, lineTo, stroke</td><td>Describe a path point by point, then draw its outline. A path is only drawn when you call stroke() or fill().</td></tr>
+<tr><td>pointerdown, pointermove, pointerup</td><td>One set of events for mouse, pen and touch. setPointerCapture keeps events coming even if the pointer leaves the canvas mid-stroke.</td></tr>
+<tr><td>getBoundingClientRect()</td><td>The size and position of the canvas on screen. The script scales pointer positions from screen pixels to canvas pixels.</td></tr>
+<tr><td>touch-action: none</td><td>Tells the browser not to scroll or zoom when a finger moves on the canvas.</td></tr>
+<tr><td>aria-pressed</td><td>Says whether a toggle button is on. The selected color button announces as pressed.</td></tr>
+<tr><td>&lt;output for=&quot;size&quot;&gt;</td><td>A live result tied to the input it describes. Here it shows the brush size.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/08-media/22-canvas-sketchpad/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Start with a bigger brush: make the size slider begin at 8, and check the number beside it agrees.<details class="hint"><summary>Hint</summary><p>Change value on the input and the text inside the output.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add a green swatch. Does the script need to change?<details class="hint"><summary>Hint</summary><p>Copy a swatch button, change data-color and the text. The script handles every .swatch.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Give the canvas a thicker, differently colored frame in the CSS.<details class="hint"><summary>Hint</summary><p>The frame is drawn with box-shadow, so it does not change the canvas size or the pointer positions. A real border would shift them by its width.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add an Eraser: a swatch that draws in white.<details class="hint"><summary>Hint</summary><p>An eraser on a canvas is just a brush the same color as the background.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a Save button that downloads the drawing as a PNG.<details class="hint"><summary>Hint</summary><p>canvas.toDataURL(&quot;image/png&quot;) gives a link target; put it in an a element with a download attribute.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Make lines smooth: round the joins, then store the points and redraw them with quadratic curves.<details class="hint"><summary>Hint</summary><p>ctx.lineJoin = &quot;round&quot; first, then quadraticCurveTo between midpoints.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 1, 2 and 4 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>Two canvases with the same id</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-duplicate-canvas-id.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;canvas</span> id=<span class="n">"pad"</span> width=<span class="n">"100"</span> height=<span class="n">"50"</span><span class="k">&gt;</span><span class="k">&lt;/canvas</span><span class="k">&gt;</span>
+  <span class="k">&lt;canvas</span> id=<span class="n">"pad"</span> width=<span class="n">"100"</span> height=<span class="n">"50"</span><span class="k">&gt;</span><span class="k">&lt;/canvas</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>document.querySelector(&quot;#pad&quot;) finds only the first one, so the script paints on one canvas while the other stays blank. A browser will not tell you.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A page whose script is not there</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-missing-script.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;canvas</span> id=<span class="n">"pad"</span> width=<span class="n">"100"</span> height=<span class="n">"50"</span><span class="k">&gt;</span><span class="k">&lt;/canvas</span><span class="k">&gt;</span>
+  <span class="k">&lt;script</span> src=<span class="n">"missing-sketch.js"</span> defer<span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The canvas shows as an empty box and nothing in the page looks wrong. The only clue is a 404 in the Network panel, or this check.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A button with no type</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-button-in-canvas.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;canvas</span> width=<span class="n">"100"</span> height=<span class="n">"50"</span><span class="k">&gt;</span>
+    <span class="k">&lt;button</span><span class="k">&gt;</span>Draw<span class="k">&lt;/button</span><span class="k">&gt;</span>
+  <span class="k">&lt;/canvas</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>A button without a type is a submit button. Inside a form it would send the form. Always write type=&quot;button&quot; for buttons that run a script.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">08-media/22-canvas-sketchpad</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-21.html"><span class="k2">Previous</span><span class="v">21 Video Lesson Page</span></a>
+      <a class="navcard" href="project-23.html"><span class="k2">Next</span><span class="v">23 SVG Icon Set</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

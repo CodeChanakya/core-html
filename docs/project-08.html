@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu Board | Core HTML</title>
+<meta name="description" content="Project 8 of Core HTML: Menu Board. Lists are everywhere: menus, steps, search results, navigation. HTML has three kinds of list, and choosing the right one">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 05 · Lists and tables · Project 08 of 41</p>
+    <h1>Menu Board</h1>
+    <div class="tags">
+      <span class="tag">Beginner</span>
+      <span class="chip" style="background:#fff">ul and ol</span>
+      <span class="chip" style="background:#fff">li</span>
+      <span class="chip" style="background:#fff">Nested lists</span>
+      <span class="chip" style="background:#fff">dl, dt, dd</span>
+      <span class="chip" style="background:#fff">list-style-type</span>
+      <span class="chip" style="background:#fff">Topic 21</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>Lists are everywhere: menus, steps, search results, navigation. HTML has three kinds of list, and choosing the right one is a question of what the content is: items in no order, items in an order that matters, or terms with their descriptions.</p>
+        <p>The Menu Board uses all three, with a nested list for sizes, and a short style sheet that changes the markers. By the end you can look at any list on a page and say why it is a ul, an ol or a dl.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/05-lists-and-tables/08-menu-board/index.html</span></div>
+          <iframe src="demo/08/index.html" title="Live preview of Menu Board" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/08/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-08.svg"><img src="flows/project-08.svg" alt="Flow of Project 08, Menu Board, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A restaurant menu: drinks listed in no special order, a numbered way to order, and dishes each with a short description.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>Browsers expose lists with their item counts to assistive technology. Some remove that role when list-style: none is applied, which is why a list shown without markers sometimes needs role=&quot;list&quot;.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>You group the content by kind</b> (Input): Items without order, steps with order, and terms with descriptions each get a different list. <span class="mono">ul, ol, dl</span></li><li><b>Every item is an li</b> (Work): ul and ol hold only li elements. Anything else goes inside an li. <span class="mono">li</span></li><li><b>Nested lists live inside an item</b> (Check): The sizes sit inside the chai item, because they belong to it. <span class="mono">li &gt; ul</span></li><li><b>CSS changes the markers</b> (Work): list-style-type swaps discs, circles and numbers without changing what the list means. <span class="mono">list-style-type</span></li><li><b>Three readable lists</b> (Result): Bullets, numbers and bold terms with indented descriptions. <span class="mono">browser window</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Cafe Menu<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Cafe Menu<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>Hot drinks, small plates and how to order. The same content is a list, a nested list and a description list, because each kind of content has a list that fits it.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Hot drinks<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;ul</span> class=<span class="n">"drinks"</span><span class="k">&gt;</span>
+    <span class="k">&lt;li</span><span class="k">&gt;</span>Masala chai
+      <span class="k">&lt;ul</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span>Small<span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span>Large<span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+    <span class="k">&lt;/li</span><span class="k">&gt;</span>
+    <span class="k">&lt;li</span><span class="k">&gt;</span>Filter coffee<span class="k">&lt;/li</span><span class="k">&gt;</span>
+    <span class="k">&lt;li</span><span class="k">&gt;</span>Hot chocolate<span class="k">&lt;/li</span><span class="k">&gt;</span>
+  <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Small plates<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;dl</span><span class="k">&gt;</span>
+    <span class="k">&lt;dt</span><span class="k">&gt;</span>Samosa<span class="k">&lt;/dt</span><span class="k">&gt;</span>
+    <span class="k">&lt;dd</span><span class="k">&gt;</span>Two pastries filled with spiced potato and peas.<span class="k">&lt;/dd</span><span class="k">&gt;</span>
+    <span class="k">&lt;dt</span><span class="k">&gt;</span>Idli<span class="k">&lt;/dt</span><span class="k">&gt;</span>
+    <span class="k">&lt;dd</span><span class="k">&gt;</span>Steamed rice cakes with sambar and coconut chutney.<span class="k">&lt;/dd</span><span class="k">&gt;</span>
+    <span class="k">&lt;dt</span><span class="k">&gt;</span>Toast<span class="k">&lt;/dt</span><span class="k">&gt;</span>
+    <span class="k">&lt;dd</span><span class="k">&gt;</span>Thick bread, butter and a choice of jam.<span class="k">&lt;/dd</span><span class="k">&gt;</span>
+  <span class="k">&lt;/dl</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>How to order<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;ol</span><span class="k">&gt;</span>
+    <span class="k">&lt;li</span><span class="k">&gt;</span>Find a table.<span class="k">&lt;/li</span><span class="k">&gt;</span>
+    <span class="k">&lt;li</span><span class="k">&gt;</span>Choose from the menu.<span class="k">&lt;/li</span><span class="k">&gt;</span>
+    <span class="k">&lt;li</span><span class="k">&gt;</span>Order at the counter.<span class="k">&lt;/li</span><span class="k">&gt;</span>
+    <span class="k">&lt;li</span><span class="k">&gt;</span>Wait for your name.<span class="k">&lt;/li</span><span class="k">&gt;</span>
+  <span class="k">&lt;/ol</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Top three this week<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;ol</span> reversed<span class="k">&gt;</span>
+    <span class="k">&lt;li</span><span class="k">&gt;</span>Masala chai<span class="k">&lt;/li</span><span class="k">&gt;</span>
+    <span class="k">&lt;li</span><span class="k">&gt;</span>Samosa<span class="k">&lt;/li</span><span class="k">&gt;</span>
+    <span class="k">&lt;li</span><span class="k">&gt;</span>Filter coffee<span class="k">&lt;/li</span><span class="k">&gt;</span>
+  <span class="k">&lt;/ol</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">body</span> {
+  <span class="k">font-family</span>: system-ui, sans-serif;
+  <span class="k">line-height</span>: 1.5;
+  <span class="k">color</span>: <span class="n">#1a1a1a</span>;
+  <span class="k">max-width</span>: 38rem;
+  <span class="k">margin</span>: 2rem auto;
+  <span class="k">padding</span>: 0 1rem;
+}
+
+<span class="t">h1, h2</span> { color: <span class="n">#5a2d0c</span>; }
+
+<span class="c">/* ul uses discs, and the nested list inside it switches to circles. */</span>
+<span class="t">.drinks</span> { list-style-type: disc; }
+<span class="t">.drinks ul</span> { list-style-type: circle; }
+
+<span class="c">/* In a description list, the term is the label and the description is the text. */</span>
+<span class="t">dt</span> {
+  <span class="k">font-weight</span>: 700;
+  <span class="k">margin-top</span>: 0.75rem;
+}
+<span class="t">dd</span> { margin-left: 1.5rem; }
+
+<span class="t">ol</span> { padding-left: 1.5rem; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;ul&gt;</td><td>An unordered list: the order of the items does not matter. Browsers draw bullets.</td></tr>
+<tr><td>&lt;ol&gt;</td><td>An ordered list: the order matters, such as steps or a ranking. Browsers draw numbers.</td></tr>
+<tr><td>&lt;li&gt;</td><td>A list item. It is the only element allowed directly inside ul or ol. Anything else (text, paragraphs, another list) goes inside an li.</td></tr>
+<tr><td>&lt;li&gt;Masala chai &lt;ul&gt;...&lt;/ul&gt;&lt;/li&gt;</td><td>A nested list. The inner list sits inside the li it belongs to, not next to it. The sizes are children of the chai item.</td></tr>
+<tr><td>&lt;ol reversed&gt;</td><td>Counts down instead of up. The first item is shown as 3. The items are written in the right order for the page, and only the numbers run backwards. start=&quot;5&quot; begins at another number.</td></tr>
+<tr><td>&lt;dl&gt; &lt;dt&gt; &lt;dd&gt;</td><td>A description list: terms (dt) and their descriptions (dd). Good for glossaries, metadata and menus where each item has a name and a text.</td></tr>
+<tr><td>list-style-type: disc</td><td>CSS controls the marker: disc, circle, square, decimal, none and others. The meaning stays the same, only the look changes.</td></tr>
+<tr><td>.drinks ul</td><td>A descendant selector: &quot;any ul inside something with class drinks&quot;. It is how the nested list gets its own marker.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/05-lists-and-tables/08-menu-board/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Add a fourth drink to the Hot drinks list.<details class="hint"><summary>Hint</summary><p>A new li inside the outer ul.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add a fifth step to &quot;How to order&quot;, and check that the browser numbers it for you.<details class="hint"><summary>Hint</summary><p>You never type the numbers. Insert a step in the middle and the numbers move.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add a fourth small plate with its own description.<details class="hint"><summary>Hint</summary><p>A dt and a dd come as a pair.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Make the order steps use letters (a, b, c) instead of numbers, in HTML and then in CSS. Which is better?<details class="hint"><summary>Hint</summary><p>ol takes a type attribute. CSS uses list-style-type: lower-alpha. Think about who owns the look.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Start the Top three list at 5 and count down, so it reads 7, 6, 5.<details class="hint"><summary>Hint</summary><p>start and reversed work together.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Write a description list with two terms, where one term has two descriptions. Why does dl allow that and ul does not?<details class="hint"><summary>Hint</summary><p>A dt can be followed by several dd. A glossary term often has more than one meaning.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 1, 2 and 3 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A list item with no list around it</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-li-outside-list.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;li</span><span class="k">&gt;</span>Masala chai<span class="k">&lt;/li</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The browser still draws the text, but the item is not part of any list, so screen readers cannot say &quot;list, 3 items&quot;.</p>
+        </div>
+        <div class="broken-item">
+          <h3>Text placed straight inside a list</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-text-in-list.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;ul</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>Our drinks:<span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;li</span><span class="k">&gt;</span>Masala chai<span class="k">&lt;/li</span><span class="k">&gt;</span>
+  <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>Only li (and script-supporting elements) may sit directly inside ul or ol. Put the intro paragraph before the list.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A numbering type that does not exist</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-bad-type.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;ol</span> type=<span class="n">"x"</span><span class="k">&gt;</span>
+    <span class="k">&lt;li</span><span class="k">&gt;</span>Masala chai<span class="k">&lt;/li</span><span class="k">&gt;</span>
+  <span class="k">&lt;/ol</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The type attribute accepts 1, a, A, i and I. Any other value is ignored and the list is numbered with 1, 2, 3. (CSS list-style-type is the modern way to choose numbering.)</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">05-lists-and-tables/08-menu-board</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-07.html"><span class="k2">Previous</span><span class="v">07 Color Palette Board</span></a>
+      <a class="navcard" href="project-09.html"><span class="k2">Next</span><span class="v">09 Timetable and Price Table</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

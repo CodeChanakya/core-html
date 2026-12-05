@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sam Patel | Front-end developer</title>
+  <meta name="description" content="Portfolio of Sam Patel, a front-end developer who builds fast, accessible pages with plain HTML and CSS.">
+  <link rel="stylesheet" href="ex03.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="#top">Sam Patel</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="h-hero">
+      <h1 id="h-hero">I build fast pages that everyone can use.</h1>
+      <p>Front-end developer with a love for plain HTML, careful CSS and pages that work on a slow phone as well as a new laptop.</p>
+      <a class="btn" href="#work">See my work</a>
+    </section>
+
+    <section id="work" aria-labelledby="h-work">
+      <h2 id="h-work">Selected work</h2>
+      <div class="cards">
+        <article class="card">
+          <img src="../work-1.svg" alt="" width="320" height="180" loading="lazy">
+          <h3>Bus Tracker</h3>
+          <p>A live map of the 42 route with arrival times, built with plain HTML, CSS and a small script.</p>
+          <a href="#contact">Ask about Bus Tracker<span class="visually-hidden"> project</span></a>
+        </article>
+        <article class="card">
+          <img src="../work-2.svg" alt="" width="320" height="180" loading="lazy">
+          <h3>Recipe Box</h3>
+          <p>A searchable recipe collection that works offline and prints cleanly.</p>
+          <a href="#contact">Ask about Recipe Box<span class="visually-hidden"> project</span></a>
+        </article>
+        <article class="card">
+          <img src="../work-3.svg" alt="" width="320" height="180" loading="lazy">
+          <h3>Quiet Timer</h3>
+          <p>A focus timer with a keyboard shortcut for every action and no sound unless asked.</p>
+          <a href="#contact">Ask about Quiet Timer<span class="visually-hidden"> project</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="h-about">
+      <h2 id="h-about">About me</h2>
+      <p>I started with a single page that said hello and never stopped. I care about readable markup, good contrast and forms that explain themselves.</p>
+      <ul class="skills">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>Accessibility</li>
+        <li>Performance</li>
+      </ul>
+    </section>
+
+    <section id="contact" aria-labelledby="h-contact">
+      <h2 id="h-contact">Get in touch</h2>
+      <form action="../pages/echo.html" method="get">
+        <p>
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+        </p>
+        <p>
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </p>
+        <p>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </p>
+        <button type="submit" class="btn">Send message</button>
+      </form>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2026 Sam Patel. Built with plain HTML and CSS.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Site | Core HTML</title>
+<meta name="description" content="Project 37 of Core HTML: Portfolio Site. This is the first of five capstones: a complete page that uses things from every phase. A portfolio is the page most peo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 12 · Capstones · Project 37 of 41</p>
+    <h1>Portfolio Site</h1>
+    <div class="tags">
+      <span class="tag">Capstone</span>
+      <span class="chip" style="background:#fff">Capstone</span>
+      <span class="chip" style="background:#fff">Landmarks</span>
+      <span class="chip" style="background:#fff">Skip link</span>
+      <span class="chip" style="background:#fff">Responsive grid</span>
+      <span class="chip" style="background:#fff">Form</span>
+      <span class="chip" style="background:#fff">Capstone</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>This is the first of five capstones: a complete page that uses things from every phase. A portfolio is the page most people build first and the one with the most to get right, because it has to work for a visitor with a keyboard, a screen reader, a small phone or a slow connection.</p>
+        <p>Build one page with a skip link, a header with navigation, a hero, three project cards, an about section and a contact form. Use landmarks and one h1, make the layout reflow without sideways scrolling, and send the form to the echo page.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/12-capstones/37-portfolio-site/index.html</span></div>
+          <iframe src="demo/37/index.html" title="Live preview of Portfolio Site" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/37/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-37.svg"><img src="flows/project-37.svg" alt="Flow of Project 37, Portfolio Site, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A shop front with a clear sign, a door for every visitor, and a counter where people can leave a note.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>A real portfolio adds a build step for images, a proper form backend and a performance budget. The structure you made here does not change. That is why plain HTML is a good place to start.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>A visitor arrives</b> (Input): By mouse, keyboard, touch or screen reader, on any screen width. <span class="mono">skip link, nav</span></li><li><b>The page gives a way around</b> (Work): Landmarks, one h1 and headings let people jump to what they want. <span class="mono">header, main, section</span></li><li><b>The layout adapts</b> (Work): The grid, the flexible heading and wrapping navigation hold from 320 pixels up. <span class="mono">grid, clamp, flex</span></li><li><b>The form checks itself</b> (Check): Labels, required and type=&quot;email&quot; catch mistakes before sending. <span class="mono">form, label</span></li><li><b>The message reaches the echo page</b> (Result): Every field name and value appears, as text. <span class="mono">pages/echo.html</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Sam Patel | Front-end developer<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"description"</span> content=<span class="n">"Portfolio of Sam Patel, a front-end developer who builds fast, accessible pages with plain HTML and CSS."</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;a</span> class=<span class="n">"skip"</span> href=<span class="n">"#main"</span><span class="k">&gt;</span>Skip to content<span class="k">&lt;/a</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span> class=<span class="n">"top"</span><span class="k">&gt;</span>
+    <span class="k">&lt;a</span> class=<span class="n">"brand"</span> href=<span class="n">"#top"</span><span class="k">&gt;</span>Sam Patel<span class="k">&lt;/a</span><span class="k">&gt;</span>
+    <span class="k">&lt;nav</span> aria-label=<span class="n">"Main"</span><span class="k">&gt;</span>
+      <span class="k">&lt;ul</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"#work"</span><span class="k">&gt;</span>Work<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"#about"</span><span class="k">&gt;</span>About<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"#contact"</span><span class="k">&gt;</span>Contact<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+    <span class="k">&lt;/nav</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span> id=<span class="n">"main"</span><span class="k">&gt;</span>
+    <span class="k">&lt;section</span> class=<span class="n">"hero"</span> id=<span class="n">"top"</span> aria-labelledby=<span class="n">"h-hero"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h1</span> id=<span class="n">"h-hero"</span><span class="k">&gt;</span>I build fast pages that everyone can use.<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>Front-end developer with a love for plain HTML, careful CSS and pages that work on a slow phone as well as a new laptop.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;a</span> class=<span class="n">"btn"</span> href=<span class="n">"#work"</span><span class="k">&gt;</span>See my work<span class="k">&lt;/a</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> id=<span class="n">"work"</span> aria-labelledby=<span class="n">"h-work"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-work"</span><span class="k">&gt;</span>Selected work<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> class=<span class="n">"cards"</span><span class="k">&gt;</span>
+        <span class="k">&lt;article</span> class=<span class="n">"card"</span><span class="k">&gt;</span>
+          <span class="k">&lt;img</span> src=<span class="n">"work-1.svg"</span> alt=<span class="n">""</span> width=<span class="n">"320"</span> height=<span class="n">"180"</span> loading=<span class="n">"lazy"</span><span class="k">&gt;</span>
+          <span class="k">&lt;h3</span><span class="k">&gt;</span>Bus Tracker<span class="k">&lt;/h3</span><span class="k">&gt;</span>
+          <span class="k">&lt;p</span><span class="k">&gt;</span>A live map of the 42 route with arrival times, built with plain HTML, CSS and a small script.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+          <span class="k">&lt;a</span> href=<span class="n">"#contact"</span><span class="k">&gt;</span>Ask about Bus Tracker<span class="k">&lt;span</span> class=<span class="n">"visually-hidden"</span><span class="k">&gt;</span> project<span class="k">&lt;/span</span><span class="k">&gt;</span><span class="k">&lt;/a</span><span class="k">&gt;</span>
+        <span class="k">&lt;/article</span><span class="k">&gt;</span>
+        <span class="k">&lt;article</span> class=<span class="n">"card"</span><span class="k">&gt;</span>
+          <span class="k">&lt;img</span> src=<span class="n">"work-2.svg"</span> alt=<span class="n">""</span> width=<span class="n">"320"</span> height=<span class="n">"180"</span> loading=<span class="n">"lazy"</span><span class="k">&gt;</span>
+          <span class="k">&lt;h3</span><span class="k">&gt;</span>Recipe Box<span class="k">&lt;/h3</span><span class="k">&gt;</span>
+          <span class="k">&lt;p</span><span class="k">&gt;</span>A searchable recipe collection that works offline and prints cleanly.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+          <span class="k">&lt;a</span> href=<span class="n">"#contact"</span><span class="k">&gt;</span>Ask about Recipe Box<span class="k">&lt;span</span> class=<span class="n">"visually-hidden"</span><span class="k">&gt;</span> project<span class="k">&lt;/span</span><span class="k">&gt;</span><span class="k">&lt;/a</span><span class="k">&gt;</span>
+        <span class="k">&lt;/article</span><span class="k">&gt;</span>
+        <span class="k">&lt;article</span> class=<span class="n">"card"</span><span class="k">&gt;</span>
+          <span class="k">&lt;img</span> src=<span class="n">"work-3.svg"</span> alt=<span class="n">""</span> width=<span class="n">"320"</span> height=<span class="n">"180"</span> loading=<span class="n">"lazy"</span><span class="k">&gt;</span>
+          <span class="k">&lt;h3</span><span class="k">&gt;</span>Quiet Timer<span class="k">&lt;/h3</span><span class="k">&gt;</span>
+          <span class="k">&lt;p</span><span class="k">&gt;</span>A focus timer with a keyboard shortcut for every action and no sound unless asked.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+          <span class="k">&lt;a</span> href=<span class="n">"#contact"</span><span class="k">&gt;</span>Ask about Quiet Timer<span class="k">&lt;span</span> class=<span class="n">"visually-hidden"</span><span class="k">&gt;</span> project<span class="k">&lt;/span</span><span class="k">&gt;</span><span class="k">&lt;/a</span><span class="k">&gt;</span>
+        <span class="k">&lt;/article</span><span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> id=<span class="n">"about"</span> aria-labelledby=<span class="n">"h-about"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-about"</span><span class="k">&gt;</span>About me<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>I started with a single page that said hello and never stopped. I care about readable markup, good contrast and forms that explain themselves.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;ul</span> class=<span class="n">"skills"</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span>HTML<span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span>CSS<span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span>Accessibility<span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span>Performance<span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> id=<span class="n">"contact"</span> aria-labelledby=<span class="n">"h-contact"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-contact"</span><span class="k">&gt;</span>Get in touch<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;form</span> action=<span class="n">"pages/echo.html"</span> method=<span class="n">"get"</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span> for=<span class="n">"name"</span><span class="k">&gt;</span>Your name<span class="k">&lt;/label</span><span class="k">&gt;</span>
+          <span class="k">&lt;input</span> type=<span class="n">"text"</span> id=<span class="n">"name"</span> name=<span class="n">"name"</span> autocomplete=<span class="n">"name"</span> required<span class="k">&gt;</span>
+        <span class="k">&lt;/p</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span> for=<span class="n">"email"</span><span class="k">&gt;</span>Email address<span class="k">&lt;/label</span><span class="k">&gt;</span>
+          <span class="k">&lt;input</span> type=<span class="n">"email"</span> id=<span class="n">"email"</span> name=<span class="n">"email"</span> autocomplete=<span class="n">"email"</span> required<span class="k">&gt;</span>
+        <span class="k">&lt;/p</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span> for=<span class="n">"message"</span><span class="k">&gt;</span>Message<span class="k">&lt;/label</span><span class="k">&gt;</span>
+          <span class="k">&lt;textarea</span> id=<span class="n">"message"</span> name=<span class="n">"message"</span> rows=<span class="n">"5"</span> required<span class="k">&gt;</span><span class="k">&lt;/textarea</span><span class="k">&gt;</span>
+        <span class="k">&lt;/p</span><span class="k">&gt;</span>
+        <span class="k">&lt;button</span> type=<span class="n">"submit"</span> class=<span class="n">"btn"</span><span class="k">&gt;</span>Send message<span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;/form</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+  <span class="k">&lt;footer</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>&amp;copy; 2026 Sam Patel. Built with plain HTML and CSS.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;/footer</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">html</span> { scroll-behavior: smooth; }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.6; }
+<span class="t">img</span> { max-width: 100%; height: auto; display: block; }
+<span class="t">a</span> { color: <span class="n">#1a56b0</span>; }
+:focus-visible { outline: 3px solid <span class="n">#f5a300</span>; outline-offset: 2px; }
+<span class="t">.visually-hidden</span> { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+<span class="t">.skip</span> { position: absolute; left: 0.5rem; top: -4rem; background-color: <span class="n">#ffffff</span>; color: <span class="n">#1a1a1a</span>; padding: 0.5rem 1rem; border: 2px solid <span class="n">#1a1a1a</span>; z-index: 10; }
+.skip:focus { top: 0.5rem; }
+
+<span class="t">.top</span> { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.75rem 1rem; background-color: <span class="n">#0b2545</span>; }
+<span class="t">.brand</span> { color: <span class="n">#ffffff</span>; font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+<span class="t">.top ul</span> { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+<span class="t">.top ul a</span> { color: <span class="n">#ffffff</span>; }
+
+<span class="t">main</span> { max-width: 60rem; margin: 0 auto; padding: 0 1rem; }
+<span class="t">section</span> { padding: 2rem 0; scroll-margin-top: 4rem; }
+<span class="t">h1</span> { font-size: clamp(1.75rem, 5vw, 3rem); line-height: 1.2; margin: 0 0 1rem; }
+<span class="t">h2</span> { color: <span class="n">#0b2545</span>; margin-top: 0; }
+<span class="t">.hero</span> { padding: 3rem 0; }
+<span class="t">.hero p</span> { max-width: 36rem; font-size: 1.15rem; }
+<span class="t">.btn</span> { display: inline-block; font: inherit; font-weight: 600; padding: 0.6rem 1.25rem; background-color: <span class="n">#1a56b0</span>; color: <span class="n">#ffffff</span>; border: 2px solid <span class="n">#1a56b0</span>; border-radius: 8px; text-decoration: none; cursor: pointer; }
+.btn:hover { background-color: <span class="n">#0b2545</span>; border-color: <span class="n">#0b2545</span>; }
+
+<span class="t">.cards</span> { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+<span class="t">.card</span> { border: 1px solid <span class="n">#c4ccd4</span>; border-radius: 10px; padding: 1rem; background-color: <span class="n">#ffffff</span>; }
+<span class="t">.card h3</span> { margin: 0.75rem 0 0.25rem; }
+<span class="t">.card img</span> { border-radius: 6px; background-color: <span class="n">#e8eef7</span>; }
+
+<span class="t">.skills</span> { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; }
+<span class="t">.skills li</span> { padding: 0.25rem 0.75rem; background-color: <span class="n">#e8eef7</span>; border-radius: 999px; }
+
+<span class="t">form</span> { max-width: 32rem; }
+<span class="t">label</span> { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+<span class="t">input, textarea</span> { width: 100%; font: inherit; padding: 0.5rem 0.6rem; border: 2px solid <span class="n">#4a5560</span>; border-radius: 6px; }
+<span class="t">footer</span> { padding: 1.5rem 1rem; text-align: center; background-color: <span class="n">#f1f4f8</span>; }
+<span class="t">footer p</span> { margin: 0; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;a class=&quot;skip&quot; href=&quot;#main&quot;&gt;</td><td>The first link on the page. It is hidden until it gets keyboard focus, then lets a keyboard user jump past the navigation.</td></tr>
+<tr><td>&lt;nav aria-label=&quot;Main&quot;&gt;</td><td>A navigation landmark. The label tells a screen reader user which navigation it is.</td></tr>
+<tr><td>&lt;section aria-labelledby=&quot;h-work&quot;&gt;</td><td>A region named by its own heading, so it appears in the landmark list.</td></tr>
+<tr><td>&lt;img alt=&quot;&quot; loading=&quot;lazy&quot;&gt;</td><td>The card pictures are decoration, so alt is empty. They sit below the first screen, so they load lazily and have a size.</td></tr>
+<tr><td>repeat(auto-fit, minmax(15rem, 1fr))</td><td>A grid that fits as many columns of at least 15rem as the width allows. No media query is needed.</td></tr>
+<tr><td>clamp(1.75rem, 5vw, 3rem)</td><td>A heading size that grows with the screen, with a floor and a ceiling.</td></tr>
+<tr><td>scroll-margin-top</td><td>Leaves room above a section when a link jumps to it, so the header does not cover its heading.</td></tr>
+<tr><td>.visually-hidden</td><td>Hides text from the eye but not from a screen reader. The link text &quot;Ask about Bus Tracker project&quot; needs the extra word.</td></tr>
+<tr><td>required, type=&quot;email&quot;, autocomplete</td><td>The browser checks the form before sending and can fill in the name and address.</td></tr>
+<tr><td>&lt;form action=&quot;pages/echo.html&quot; method=&quot;get&quot;&gt;</td><td>Sends the fields to the echo page, which only shows what would have been sent.</td></tr>
+<tr><td>:focus-visible</td><td>A thick outline for keyboard focus that stays clear of mouse clicks.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/12-capstones/37-portfolio-site/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Replace Sam Patel and the project names with your own. Does the title still match the h1?<details class="hint"><summary>Hint</summary><p>Change the title, the brand link, the footer and the card text. The title and h1 should both name you.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Press Tab from the top of the page. Where does focus go first, and can you see it every time?<details class="hint"><summary>Hint</summary><p>First the skip link, then the brand, then the three nav links. Every stop has an orange outline.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Change the accent colour of the buttons and links to one you prefer, and check the contrast.<details class="hint"><summary>Hint</summary><p>Change #1a56b0 in the CSS. White text on the button needs a ratio of at least 4.5 to 1.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a fourth project card and check the layout at 320 pixels wide.<details class="hint"><summary>Hint</summary><p>Copy a card, change the picture, title and text. The grid reflows by itself.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a fourth nav link to a new Skills section, with a heading that matches.<details class="hint"><summary>Hint</summary><p>Add the link, a section with an id and an aria-labelledby heading, and move the skill list into it.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Add a dark mode that follows the visitor&#x27;s system setting without breaking contrast.<details class="hint"><summary>Hint</summary><p>Use @media (prefers-color-scheme: dark) to change the custom colours, and run the contrast check again.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 3 and 4 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A skip link that points nowhere</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-no-skip-target.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;a</span> href=<span class="n">"#main"</span><span class="k">&gt;</span>Skip to content<span class="k">&lt;/a</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Sam Patel<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The link is there, but nothing on the page has id=&quot;main&quot;. Pressing it does nothing, so a keyboard user gains nothing.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A project picture with no alt</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-card-image-without-alt.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Selected work<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;img</span> src=<span class="n">"work-1.svg"</span> width=<span class="n">"320"</span> height=<span class="n">"180"</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The attribute is missing, not empty. A screen reader may read the file name. Use alt=&quot;&quot; for decoration.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A contact field with no label</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-form-field-without-label.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;form</span> action=<span class="n">"pages/echo.html"</span><span class="k">&gt;</span>
+    <span class="k">&lt;input</span> type=<span class="n">"email"</span> name=<span class="n">"email"</span> placeholder=<span class="n">"Email"</span><span class="k">&gt;</span>
+  <span class="k">&lt;/form</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>A placeholder disappears when you type and is not a label. A screen reader may announce only &quot;edit text&quot;.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">12-capstones/37-portfolio-site</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-36.html"><span class="k2">Previous</span><span class="v">36 Fast and Findable</span></a>
+      <a class="navcard" href="project-38.html"><span class="k2">Next</span><span class="v">38 Event Page</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

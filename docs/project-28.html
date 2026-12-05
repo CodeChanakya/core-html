@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Am I | Core HTML</title>
+<meta name="description" content="Project 28 of Core HTML: Where Am I. A browser can tell a page where the user is, but only if the user agrees. That one fact shapes the whole API: it is asyn">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 10 · Web APIs · Project 28 of 41</p>
+    <h1>Where Am I</h1>
+    <div class="tags">
+      <span class="tag">Intermediate</span>
+      <span class="chip" style="background:#fff">Geolocation</span>
+      <span class="chip" style="background:#fff">Permission and errors</span>
+      <span class="chip" style="background:#fff">watchPosition</span>
+      <span class="chip" style="background:#fff">Feature detection</span>
+      <span class="chip" style="background:#fff">Topic 50</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>A browser can tell a page where the user is, but only if the user agrees. That one fact shapes the whole API: it is asynchronous, it can be refused, it can fail, and a good page works in all of those cases.</p>
+        <p>This page asks for a position once, or follows it as it changes, and shows the latitude, longitude, accuracy and the distance to a landmark. It reports a refusal in plain words, because refusal is the first thing you will see. Then they grant a fake location and change it while the page is tracking, to prove each case works.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/10-web-apis/28-where-am-i/index.html</span></div>
+          <iframe src="demo/28/index.html" title="Live preview of Where Am I" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/28/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-28.svg"><img src="flows/project-28.svg" alt="Flow of Project 28, Where Am I, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>Asking a stranger where you are: they may refuse, they may take a while, and they may give you a rough answer, so be ready for all three.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>Geolocation only works on secure pages: https:// or localhost (a double-clicked file is also treated as secure in Chrome). The accuracy value is a radius, not a promise; a position with an accuracy of 5000 metres is a rough guess, and a good page says so.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>The user presses a button</b> (Input): Always ask in response to a click, never on load. Pages that ask at once get refused. <span class="mono">click</span></li><li><b>The browser asks for permission</b> (Work): The page waits. Nothing happens until the user decides. <span class="mono">getCurrentPosition</span></li><li><b>One of two functions is called</b> (Work): Success gets a position. Error gets a code that says why not. <span class="mono">success, error</span></li><li><b>Refusal is handled in words</b> (Check): Each error code has its own message, announced through a live region. <span class="mono">error.code, role=&quot;status&quot;</span></li><li><b>Position, accuracy and distance</b> (Result): The numbers are shown, and watchPosition keeps them current until the user stops it. <span class="mono">watchPosition, clearWatch</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Where Am I<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+  <span class="k">&lt;script</span> src=<span class="n">"geo.js"</span> defer<span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span><span class="k">&gt;</span>
+    <span class="k">&lt;h1</span><span class="k">&gt;</span>Where Am I<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>Press the button to ask the browser for your position. The browser will ask your permission first, and you can say no. Nothing on this page is sent anywhere.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;p</span> class=<span class="n">"row"</span><span class="k">&gt;</span>
+      <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn"</span> id=<span class="n">"find"</span><span class="k">&gt;</span>Find me<span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn"</span> id=<span class="n">"track"</span><span class="k">&gt;</span>Start tracking<span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn"</span> id=<span class="n">"stop"</span> disabled<span class="k">&gt;</span>Stop<span class="k">&lt;/button</span><span class="k">&gt;</span>
+    <span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;p</span> id=<span class="n">"status"</span> role=<span class="n">"status"</span><span class="k">&gt;</span>Not asked yet.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> id=<span class="n">"result"</span> aria-labelledby=<span class="n">"h-result"</span> hidden<span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-result"</span><span class="k">&gt;</span>Your position<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;dl</span><span class="k">&gt;</span>
+        <span class="k">&lt;dt</span><span class="k">&gt;</span>Latitude<span class="k">&lt;/dt</span><span class="k">&gt;</span><span class="k">&lt;dd</span> id=<span class="n">"lat"</span><span class="k">&gt;</span><span class="k">&lt;/dd</span><span class="k">&gt;</span>
+        <span class="k">&lt;dt</span><span class="k">&gt;</span>Longitude<span class="k">&lt;/dt</span><span class="k">&gt;</span><span class="k">&lt;dd</span> id=<span class="n">"lon"</span><span class="k">&gt;</span><span class="k">&lt;/dd</span><span class="k">&gt;</span>
+        <span class="k">&lt;dt</span><span class="k">&gt;</span>Accuracy<span class="k">&lt;/dt</span><span class="k">&gt;</span><span class="k">&lt;dd</span> id=<span class="n">"acc"</span><span class="k">&gt;</span><span class="k">&lt;/dd</span><span class="k">&gt;</span>
+        <span class="k">&lt;dt</span><span class="k">&gt;</span>Distance<span class="k">&lt;/dt</span><span class="k">&gt;</span><span class="k">&lt;dd</span> id=<span class="n">"distance"</span><span class="k">&gt;</span><span class="k">&lt;/dd</span><span class="k">&gt;</span>
+        <span class="k">&lt;dt</span><span class="k">&gt;</span>Updates<span class="k">&lt;/dt</span><span class="k">&gt;</span><span class="k">&lt;dd</span> id=<span class="n">"updates"</span><span class="k">&gt;</span>0<span class="k">&lt;/dd</span><span class="k">&gt;</span>
+      <span class="k">&lt;/dl</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.5; }
+<span class="t">header</span> { padding: 1rem; background-color: <span class="n">#00695c</span>; color: <span class="n">#ffffff</span>; }
+<span class="t">header h1</span> { margin: 0; }
+<span class="t">main</span> { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+<span class="t">h2</span> { color: <span class="n">#00695c</span>; }
+:focus-visible { outline: 3px solid <span class="n">#f5a300</span>; outline-offset: 2px; }
+<span class="t">[hidden]</span> { display: none; }
+
+<span class="t">.row</span> { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+<span class="t">.btn</span> { font: inherit; font-weight: 600; padding: 0.5rem 1rem; background-color: <span class="n">#00695c</span>; color: <span class="n">#ffffff</span>; border: 0; border-radius: 8px; cursor: pointer; }
+.btn:disabled { background-color: <span class="n">#c4ccd4</span>; color: <span class="n">#3a444d</span>; cursor: not-allowed; }
+
+<span class="t">dl</span> { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; }
+<span class="t">dt</span> { font-weight: 600; }
+<span class="t">dd</span> { margin: 0; font-variant-numeric: tabular-nums; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&quot;geolocation&quot; in navigator</td><td>Feature detection: ask whether the browser has the API before using it, and turn the buttons off if not.</td></tr>
+<tr><td>getCurrentPosition(success, error, options)</td><td>Asks once. It returns nothing; it calls one of the two functions later, when the user has answered and a position has been found.</td></tr>
+<tr><td>position.coords</td><td>latitude, longitude and accuracy, the radius in metres within which the real position is likely to be.</td></tr>
+<tr><td>error.code</td><td>Three codes: permission denied, position unavailable and timeout. Each needs a different message.</td></tr>
+<tr><td>timeout and maximumAge</td><td>How long to wait for an answer, and how old a remembered position may be before the browser must look again.</td></tr>
+<tr><td>enableHighAccuracy</td><td>Asks for GPS where there is one. More accurate, slower and heavier on the battery, so use it only when needed.</td></tr>
+<tr><td>watchPosition()</td><td>Calls the success function every time the position changes. It returns an id.</td></tr>
+<tr><td>clearWatch(id)</td><td>Stops the updates. Always give the user a way to stop being tracked.</td></tr>
+<tr><td>distanceKm()</td><td>The haversine formula: the straight line distance over the surface of a sphere, from two latitude and longitude pairs.</td></tr>
+<tr><td>role=&quot;status&quot;</td><td>A live region: the screen reader says &quot;Permission denied&quot; without the user having to look for it.</td></tr>
+<tr><td>hidden on the result</td><td>The position section stays out of sight, and out of the accessibility tree, until there is a position to show.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/10-web-apis/28-where-am-i/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Press Find me in your own browser and allow it. How accurate is it on a laptop compared with a phone?<details class="hint"><summary>Hint</summary><p>A laptop usually uses Wi-Fi and gives hundreds of metres. A phone with GPS can give about ten.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Press Find me again and this time block the permission. Find where the browser keeps the setting, and change it back.<details class="hint"><summary>Hint</summary><p>Click the icon next to the address in the address bar.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Change the landmark to a place you know, and check the distance against a map.<details class="hint"><summary>Hint</summary><p>Edit the three values in LANDMARK. Latitude comes first, then longitude.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Show the accuracy as a rounded number of metres below 1000, and as kilometres with one decimal above.<details class="hint"><summary>Hint</summary><p>if (accuracy &gt;= 1000) use toFixed(1) and &quot; km&quot;.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a link that opens the position on a map, built from the latitude and the longitude.<details class="hint"><summary>Hint</summary><p>Build the href in the script: https://www.openstreetmap.org/?mlat=LAT&amp;mlon=LON.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Keep a list of the last five positions while tracking, newest first, with the time of each.<details class="hint"><summary>Hint</summary><p>Push into an array, keep the last five with slice(-5), and write them into an ol.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 3 and 4 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A page whose script is not there</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-geolocation-script-missing.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;button</span> type=<span class="n">"button"</span> id=<span class="n">"find"</span><span class="k">&gt;</span>Find me<span class="k">&lt;/button</span><span class="k">&gt;</span>
+  <span class="k">&lt;script</span> src=<span class="n">"missing-geo.js"</span> defer<span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The button shows and does nothing. Nothing says why until you open the console. The button does nothing, and the Console in the developer tools names the missing file.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A button with no type</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-implicit-button-type.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;button</span> id=<span class="n">"find"</span><span class="k">&gt;</span>Find me<span class="k">&lt;/button</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>A button without a type is a submit button and sends a form it is in. Write type=&quot;button&quot; for every button that runs a script.</p>
+        </div>
+        <div class="broken-item">
+          <h3>Two elements with the same id</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-duplicate-id.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span> id=<span class="n">"status"</span><span class="k">&gt;</span>Not asked yet.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span> id=<span class="n">"status"</span><span class="k">&gt;</span>Stopped.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The script writes into the first #status and the second never changes. The page looks as if the message is stuck.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">10-web-apis/28-where-am-i</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-27.html"><span class="k2">Previous</span><span class="v">27 Contrast Checker</span></a>
+      <a class="navcard" href="project-29.html"><span class="k2">Next</span><span class="v">29 Kanban Board</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomy of a Page | Core HTML</title>
+<meta name="description" content="Project 2 of Core HTML: Anatomy of a Page. Project 1 gave you a page that works. This one takes it apart. You will learn the names of the pieces: element, tag, att">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 01 · Foundations · Project 02 of 41</p>
+    <h1>Anatomy of a Page</h1>
+    <div class="tags">
+      <span class="tag">Beginner</span>
+      <span class="chip" style="background:#fff">Elements and nesting</span>
+      <span class="chip" style="background:#fff">Attributes</span>
+      <span class="chip" style="background:#fff">Void elements</span>
+      <span class="chip" style="background:#fff">Comments</span>
+      <span class="chip" style="background:#fff">Topics 4 to 6</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>Project 1 gave you a page that works. This one takes it apart. You will learn the names of the pieces: element, tag, attribute, content, and the tree they form.</p>
+        <p>The page describes itself, so you can open it, read the text, and then look at the same words in the source. Once you can name the parts, error messages and documentation start to make sense.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/01-foundations/02-anatomy-of-a-page/index.html</span></div>
+          <iframe src="demo/02/index.html" title="Live preview of Anatomy of a Page" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/02/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-02.svg"><img src="flows/project-02.svg" alt="Flow of Project 02, Anatomy of a Page, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A family tree: one trunk, two big branches, and every smaller piece hangs from one parent.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>What you see in developer tools is the DOM, built from the source by the parser. They can differ: the parser adds missing elements, and scripts can change the tree.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>You write tags and attributes</b> (Input): Opening tags carry attributes such as id and title. Closing tags end the element. <span class="mono">index.html</span></li><li><b>The parser builds a tree</b> (Work): The browser turns the text into a tree of elements, each with its children and its attributes. <span class="mono">html &gt; head, body</span></li><li><b>Nesting must be tidy</b> (Check): An element must close inside the element that opened it. Crossed tags are repaired by guesswork. <span class="mono">strong &gt; em</span></li><li><b>ids must be unique</b> (Store): Links, styles and scripts find an element by its id, so each id should appear once. <span class="mono">id=&quot;top&quot;</span></li><li><b>The tree is drawn</b> (Result): Headings, paragraphs and a line, with tooltips from the title attributes. <span class="mono">browser window</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Anatomy of a Page<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="c">&lt;!-- A comment: the browser reads it and shows nothing. --&gt;</span>
+  <span class="k">&lt;h1</span> id=<span class="n">"top"</span><span class="k">&gt;</span>Anatomy of a Page<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>Every page is a tree. The <span class="k">&lt;code</span><span class="k">&gt;</span>html<span class="k">&lt;/code</span><span class="k">&gt;</span> element is the trunk, <span class="k">&lt;code</span><span class="k">&gt;</span>head<span class="k">&lt;/code</span><span class="k">&gt;</span> and <span class="k">&lt;code</span><span class="k">&gt;</span>body<span class="k">&lt;/code</span><span class="k">&gt;</span> are the two big branches, and everything else grows from them.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span> id=<span class="n">"elements"</span><span class="k">&gt;</span>Elements<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>An element is an opening tag, some content and a closing tag. Some elements hold nothing and have no closing tag, like the line break<span class="k">&lt;br</span><span class="k">&gt;</span>you can see here.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>Elements nest. This paragraph contains a <span class="k">&lt;strong</span><span class="k">&gt;</span>strong element, which contains an <span class="k">&lt;em</span><span class="k">&gt;</span>em element<span class="k">&lt;/em</span><span class="k">&gt;</span><span class="k">&lt;/strong</span><span class="k">&gt;</span>, and they close in the reverse order they opened.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span> id=<span class="n">"attributes"</span><span class="k">&gt;</span>Attributes<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span> title=<span class="n">"Hover over me to see the title attribute"</span><span class="k">&gt;</span>An attribute sits inside the opening tag and adds information. This paragraph has a <span class="k">&lt;abbr</span> title=<span class="n">"HyperText Markup Language"</span><span class="k">&gt;</span>HTML<span class="k">&lt;/abbr</span><span class="k">&gt;</span> abbreviation with its own title.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span> class=<span class="n">"note"</span> id=<span class="n">"note-1"</span><span class="k">&gt;</span>Two attributes you will use all the time: <span class="k">&lt;code</span><span class="k">&gt;</span>id<span class="k">&lt;/code</span><span class="k">&gt;</span>, which must be unique on the page, and <span class="k">&lt;code</span><span class="k">&gt;</span>class<span class="k">&lt;/code</span><span class="k">&gt;</span>, which can repeat.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;hr</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>The tree for this page: html, then head (meta, title) and body (headings, paragraphs, hr).<span class="k">&lt;/p</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;!-- ... --&gt;</td><td>A comment. The browser skips it. Use comments to leave notes for the next person who edits the file.</td></tr>
+<tr><td>&lt;h1 id=&quot;top&quot;&gt;</td><td>An opening tag with one attribute. The name is id and the value is &quot;top&quot;. Values go in quotes. An id must be unique, because other things (links, styles, scripts) use it to find one element.</td></tr>
+<tr><td>&lt;p&gt;...&lt;code&gt;html&lt;/code&gt;...&lt;/p&gt;</td><td>An element inside another element: the code element is a child of the paragraph. Nesting is how the tree grows.</td></tr>
+<tr><td>&lt;br&gt;</td><td>A void element: it has no content and no closing tag. A line break, hr and img (later) work the same way. Do not write a slash before the closing bracket.</td></tr>
+<tr><td>&lt;strong&gt;... &lt;em&gt;...&lt;/em&gt;&lt;/strong&gt;</td><td>Elements must close in the reverse order they opened: the inner one first. Crossing them (strong, em, closing strong, closing em) is a mistake that browsers repair differently from what you meant.</td></tr>
+<tr><td>title=&quot;...&quot;</td><td>A global attribute: any element can have it. Browsers show it as a tooltip, and some assistive tools read it. Do not rely on it for important information.</td></tr>
+<tr><td>&lt;abbr title=&quot;HyperText Markup Language&quot;&gt;</td><td>An abbreviation with its long form in the title attribute.</td></tr>
+<tr><td>class=&quot;note&quot;</td><td>A class names a group of elements. Many elements can share one class. Styling later will use it.</td></tr>
+<tr><td>&lt;hr&gt;</td><td>A thematic break between two topics. It draws a line by default.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/01-foundations/02-anatomy-of-a-page/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Add a second abbreviation, such as CSS or URL, with its full name in the title attribute.<details class="hint"><summary>Hint</summary><p>Copy the abbr line and change both the text and the title value.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add a comment that tells the next editor what the note-1 paragraph is for.<details class="hint"><summary>Hint</summary><p>A comment can sit anywhere in the body. It is invisible on the page.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Give the second h2 an id of &quot;attributes-2&quot; and check that no other element uses the same id.<details class="hint"><summary>Hint</summary><p>ids are case sensitive and must not repeat. The browser uses only the first one.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Write a paragraph that has three levels of nesting: a strong inside an em inside the paragraph.<details class="hint"><summary>Hint</summary><p>Open the paragraph, then em, then strong. Close strong, then em, then the paragraph.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a second line break inside a paragraph so the paragraph shows three short lines.<details class="hint"><summary>Hint</summary><p>br has no content. Put it where you want the line to end.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Open the page, press F12, and find the paragraph with the title attribute in the Elements panel. Change its title there, and see the tooltip change without reloading. Then say why the change is gone after a reload.<details class="hint"><summary>Hint</summary><p>Developer tools edit the live tree in memory. The file on disk is untouched.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 1, 3 and 4 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>Two elements with the same id</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-duplicate-id.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span> id=<span class="n">"top"</span><span class="k">&gt;</span>First<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;h2</span> id=<span class="n">"top"</span><span class="k">&gt;</span>Second<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>Browsers do not complain. But a link to #top, a style for #top or a script that looks it up will only ever find the first one.</p>
+        </div>
+        <div class="broken-item">
+          <h3>An attribute value without quotes</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-unquoted-attribute.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span> title=Click here for more<span class="k">&gt;</span>Hover me.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>Without quotes the value ends at the first space, so the title is only &quot;Click&quot;, and &quot;here&quot;, &quot;for&quot; and &quot;more&quot; become attributes that do nothing. Always quote values.</p>
+        </div>
+        <div class="broken-item">
+          <h3>Tag names in capital letters</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-uppercase-tags.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;P</span><span class="k">&gt;</span>Capital letters work in a browser, but nobody writes them any more.<span class="k">&lt;/P</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>HTML is not case sensitive, so this page displays fine. The convention is lowercase, and consistent code is easier to read and to search.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">01-foundations/02-anatomy-of-a-page</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-01.html"><span class="k2">Previous</span><span class="v">01 My First Page</span></a>
+      <a class="navcard" href="project-03.html"><span class="k2">Next</span><span class="v">03 Recipe Card</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

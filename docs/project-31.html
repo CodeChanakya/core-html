@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes with Storage | Core HTML</title>
+<meta name="description" content="Project 31 of Core HTML: Notes with Storage. Without storage a page forgets everything the moment it is closed. The browser can keep small amounts of text for a site">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 10 · Web APIs · Project 31 of 41</p>
+    <h1>Notes with Storage</h1>
+    <div class="tags">
+      <span class="tag">Intermediate</span>
+      <span class="chip" style="background:#fff">localStorage</span>
+      <span class="chip" style="background:#fff">sessionStorage</span>
+      <span class="chip" style="background:#fff">JSON</span>
+      <span class="chip" style="background:#fff">Safe text insertion</span>
+      <span class="chip" style="background:#fff">Topic 53</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>Without storage a page forgets everything the moment it is closed. The browser can keep small amounts of text for a site, in two places: localStorage, which stays until it is cleared, and sessionStorage, which belongs to one tab and disappears with it.</p>
+        <p>This page keeps notes in localStorage as a JSON list and the half-typed draft in sessionStorage. It handles the two things that go wrong with storage: it can be switched off or full, and the saved text can be damaged. It also inserts note text as text, never as HTML, so something a user types cannot run as code.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/10-web-apis/31-notes-with-storage/index.html</span></div>
+          <iframe src="demo/31/index.html" title="Live preview of Notes with Storage" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/31/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-31.svg"><img src="flows/project-31.svg" alt="Flow of Project 31, Notes with Storage, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A notebook left on a desk: close the lid and it is still there tomorrow, while a sticky note on the cover is only for today.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>Storage is synchronous, limited to a few megabytes, shared by every script on the origin and visible to the user. It is for small preferences and drafts. For larger or structured data, IndexedDB; for anything secret, a server.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>A note is typed and saved</b> (Input): The form submit is caught, the text is checked and added to the saved list. <span class="mono">submit, preventDefault</span></li><li><b>The list is turned into text</b> (Work): JSON.stringify makes one string, because storage can hold only strings. <span class="mono">JSON.stringify, setItem</span></li><li><b>The page is redrawn from storage</b> (Work): Every render reads the saved list again. Storage is the one source of truth. <span class="mono">getItem, render()</span></li><li><b>Failure is expected</b> (Check): Blocked storage, full storage and damaged text are all handled, not assumed away. <span class="mono">try, catch</span></li><li><b>Text, not code</b> (Result): Each note goes into the page as text, so markup a user types is shown and never run. <span class="mono">textContent</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Notes with Storage<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+  <span class="k">&lt;script</span> src=<span class="n">"notes.js"</span> defer<span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span><span class="k">&gt;</span>
+    <span class="k">&lt;h1</span><span class="k">&gt;</span>Notes with Storage<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>Write a note and save it. Close the tab, come back, and it is still here. It is stored in this browser only, and never sent anywhere.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;form</span> id=<span class="n">"note-form"</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>
+        <span class="k">&lt;label</span> for=<span class="n">"note"</span><span class="k">&gt;</span>New note<span class="k">&lt;/label</span><span class="k">&gt;</span>
+        <span class="k">&lt;textarea</span> id=<span class="n">"note"</span> name=<span class="n">"note"</span> rows=<span class="n">"3"</span><span class="k">&gt;</span><span class="k">&lt;/textarea</span><span class="k">&gt;</span>
+      <span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span> class=<span class="n">"row"</span><span class="k">&gt;</span>
+        <span class="k">&lt;button</span> type=<span class="n">"submit"</span> class=<span class="n">"btn"</span><span class="k">&gt;</span>Save note<span class="k">&lt;/button</span><span class="k">&gt;</span>
+        <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn secondary"</span> id=<span class="n">"clear"</span><span class="k">&gt;</span>Delete all<span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;/form</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span> id=<span class="n">"status"</span> role=<span class="n">"status"</span><span class="k">&gt;</span><span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-notes"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-notes"</span><span class="k">&gt;</span>Your notes <span class="k">&lt;span</span> id=<span class="n">"count"</span> class=<span class="n">"count"</span><span class="k">&gt;</span>0 notes<span class="k">&lt;/span</span><span class="k">&gt;</span><span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span> id=<span class="n">"empty"</span><span class="k">&gt;</span>No notes yet.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;ul</span> id=<span class="n">"notes"</span><span class="k">&gt;</span><span class="k">&lt;/ul</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.5; }
+<span class="t">header</span> { padding: 1rem; background-color: <span class="n">#ad1457</span>; color: <span class="n">#ffffff</span>; }
+<span class="t">header h1</span> { margin: 0; }
+<span class="t">main</span> { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+<span class="t">h2</span> { color: <span class="n">#ad1457</span>; }
+:focus-visible { outline: 3px solid <span class="n">#f5a300</span>; outline-offset: 2px; }
+<span class="t">[hidden]</span> { display: none; }
+
+<span class="t">label</span> { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+<span class="t">textarea</span> { width: 100%; font: inherit; padding: 0.5rem 0.6rem; border: 2px solid <span class="n">#4a5560</span>; border-radius: 6px; }
+<span class="t">.row</span> { display: flex; gap: 0.5rem; }
+<span class="t">.btn</span> { font: inherit; font-weight: 600; padding: 0.5rem 1rem; background-color: <span class="n">#ad1457</span>; color: <span class="n">#ffffff</span>; border: 2px solid <span class="n">#ad1457</span>; border-radius: 8px; cursor: pointer; }
+<span class="t">.btn.secondary</span> { background-color: <span class="n">#ffffff</span>; color: <span class="n">#ad1457</span>; }
+<span class="t">.count</span> { font-size: 0.9rem; font-weight: 400; color: <span class="n">#4a5560</span>; }
+
+<span class="t">#notes</span> { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+<span class="t">#notes li</span> { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.6rem 0.75rem; border: 1px solid <span class="n">#c4ccd4</span>; border-radius: 8px; }
+<span class="t">.text</span> { overflow-wrap: anywhere; white-space: pre-wrap; }
+<span class="t">.del</span> { font: inherit; padding: 0.2rem 0.6rem; background-color: <span class="n">#ffffff</span>; color: <span class="n">#1a1a1a</span>; border: 2px solid <span class="n">#4a5560</span>; border-radius: 6px; cursor: pointer; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>localStorage.setItem(key, value)</td><td>Saves a string under a name. It stays after the tab and the browser are closed, until the user or the site clears it.</td></tr>
+<tr><td>localStorage.getItem(key)</td><td>Reads it back, or null if nothing is saved under that name.</td></tr>
+<tr><td>JSON.stringify and JSON.parse</td><td>Storage holds only strings, so a list of objects is turned into text on the way in and back into a list on the way out.</td></tr>
+<tr><td>try { ... } catch { ... }</td><td>Reading and writing can throw: storage may be blocked in private mode, full, or the text may not be valid JSON. The page falls back to an empty list.</td></tr>
+<tr><td>sessionStorage</td><td>The same API, but each tab has its own and it is deleted when the tab closes. A good home for an unsent draft.</td></tr>
+<tr><td>textContent, not innerHTML</td><td>Puts the text in as characters. If a note contains &lt;b&gt; or a script tag, it is shown, not run.</td></tr>
+<tr><td>event.preventDefault()</td><td>Stops the form submit from reloading the page, so the script can handle it.</td></tr>
+<tr><td>replaceChildren()</td><td>Empties the list, so the whole list can be redrawn from what is saved. One source of truth: the storage.</td></tr>
+<tr><td>aria-label on Delete</td><td>Each button names its note, so a screen reader does not read twenty buttons that all say &quot;Delete&quot;.</td></tr>
+<tr><td>role=&quot;status&quot;</td><td>Announces &quot;Saved.&quot; or &quot;Deleted.&quot; without moving focus.</td></tr>
+<tr><td>What not to store</td><td>Passwords, tokens and personal data. Anything in storage can be read by any script on the same site, and by anyone at the computer.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/10-web-apis/31-notes-with-storage/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Open the browser dev tools, find the Application or Storage panel, and look at what this page has saved. Edit a value by hand and reload.<details class="hint"><summary>Hint</summary><p>Look under Local Storage for the key core-html-notes. The page survives a broken value because of the try and catch.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Limit a note to 200 characters and tell the user how many remain.<details class="hint"><summary>Hint</summary><p>maxlength on the textarea limits it. The count needs a few lines of script or a note under the field.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Change the look of the Delete buttons so they are easier to tell apart from the Save button.<details class="hint"><summary>Hint</summary><p>CSS only. Keep the focus outline.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Show the newest note first.<details class="hint"><summary>Hint</summary><p>unshift instead of push, or reverse the list when rendering.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Store the time each note was saved and show it beside the text.<details class="hint"><summary>Hint</summary><p>Add at: Date.now() to the object and format it with toLocaleString().</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Open the page in two tabs. Add a note in one, and make the other list update at once using the storage event.<details class="hint"><summary>Hint</summary><p>window.addEventListener(&quot;storage&quot;, render). The event fires in the other tabs, not in the one that made the change.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 2, 3 and 4 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A notes page whose script is missing</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-missing-script.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;form</span> id=<span class="n">"note-form"</span><span class="k">&gt;</span>
+    <span class="k">&lt;label</span> for=<span class="n">"note"</span><span class="k">&gt;</span>New note<span class="k">&lt;/label</span><span class="k">&gt;</span>
+    <span class="k">&lt;textarea</span> id=<span class="n">"note"</span><span class="k">&gt;</span><span class="k">&lt;/textarea</span><span class="k">&gt;</span>
+  <span class="k">&lt;/form</span><span class="k">&gt;</span>
+  <span class="k">&lt;script</span> src=<span class="n">"missing-notes.js"</span> defer<span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The form shows, you type, you press the button, and nothing is saved, with no message. The 404 is only in the console. The form does nothing, and the Console in the developer tools names the missing file.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A textarea with no label</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-textarea-without-label.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;textarea</span> name=<span class="n">"note"</span> placeholder=<span class="n">"Write a note"</span><span class="k">&gt;</span><span class="k">&lt;/textarea</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>A placeholder vanishes as you type and is not a label. A screen reader says &quot;edit text&quot; and nothing more.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A textarea with rows that is not a number</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-bad-rows.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;label</span> for=<span class="n">"note"</span><span class="k">&gt;</span>Note<span class="k">&lt;/label</span><span class="k">&gt;</span>
+  <span class="k">&lt;textarea</span> id=<span class="n">"note"</span> rows=<span class="n">"three"</span><span class="k">&gt;</span><span class="k">&lt;/textarea</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>rows must be a positive whole number. A word is ignored and the browser uses its default, so the size you wanted never appears.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">10-web-apis/31-notes-with-storage</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-30.html"><span class="k2">Previous</span><span class="v">30 Popover Help</span></a>
+      <a class="navcard" href="project-32.html"><span class="k2">Next</span><span class="v">32 Worker Counter</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

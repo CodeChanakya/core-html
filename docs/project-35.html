@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encoding Lab | Core HTML</title>
+<meta name="description" content="Project 35 of Core HTML: Encoding Lab. A file is bytes. A page is text. Something has to turn one into the other, and when it goes wrong you get &quot;Ã©&quot; where &quot;é&quot;">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 11 · Quality and finishing · Project 35 of 41</p>
+    <h1>Encoding Lab</h1>
+    <div class="tags">
+      <span class="tag">Advanced</span>
+      <span class="chip" style="background:#fff">UTF-8</span>
+      <span class="chip" style="background:#fff">Entities</span>
+      <span class="chip" style="background:#fff">Code points</span>
+      <span class="chip" style="background:#fff">Graphemes</span>
+      <span class="chip" style="background:#fff">dir and lang</span>
+      <span class="chip" style="background:#fff">Topic 57</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>A file is bytes. A page is text. Something has to turn one into the other, and when it goes wrong you get &quot;Ã©&quot; where &quot;é&quot; should be, or a question mark in a box. The something is the character encoding, and the one to use almost everywhere is UTF-8.</p>
+        <p>This page counts the same text four ways: UTF-8 bytes, code points, UTF-16 units and graphemes. A plain &quot;e&quot; is 1 in all four. &quot;é&quot; is 2 bytes. A woman technologist emoji is 1 thing to the eye, 3 code points, 5 units and 11 bytes. It also shows the text as hex, escaped for safe use in HTML, and read with the wrong table to produce mojibake.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/11-quality/35-encoding-lab/index.html</span></div>
+          <iframe src="demo/35/index.html" title="Live preview of Encoding Lab" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/35/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-35.svg"><img src="flows/project-35.svg" alt="Flow of Project 35, Encoding Lab, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A letter sent in code: the writer and the reader must agree on the code book, or &quot;é&quot; arrives as &quot;Ã©&quot;.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>Normalisation is the next layer: &quot;é&quot; can be one code point or an &quot;e&quot; plus an accent, and the two look the same but do not compare equal until normalize(&quot;NFC&quot;) makes them match.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>Text typed in the box</b> (Input): Anything: letters, accents, emoji, a script that runs right to left. <span class="mono">input</span></li><li><b>Text becomes UTF-8 bytes</b> (Work): TextEncoder gives the bytes a file or a network would carry. <span class="mono">TextEncoder</span></li><li><b>The same text is counted four ways</b> (Work): Bytes, code points, UTF-16 units and graphemes. <span class="mono">length, Intl.Segmenter</span></li><li><b>Special characters are escaped</b> (Check): Characters that mean something in HTML become entities, so text stays text. <span class="mono">escapeHtml</span></li><li><b>Numbers and four views</b> (Result): Hex, code points, safe HTML and a wrong-table version showing mojibake. <span class="mono">dd, code</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Encoding Lab<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+  <span class="k">&lt;script</span> src=<span class="n">"encoding.js"</span> defer<span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span><span class="k">&gt;</span>
+    <span class="k">&lt;h1</span><span class="k">&gt;</span>Encoding Lab<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>Every page is bytes on the wire. This page is saved as UTF-8, and its first line in the head says so. Type anything below and see the same text counted four ways.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;p</span><span class="k">&gt;</span>
+      <span class="k">&lt;label</span> for=<span class="n">"text"</span><span class="k">&gt;</span>Your text<span class="k">&lt;/label</span><span class="k">&gt;</span>
+      <span class="k">&lt;input</span> type=<span class="n">"text"</span> id=<span class="n">"text"</span> value=<span class="n">"Hello"</span> autocomplete=<span class="n">"off"</span><span class="k">&gt;</span>
+    <span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-count"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-count"</span><span class="k">&gt;</span>Four ways to count<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;dl</span> class=<span class="n">"counts"</span><span class="k">&gt;</span>
+        <span class="k">&lt;div</span><span class="k">&gt;</span><span class="k">&lt;dt</span><span class="k">&gt;</span>UTF-8 bytes<span class="k">&lt;/dt</span><span class="k">&gt;</span><span class="k">&lt;dd</span> id=<span class="n">"n-bytes"</span><span class="k">&gt;</span><span class="k">&lt;/dd</span><span class="k">&gt;</span><span class="k">&lt;/div</span><span class="k">&gt;</span>
+        <span class="k">&lt;div</span><span class="k">&gt;</span><span class="k">&lt;dt</span><span class="k">&gt;</span>Code points<span class="k">&lt;/dt</span><span class="k">&gt;</span><span class="k">&lt;dd</span> id=<span class="n">"n-points"</span><span class="k">&gt;</span><span class="k">&lt;/dd</span><span class="k">&gt;</span><span class="k">&lt;/div</span><span class="k">&gt;</span>
+        <span class="k">&lt;div</span><span class="k">&gt;</span><span class="k">&lt;dt</span><span class="k">&gt;</span>UTF-16 units<span class="k">&lt;/dt</span><span class="k">&gt;</span><span class="k">&lt;dd</span> id=<span class="n">"n-units"</span><span class="k">&gt;</span><span class="k">&lt;/dd</span><span class="k">&gt;</span><span class="k">&lt;/div</span><span class="k">&gt;</span>
+        <span class="k">&lt;div</span><span class="k">&gt;</span><span class="k">&lt;dt</span><span class="k">&gt;</span>Graphemes (what you see)<span class="k">&lt;/dt</span><span class="k">&gt;</span><span class="k">&lt;dd</span> id=<span class="n">"n-graphemes"</span><span class="k">&gt;</span><span class="k">&lt;/dd</span><span class="k">&gt;</span><span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;/dl</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-view"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-view"</span><span class="k">&gt;</span>Under the surface<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;dl</span> class=<span class="n">"views"</span><span class="k">&gt;</span>
+        <span class="k">&lt;dt</span><span class="k">&gt;</span>Bytes in hex<span class="k">&lt;/dt</span><span class="k">&gt;</span>
+        <span class="k">&lt;dd</span><span class="k">&gt;</span><span class="k">&lt;code</span> id=<span class="n">"hex"</span><span class="k">&gt;</span><span class="k">&lt;/code</span><span class="k">&gt;</span><span class="k">&lt;/dd</span><span class="k">&gt;</span>
+        <span class="k">&lt;dt</span><span class="k">&gt;</span>Code points<span class="k">&lt;/dt</span><span class="k">&gt;</span>
+        <span class="k">&lt;dd</span><span class="k">&gt;</span><span class="k">&lt;code</span> id=<span class="n">"points"</span><span class="k">&gt;</span><span class="k">&lt;/code</span><span class="k">&gt;</span><span class="k">&lt;/dd</span><span class="k">&gt;</span>
+        <span class="k">&lt;dt</span><span class="k">&gt;</span>Safe to put in HTML<span class="k">&lt;/dt</span><span class="k">&gt;</span>
+        <span class="k">&lt;dd</span><span class="k">&gt;</span><span class="k">&lt;code</span> id=<span class="n">"escaped"</span><span class="k">&gt;</span><span class="k">&lt;/code</span><span class="k">&gt;</span><span class="k">&lt;/dd</span><span class="k">&gt;</span>
+        <span class="k">&lt;dt</span><span class="k">&gt;</span>Read with the wrong table<span class="k">&lt;/dt</span><span class="k">&gt;</span>
+        <span class="k">&lt;dd</span><span class="k">&gt;</span><span class="k">&lt;code</span> id=<span class="n">"mojibake"</span><span class="k">&gt;</span><span class="k">&lt;/code</span><span class="k">&gt;</span><span class="k">&lt;/dd</span><span class="k">&gt;</span>
+      <span class="k">&lt;/dl</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-dir"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-dir"</span><span class="k">&gt;</span>Direction<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>Some languages run right to left. The dir attribute tells the browser, and lang tells a screen reader how to pronounce it.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span> id=<span class="n">"rtl"</span> dir=<span class="n">"rtl"</span> lang=<span class="n">"ar"</span><span class="k">&gt;</span>مرحبا بالعالم<span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.5; }
+<span class="t">header</span> { padding: 1rem; background-color: <span class="n">#4527a0</span>; color: <span class="n">#ffffff</span>; }
+<span class="t">header h1</span> { margin: 0; }
+<span class="t">main</span> { max-width: 44rem; margin: 0 auto; padding: 1rem; }
+<span class="t">h2</span> { color: <span class="n">#4527a0</span>; }
+:focus-visible { outline: 3px solid <span class="n">#f5a300</span>; outline-offset: 2px; }
+
+<span class="t">label</span> { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+<span class="t">input</span> { width: 100%; font: inherit; font-size: 1.25rem; padding: 0.5rem 0.6rem; border: 2px solid <span class="n">#4a5560</span>; border-radius: 6px; }
+
+<span class="t">.counts</span> { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.5rem; margin: 0; }
+<span class="t">.counts div</span> { background-color: <span class="n">#f3effa</span>; border-radius: 8px; padding: 0.5rem 0.75rem; }
+<span class="t">.counts dt</span> { font-size: 0.85rem; }
+<span class="t">.counts dd</span> { margin: 0; font-size: 1.75rem; font-weight: 700; color: <span class="n">#4527a0</span>; }
+<span class="t">.views dt</span> { font-weight: 600; margin-top: 0.75rem; }
+<span class="t">.views dd</span> { margin: 0.25rem 0 0; }
+<span class="t">code</span> { display: block; padding: 0.4rem 0.6rem; background-color: <span class="n">#f5f7f8</span>; border-radius: 4px; overflow-wrap: anywhere; min-height: 2rem; }
+<span class="t">#rtl</span> { font-size: 1.5rem; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;meta charset=&quot;utf-8&quot;&gt;</td><td>Tells the browser how to read the bytes of the page. It must be in the first 1024 bytes, so it goes first in the head.</td></tr>
+<tr><td>new TextEncoder().encode(text)</td><td>Turns text into UTF-8 bytes. The length of the result is the byte count.</td></tr>
+<tr><td>[...text].length</td><td>Spreading a string walks it code point by code point, so an emoji counts once.</td></tr>
+<tr><td>text.length</td><td>Counts UTF-16 units, which is how JavaScript stores strings. An emoji outside the basic range takes two.</td></tr>
+<tr><td>Intl.Segmenter</td><td>Splits text the way a reader sees it. A woman, a joiner and a laptop become one grapheme.</td></tr>
+<tr><td>padStart(4, &quot;0&quot;)</td><td>Pads to four digits, so U+E9 is written U+00E9.</td></tr>
+<tr><td>escapeHtml()</td><td>Replaces &amp; &lt; &gt; &quot; with entities so user text can never become markup. The &amp; must be first.</td></tr>
+<tr><td>TextDecoder(&quot;windows-1252&quot;)</td><td>Reads bytes with the wrong table on purpose, to show what mojibake looks like.</td></tr>
+<tr><td>dir=&quot;rtl&quot; lang=&quot;ar&quot;</td><td>dir sets the direction of the text. lang tells a screen reader which voice to use.</td></tr>
+<tr><td>&lt;dl&gt;, &lt;dt&gt;, &lt;dd&gt;</td><td>A description list: a name and its value, a fit for label and number pairs.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/11-quality/35-encoding-lab/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Type the letter a, then é, then €, then 日. How many bytes does each take?<details class="hint"><summary>Hint</summary><p>1, 2, 3 and 3. UTF-8 uses more bytes for characters further from plain English.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Type a flag emoji. How many graphemes, code points and bytes?<details class="hint"><summary>Hint</summary><p>One grapheme, two code points (two regional indicators), and eight bytes.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Change the heading colour of the count boxes in the CSS.<details class="hint"><summary>Hint</summary><p>Change the colour of .counts dd. The numbers still read the same.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Also escape the apostrophe, so it is safe inside single-quoted attributes.<details class="hint"><summary>Hint</summary><p>Add .replaceAll(&quot;\u0027&quot;, &quot;&amp;#39;&quot;) to escapeHtml, after the others.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a row that shows the text read as UTF-16 bytes using a Uint16Array of its units.<details class="hint"><summary>Hint</summary><p>Build new Uint16Array(text.length), fill it with charCodeAt, and show each as four hex digits.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Add a button that downloads the text as a file named note.txt, encoded as UTF-8, and test it with an emoji.<details class="hint"><summary>Hint</summary><p>Make a Blob from the string, create an object URL, and click a temporary link with a download attribute.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 3 and 4 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A lab whose script is missing</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-missing-script.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;input</span> type=<span class="n">"text"</span> id=<span class="n">"text"</span> aria-label=<span class="n">"Your text"</span><span class="k">&gt;</span>
+  <span class="k">&lt;script</span> src=<span class="n">"missing-encoding.js"</span> defer<span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The counts stay empty and nothing in the page says why. A missing file is the quietest bug there is.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A text field with no label</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-input-without-label.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;input</span> type=<span class="n">"text"</span> id=<span class="n">"text"</span> value=<span class="n">"Hello"</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>A screen reader announces just &quot;edit text&quot;. Placeholder text or nearby words do not count as a label.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A picture of text with no alt</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-image-without-alt.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;img</span> src=<span class="n">"logo.png"</span> width=<span class="n">"40"</span> height=<span class="n">"40"</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>Without alt, a screen reader may read the file name instead. Text in an image is also invisible to search.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">11-quality/35-encoding-lab</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-34.html"><span class="k2">Previous</span><span class="v">34 Best-Practice Audit</span></a>
+      <a class="navcard" href="project-36.html"><span class="k2">Next</span><span class="v">36 Fast and Findable</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Form | Core HTML</title>
+<meta name="description" content="Project 17 of Core HTML: Contact Form. A form is where a page stops talking and starts listening, and most of the ways a form fails are quiet. A missing label ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 07 · Forms · Project 17 of 41</p>
+    <h1>Contact Form</h1>
+    <div class="tags">
+      <span class="tag">Beginner</span>
+      <span class="chip" style="background:#fff">form, action, method</span>
+      <span class="chip" style="background:#fff">label and for</span>
+      <span class="chip" style="background:#fff">Input types</span>
+      <span class="chip" style="background:#fff">select and textarea</span>
+      <span class="chip" style="background:#fff">required</span>
+      <span class="chip" style="background:#fff">Topics 36 and 37</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>A form is where a page stops talking and starts listening, and most of the ways a form fails are quiet. A missing label makes a field unusable with a screen reader and awkward to tap. A wrong input type means no email keyboard on a phone. A button with no type may submit when it should not.</p>
+        <p>This contact form has the five kinds of control most forms need: text, email, a menu, a text area and a checkbox. Every one has a visible label tied to it, and the page ends at an echo page, so you can see the names and values that would be sent, without anything being sent or stored.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/07-forms/17-contact-form/index.html</span></div>
+          <iframe src="demo/17/index.html" title="Live preview of Contact Form" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/17/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-17.svg"><img src="flows/project-17.svg" alt="Flow of Project 17, Contact Form, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A paper form with labelled boxes: each box has a printed name next to it, and the clerk who reads it needs both the name and what you wrote.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>Browser validation is advice, not enforcement. The server must validate again, and it must treat every value as untrusted text.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>Every control gets a label</b> (Input): for and id join them, so a click on the words reaches the box and a screen reader reads both. <span class="mono">label for</span></li><li><b>Pick the right input type</b> (Work): email, tel, select and textarea each bring a better keyboard and built-in checks. <span class="mono">type</span></li><li><b>The browser checks before sending</b> (Check): required fields and email shape are checked, and the first problem is shown. <span class="mono">required</span></li><li><b>Names become the keys</b> (Work): Only controls with a name are sent, and the name is the key beside the value. <span class="mono">name</span></li><li><b>An echo page shows the result</b> (Result): Nothing is stored. The page lists each name and value that arrived. <span class="mono">pages/echo.html</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Contact Form<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span><span class="k">&gt;</span>
+    <span class="k">&lt;h1</span><span class="k">&gt;</span>Contact Form<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>Fields marked required must be filled in. Nothing is stored: after you send, an echo page shows what the form would have sent.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;form</span> action=<span class="n">"pages/echo.html"</span> method=<span class="n">"get"</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> class=<span class="n">"field"</span><span class="k">&gt;</span>
+        <span class="k">&lt;label</span> for=<span class="n">"name"</span><span class="k">&gt;</span>Your name<span class="k">&lt;/label</span><span class="k">&gt;</span>
+        <span class="k">&lt;input</span> type=<span class="n">"text"</span> id=<span class="n">"name"</span> name=<span class="n">"name"</span> autocomplete=<span class="n">"name"</span> required<span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> class=<span class="n">"field"</span><span class="k">&gt;</span>
+        <span class="k">&lt;label</span> for=<span class="n">"email"</span><span class="k">&gt;</span>Email address<span class="k">&lt;/label</span><span class="k">&gt;</span>
+        <span class="k">&lt;input</span> type=<span class="n">"email"</span> id=<span class="n">"email"</span> name=<span class="n">"email"</span> autocomplete=<span class="n">"email"</span> required aria-describedby=<span class="n">"email-hint"</span><span class="k">&gt;</span>
+        <span class="k">&lt;small</span> id=<span class="n">"email-hint"</span><span class="k">&gt;</span>We only use it to reply to you.<span class="k">&lt;/small</span><span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> class=<span class="n">"field"</span><span class="k">&gt;</span>
+        <span class="k">&lt;label</span> for=<span class="n">"topic"</span><span class="k">&gt;</span>Topic<span class="k">&lt;/label</span><span class="k">&gt;</span>
+        <span class="k">&lt;select</span> id=<span class="n">"topic"</span> name=<span class="n">"topic"</span><span class="k">&gt;</span>
+          <span class="k">&lt;option</span> value=<span class="n">"question"</span><span class="k">&gt;</span>A question<span class="k">&lt;/option</span><span class="k">&gt;</span>
+          <span class="k">&lt;option</span> value=<span class="n">"bug"</span><span class="k">&gt;</span>A problem with the site<span class="k">&lt;/option</span><span class="k">&gt;</span>
+          <span class="k">&lt;option</span> value=<span class="n">"other"</span><span class="k">&gt;</span>Something else<span class="k">&lt;/option</span><span class="k">&gt;</span>
+        <span class="k">&lt;/select</span><span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> class=<span class="n">"field"</span><span class="k">&gt;</span>
+        <span class="k">&lt;label</span> for=<span class="n">"message"</span><span class="k">&gt;</span>Message<span class="k">&lt;/label</span><span class="k">&gt;</span>
+        <span class="k">&lt;textarea</span> id=<span class="n">"message"</span> name=<span class="n">"message"</span> rows=<span class="n">"5"</span> required<span class="k">&gt;</span><span class="k">&lt;/textarea</span><span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> class=<span class="n">"field"</span><span class="k">&gt;</span>
+        <span class="k">&lt;label</span><span class="k">&gt;</span><span class="k">&lt;input</span> type=<span class="n">"checkbox"</span> name=<span class="n">"copy"</span> value=<span class="n">"yes"</span><span class="k">&gt;</span> Send me a copy<span class="k">&lt;/label</span><span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;button</span> type=<span class="n">"submit"</span> class=<span class="n">"btn"</span><span class="k">&gt;</span>Send message<span class="k">&lt;/button</span><span class="k">&gt;</span>
+    <span class="k">&lt;/form</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.5; }
+<span class="t">header</span> { padding: 1rem; background-color: <span class="n">#123524</span>; color: <span class="n">#ffffff</span>; }
+<span class="t">header h1</span> { margin: 0; }
+<span class="t">main</span> { max-width: 36rem; margin: 0 auto; padding: 1rem; }
+
+<span class="t">.field</span> { margin-bottom: 1rem; }
+<span class="t">label</span> { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+<span class="c">/* A label wrapped around a checkbox reads better in a row. */</span>
+label:has(input[type="checkbox"]) { display: flex; gap: 0.5rem; align-items: center; font-weight: 400; }
+<span class="t">input[type="text"], input[type="email"], select, textarea</span> {
+  <span class="k">width</span>: 100%;
+  <span class="k">font</span>: inherit;
+  <span class="k">padding</span>: 0.55rem 0.7rem;
+  <span class="k">border</span>: 2px solid <span class="n">#5f6b76</span>;
+  <span class="k">border-radius</span>: 6px;
+  <span class="k">background-color</span>: <span class="n">#ffffff</span>;
+  <span class="k">color</span>: <span class="n">#1a1a1a</span>;
+}
+<span class="t">small</span> { color: <span class="n">#4a5560</span>; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-visible {
+  <span class="k">outline</span>: 3px solid <span class="n">#f5a300</span>;
+  <span class="k">outline-offset</span>: 2px;
+}
+<span class="t">.btn</span> {
+  <span class="k">font</span>: inherit; font-weight: 600; padding: 0.65rem 1.25rem;
+  <span class="k">background-color</span>: <span class="n">#0b5cad</span>; color: <span class="n">#ffffff</span>; border: 0; border-radius: 8px; cursor: pointer;
+}</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;form action=&quot;pages/echo.html&quot; method=&quot;get&quot;&gt;</td><td>action is where the data goes, method is how. GET puts the fields in the address, which suits a search. Anything private, like a password, must go by POST over HTTPS. Here the action is a local echo page so nothing leaves your computer.</td></tr>
+<tr><td>&lt;label for=&quot;name&quot;&gt;</td><td>The visible name of a field. for matches the id of the input, which links them: clicking the label focuses the field, and a screen reader announces the label with it.</td></tr>
+<tr><td>&lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot;&gt;</td><td>id links the label, and name is the key sent with the value. Without a name the field is not sent at all.</td></tr>
+<tr><td>type=&quot;email&quot;</td><td>Phones show the email keyboard, and the browser checks the shape of the address before sending.</td></tr>
+<tr><td>autocomplete=&quot;name&quot; / &quot;email&quot;</td><td>Lets the browser fill in what it already knows. It helps everyone and is required to pass a WCAG success criterion.</td></tr>
+<tr><td>required</td><td>The browser refuses to submit while the field is empty and shows a message. It is a convenience, not security, because anyone can bypass it. The server must check again.</td></tr>
+<tr><td>aria-describedby=&quot;email-hint&quot;</td><td>Connects the hint text to the field, so it is read out with the field.</td></tr>
+<tr><td>&lt;select&gt; / &lt;option value&gt;</td><td>A menu. The value of the chosen option is what is sent, and the text is what the person sees.</td></tr>
+<tr><td>&lt;textarea rows=&quot;5&quot;&gt;</td><td>Multi-line text. It has an opening and closing tag, and its content is the starting value.</td></tr>
+<tr><td>&lt;label&gt;&lt;input type=&quot;checkbox&quot;&gt; ...&lt;/label&gt;</td><td>Wrapping the input inside the label also links them, with no for needed. The whole line becomes the click target.</td></tr>
+<tr><td>&lt;button type=&quot;submit&quot;&gt;</td><td>Sends the form. It is the default type inside a form, written out so it is clear.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/07-forms/17-contact-form/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Add an optional &quot;Phone number&quot; field using type=&quot;tel&quot;, with a label and autocomplete.<details class="hint"><summary>Hint</summary><p>Copy a field block. tel opens the number pad on a phone. Do not add required.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add a fourth topic to the menu and check its value appears on the echo page.<details class="hint"><summary>Hint</summary><p>Give the option a value that is short and has no spaces.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Make the topic menu start on a blank &quot;Choose a topic&quot; option that cannot be submitted.<details class="hint"><summary>Hint</summary><p>An option with value=&quot;&quot; and the required attribute on the select.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Limit the message to 500 characters, and tell the reader.<details class="hint"><summary>Hint</summary><p>maxlength on the textarea, and a hint connected with aria-describedby.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Click each label and confirm the matching field takes focus. Then break one for/id pair on purpose and see what happens.<details class="hint"><summary>Hint</summary><p>If for and id differ by a letter, the click does nothing and a screen reader loses the name.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Rebuild the form with placeholders instead of labels. List what is wrong, and explain why a placeholder is not a label.<details class="hint"><summary>Hint</summary><p>A placeholder vanishes when you type, has weak contrast and is not reliably announced.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 1, 3 and 4 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A field with no label</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-input-without-label.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;form</span> action=<span class="n">"#"</span><span class="k">&gt;</span>
+    <span class="k">&lt;input</span> type=<span class="n">"text"</span> name=<span class="n">"name"</span><span class="k">&gt;</span>
+    <span class="k">&lt;button</span> type=<span class="n">"submit"</span><span class="k">&gt;</span>Send<span class="k">&lt;/button</span><span class="k">&gt;</span>
+  <span class="k">&lt;/form</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>A placeholder is not a label. This field has nothing a screen reader can announce, and a smaller tap target.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A form with no way to send it</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-no-submit.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;form</span> action=<span class="n">"#"</span><span class="k">&gt;</span>
+    <span class="k">&lt;label</span> for=<span class="n">"q"</span><span class="k">&gt;</span>Search<span class="k">&lt;/label</span><span class="k">&gt;</span>
+    <span class="k">&lt;input</span> type=<span class="n">"text"</span> id=<span class="n">"q"</span> name=<span class="n">"q"</span><span class="k">&gt;</span>
+  <span class="k">&lt;/form</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>Without a submit button, pointer and switch users have nothing to press. Pressing Enter may work, but it should not be the only way.</p>
+        </div>
+        <div class="broken-item">
+          <h3>An input without a type</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-no-type.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;form</span> action=<span class="n">"#"</span><span class="k">&gt;</span>
+    <span class="k">&lt;label</span> for=<span class="n">"n"</span><span class="k">&gt;</span>Name<span class="k">&lt;/label</span><span class="k">&gt;</span>
+    <span class="k">&lt;input</span> id=<span class="n">"n"</span> name=<span class="n">"n"</span><span class="k">&gt;</span>
+    <span class="k">&lt;button</span> type=<span class="n">"submit"</span><span class="k">&gt;</span>Send<span class="k">&lt;/button</span><span class="k">&gt;</span>
+  <span class="k">&lt;/form</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>With no type the browser uses text, which is right, but it hides intent. Write the type so every reader, human or tool, sees what the field is.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">07-forms/17-contact-form</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-16.html"><span class="k2">Previous</span><span class="v">16 Embeds and Dialog</span></a>
+      <a class="navcard" href="project-18.html"><span class="k2">Next</span><span class="v">18 Registration Form</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

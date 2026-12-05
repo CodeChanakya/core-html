@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Landing Page | Core HTML</title>
+<meta name="description" content="Project 39 of Core HTML: Product Landing Page. A landing page makes one offer and asks for one action. Everything on it either explains the offer or removes a reason n">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 12 · Capstones · Project 39 of 41</p>
+    <h1>Product Landing Page</h1>
+    <div class="tags">
+      <span class="tag">Capstone</span>
+      <span class="chip" style="background:#fff">Capstone</span>
+      <span class="chip" style="background:#fff">picture</span>
+      <span class="chip" style="background:#fff">Grid</span>
+      <span class="chip" style="background:#fff">Lists</span>
+      <span class="chip" style="background:#fff">Call to action</span>
+      <span class="chip" style="background:#fff">Reduced motion</span>
+      <span class="chip" style="background:#fff">Capstone</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>A landing page makes one offer and asks for one action. Everything on it either explains the offer or removes a reason not to act. The structure is simple, which is why it is a good test of whether the basics are sound.</p>
+        <p>Build a page for a made-up product. Give it a hero with a text side and a picture side that changes with the screen, a row of three reasons, a numbered list of steps, three pricing plans and a signup form. Use one clear button style, respect people who ask for less motion and keep every control reachable by keyboard.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/12-capstones/39-product-landing-page/index.html</span></div>
+          <iframe src="demo/39/index.html" title="Live preview of Product Landing Page" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/39/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-39.svg"><img src="flows/project-39.svg" alt="Flow of Project 39, Product Landing Page, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A shop sign with one door: it says what is sold, shows the price and has a single obvious way in.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>Landing pages are measured: how far people scroll and how many reach the form. Plain HTML helps here because it loads fast, and speed alone raises how many people stay.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>A visitor lands on the page</b> (Input): They decide in seconds whether it is for them. <span class="mono">h1, hero</span></li><li><b>They see the offer and the proof</b> (Work): Three reasons, three steps and three plans answer the usual questions. <span class="mono">features, steps, plans</span></li><li><b>The layout adapts</b> (Work): The picture swaps and the columns stack by screen width. <span class="mono">picture, grid</span></li><li><b>The form asks for the minimum</b> (Check): One email and one agreement, both required, with a hint. <span class="mono">required, aria-describedby</span></li><li><b>The signup reaches the echo page</b> (Result): The email and the consent appear as names and values. <span class="mono">pages/echo.html</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Pocket Notes | Notes that open instantly<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"description"</span> content=<span class="n">"Pocket Notes is a fast notes app that works offline. Start free."</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;a</span> class=<span class="n">"skip"</span> href=<span class="n">"#main"</span><span class="k">&gt;</span>Skip to content<span class="k">&lt;/a</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span> class=<span class="n">"top"</span><span class="k">&gt;</span>
+    <span class="k">&lt;a</span> class=<span class="n">"brand"</span> href=<span class="n">"#top"</span><span class="k">&gt;</span>Pocket Notes<span class="k">&lt;/a</span><span class="k">&gt;</span>
+    <span class="k">&lt;nav</span> aria-label=<span class="n">"Main"</span><span class="k">&gt;</span>
+      <span class="k">&lt;ul</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"#how"</span><span class="k">&gt;</span>How it works<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"#pricing"</span><span class="k">&gt;</span>Pricing<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;a</span> class=<span class="n">"btn small"</span> href=<span class="n">"#start"</span><span class="k">&gt;</span>Start free<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+    <span class="k">&lt;/nav</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span> id=<span class="n">"main"</span><span class="k">&gt;</span>
+    <span class="k">&lt;section</span> class=<span class="n">"hero"</span> id=<span class="n">"top"</span> aria-labelledby=<span class="n">"h-hero"</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> class=<span class="n">"copy"</span><span class="k">&gt;</span>
+        <span class="k">&lt;h1</span> id=<span class="n">"h-hero"</span><span class="k">&gt;</span>Notes that open instantly.<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>Pocket Notes is a small, fast notes app that works with no connection and never makes you wait for a spinner.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+        <span class="k">&lt;a</span> class=<span class="n">"btn"</span> href=<span class="n">"#start"</span><span class="k">&gt;</span>Start free<span class="k">&lt;/a</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span> class=<span class="n">"aside"</span><span class="k">&gt;</span>No card needed.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;picture</span><span class="k">&gt;</span>
+        <span class="k">&lt;source</span> media=<span class="n">"(min-width: 700px)"</span> srcset=<span class="n">"hero-wide.svg"</span> width=<span class="n">"520"</span> height=<span class="n">"360"</span><span class="k">&gt;</span>
+        <span class="k">&lt;img</span> id=<span class="n">"hero"</span> src=<span class="n">"hero-narrow.svg"</span> alt=<span class="n">"A phone showing a short list of notes"</span> width=<span class="n">"320"</span> height=<span class="n">"220"</span><span class="k">&gt;</span>
+      <span class="k">&lt;/picture</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-feat"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-feat"</span><span class="k">&gt;</span>Why people keep it<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;ul</span> class=<span class="n">"features"</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;h3</span><span class="k">&gt;</span>Fast<span class="k">&lt;/h3</span><span class="k">&gt;</span><span class="k">&lt;p</span><span class="k">&gt;</span>It opens in under a second on an old phone.<span class="k">&lt;/p</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;h3</span><span class="k">&gt;</span>Offline<span class="k">&lt;/h3</span><span class="k">&gt;</span><span class="k">&lt;p</span><span class="k">&gt;</span>Write on a train. Everything syncs when you are back.<span class="k">&lt;/p</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;h3</span><span class="k">&gt;</span>Yours<span class="k">&lt;/h3</span><span class="k">&gt;</span><span class="k">&lt;p</span><span class="k">&gt;</span>Export every note as plain text at any time.<span class="k">&lt;/p</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> id=<span class="n">"how"</span> aria-labelledby=<span class="n">"h-how"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-how"</span><span class="k">&gt;</span>How it works<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;ol</span> class=<span class="n">"steps"</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span>Open Pocket Notes. It starts before you finish blinking.<span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span>Type a note. It saves as you write.<span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span>Find it again with one search, even offline.<span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;/ol</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> id=<span class="n">"pricing"</span> aria-labelledby=<span class="n">"h-price"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-price"</span><span class="k">&gt;</span>Pricing<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> class=<span class="n">"plans"</span><span class="k">&gt;</span>
+        <span class="k">&lt;article</span> class=<span class="n">"plan"</span><span class="k">&gt;</span>
+          <span class="k">&lt;h3</span><span class="k">&gt;</span>Free<span class="k">&lt;/h3</span><span class="k">&gt;</span>
+          <span class="k">&lt;p</span> class=<span class="n">"price"</span><span class="k">&gt;</span>$0<span class="k">&lt;span</span><span class="k">&gt;</span> a month<span class="k">&lt;/span</span><span class="k">&gt;</span><span class="k">&lt;/p</span><span class="k">&gt;</span>
+          <span class="k">&lt;ul</span><span class="k">&gt;</span>
+            <span class="k">&lt;li</span><span class="k">&gt;</span>100 notes<span class="k">&lt;/li</span><span class="k">&gt;</span>
+            <span class="k">&lt;li</span><span class="k">&gt;</span>Search<span class="k">&lt;/li</span><span class="k">&gt;</span>
+            <span class="k">&lt;li</span><span class="k">&gt;</span>One device<span class="k">&lt;/li</span><span class="k">&gt;</span>
+          <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+          <span class="k">&lt;a</span> class=<span class="n">"btn secondary"</span> href=<span class="n">"#start"</span><span class="k">&gt;</span>Choose Free<span class="k">&lt;/a</span><span class="k">&gt;</span>
+        <span class="k">&lt;/article</span><span class="k">&gt;</span>
+        <span class="k">&lt;article</span> class=<span class="n">"plan featured"</span><span class="k">&gt;</span>
+          <span class="k">&lt;p</span> class=<span class="n">"flag"</span><span class="k">&gt;</span>Most chosen<span class="k">&lt;/p</span><span class="k">&gt;</span>
+          <span class="k">&lt;h3</span><span class="k">&gt;</span>Plus<span class="k">&lt;/h3</span><span class="k">&gt;</span>
+          <span class="k">&lt;p</span> class=<span class="n">"price"</span><span class="k">&gt;</span>$4<span class="k">&lt;span</span><span class="k">&gt;</span> a month<span class="k">&lt;/span</span><span class="k">&gt;</span><span class="k">&lt;/p</span><span class="k">&gt;</span>
+          <span class="k">&lt;ul</span><span class="k">&gt;</span>
+            <span class="k">&lt;li</span><span class="k">&gt;</span>Unlimited notes<span class="k">&lt;/li</span><span class="k">&gt;</span>
+            <span class="k">&lt;li</span><span class="k">&gt;</span>Search and tags<span class="k">&lt;/li</span><span class="k">&gt;</span>
+            <span class="k">&lt;li</span><span class="k">&gt;</span>Three devices<span class="k">&lt;/li</span><span class="k">&gt;</span>
+          <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+          <span class="k">&lt;a</span> class=<span class="n">"btn"</span> href=<span class="n">"#start"</span><span class="k">&gt;</span>Choose Plus<span class="k">&lt;/a</span><span class="k">&gt;</span>
+        <span class="k">&lt;/article</span><span class="k">&gt;</span>
+        <span class="k">&lt;article</span> class=<span class="n">"plan"</span><span class="k">&gt;</span>
+          <span class="k">&lt;h3</span><span class="k">&gt;</span>Team<span class="k">&lt;/h3</span><span class="k">&gt;</span>
+          <span class="k">&lt;p</span> class=<span class="n">"price"</span><span class="k">&gt;</span>$9<span class="k">&lt;span</span><span class="k">&gt;</span> a month<span class="k">&lt;/span</span><span class="k">&gt;</span><span class="k">&lt;/p</span><span class="k">&gt;</span>
+          <span class="k">&lt;ul</span><span class="k">&gt;</span>
+            <span class="k">&lt;li</span><span class="k">&gt;</span>Everything in Plus<span class="k">&lt;/li</span><span class="k">&gt;</span>
+            <span class="k">&lt;li</span><span class="k">&gt;</span>Shared folders<span class="k">&lt;/li</span><span class="k">&gt;</span>
+            <span class="k">&lt;li</span><span class="k">&gt;</span>Ten people<span class="k">&lt;/li</span><span class="k">&gt;</span>
+          <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+          <span class="k">&lt;a</span> class=<span class="n">"btn secondary"</span> href=<span class="n">"#start"</span><span class="k">&gt;</span>Choose Team<span class="k">&lt;/a</span><span class="k">&gt;</span>
+        <span class="k">&lt;/article</span><span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> id=<span class="n">"start"</span> aria-labelledby=<span class="n">"h-start"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-start"</span><span class="k">&gt;</span>Start free<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;form</span> action=<span class="n">"pages/echo.html"</span> method=<span class="n">"get"</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span> for=<span class="n">"email"</span><span class="k">&gt;</span>Email address<span class="k">&lt;/label</span><span class="k">&gt;</span>
+          <span class="k">&lt;input</span> type=<span class="n">"email"</span> id=<span class="n">"email"</span> name=<span class="n">"email"</span> autocomplete=<span class="n">"email"</span> aria-describedby=<span class="n">"email-hint"</span> required<span class="k">&gt;</span>
+          <span class="k">&lt;span</span> id=<span class="n">"email-hint"</span> class=<span class="n">"hint"</span><span class="k">&gt;</span>We send one message to confirm. Nothing else.<span class="k">&lt;/span</span><span class="k">&gt;</span>
+        <span class="k">&lt;/p</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span> class=<span class="n">"choice"</span><span class="k">&gt;</span><span class="k">&lt;input</span> type=<span class="n">"checkbox"</span> name=<span class="n">"consent"</span> value=<span class="n">"yes"</span> required<span class="k">&gt;</span> I agree to the terms of use<span class="k">&lt;/label</span><span class="k">&gt;</span>
+        <span class="k">&lt;/p</span><span class="k">&gt;</span>
+        <span class="k">&lt;button</span> type=<span class="n">"submit"</span> class=<span class="n">"btn"</span><span class="k">&gt;</span>Create my account<span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;/form</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+  <span class="k">&lt;footer</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>Pocket Notes is a made-up product used to teach page building.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;/footer</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">html</span> { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.6; }
+<span class="t">img</span> { max-width: 100%; height: auto; display: block; }
+<span class="t">a</span> { color: <span class="n">#0b5cad</span>; }
+:focus-visible { outline: 3px solid <span class="n">#f5a300</span>; outline-offset: 2px; }
+<span class="t">.skip</span> { position: absolute; left: 0.5rem; top: -4rem; background-color: <span class="n">#ffffff</span>; color: <span class="n">#1a1a1a</span>; padding: 0.5rem 1rem; border: 2px solid <span class="n">#1a1a1a</span>; z-index: 10; }
+.skip:focus { top: 0.5rem; }
+
+<span class="t">.top</span> { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.75rem 1rem; border-bottom: 1px solid <span class="n">#c4ccd4</span>; }
+<span class="t">.brand</span> { font-weight: 800; font-size: 1.25rem; color: <span class="n">#1a1a1a</span>; text-decoration: none; }
+<span class="t">.top ul</span> { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+
+<span class="t">main</span> { max-width: 62rem; margin: 0 auto; padding: 0 1rem; }
+<span class="t">section</span> { padding: 2rem 0; scroll-margin-top: 4rem; }
+<span class="t">h1</span> { font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; margin: 0 0 1rem; }
+<span class="t">h2</span> { margin-top: 0; font-size: 1.75rem; }
+<span class="t">.hero</span> { display: grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: center; padding: 2.5rem 0; }
+@media (min-width: 700px) { .hero { grid-template-columns: 1fr 1fr; } }
+<span class="t">.hero p</span> { font-size: 1.15rem; }
+<span class="t">.aside</span> { font-size: 0.95rem; color: <span class="n">#4a5560</span>; }
+
+<span class="t">.btn</span> { display: inline-block; font: inherit; font-weight: 600; padding: 0.6rem 1.25rem; background-color: <span class="n">#0b5cad</span>; color: <span class="n">#ffffff</span>; border: 2px solid <span class="n">#0b5cad</span>; border-radius: 8px; text-decoration: none; cursor: pointer; transition: background-color 0.2s; }
+.btn:hover { background-color: <span class="n">#08407a</span>; border-color: <span class="n">#08407a</span>; }
+<span class="t">.btn.secondary</span> { background-color: <span class="n">#ffffff</span>; color: <span class="n">#0b5cad</span>; }
+<span class="t">.btn.small</span> { padding: 0.3rem 0.9rem; }
+
+<span class="t">.features, .steps</span> { padding: 0; margin: 0; }
+<span class="t">.features</span> { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+<span class="t">.features li</span> { background-color: <span class="n">#eef4fb</span>; border-radius: 10px; padding: 1rem; }
+<span class="t">.features h3</span> { margin: 0 0 0.25rem; }
+<span class="t">.steps</span> { padding-left: 1.5rem; }
+<span class="t">.steps li</span> { margin-bottom: 0.5rem; }
+
+<span class="t">.plans</span> { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; align-items: stretch; }
+<span class="t">.plan</span> { border: 2px solid <span class="n">#c4ccd4</span>; border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
+<span class="t">.plan.featured</span> { border-color: <span class="n">#0b5cad</span>; }
+<span class="t">.plan h3</span> { margin: 0; }
+<span class="t">.plan ul</span> { padding-left: 1.25rem; margin: 0 0 auto; }
+<span class="t">.price</span> { font-size: 2.25rem; font-weight: 800; margin: 0; }
+<span class="t">.price span</span> { font-size: 1rem; font-weight: 400; }
+<span class="t">.flag</span> { margin: 0; font-weight: 700; color: <span class="n">#08407a</span>; }
+
+<span class="t">form</span> { max-width: 28rem; }
+<span class="t">label</span> { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+<span class="t">.choice</span> { font-weight: 400; display: flex; align-items: center; gap: 0.5rem; }
+<span class="t">input[type="email"]</span> { width: 100%; font: inherit; padding: 0.5rem 0.6rem; border: 2px solid <span class="n">#4a5560</span>; border-radius: 6px; }
+<span class="t">input[type="checkbox"]</span> { width: 1.25rem; height: 1.25rem; }
+<span class="t">.hint</span> { display: block; font-size: 0.9rem; color: <span class="n">#4a5560</span>; margin-top: 0.25rem; }
+<span class="t">footer</span> { padding: 1.5rem 1rem; text-align: center; background-color: <span class="n">#eef4fb</span>; }
+<span class="t">footer p</span> { margin: 0; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;picture&gt; with &lt;source media&gt;</td><td>Chooses a different image file by screen width. The img inside is the fallback and carries the alt text.</td></tr>
+<tr><td>&lt;img width height&gt;</td><td>The size reserves space, so nothing jumps when the picture arrives. CSS makes it shrink with height: auto.</td></tr>
+<tr><td>grid-template-columns: 1fr 1fr in a media query</td><td>One column on a phone, two columns from 700 pixels up.</td></tr>
+<tr><td>&lt;ol class=&quot;steps&quot;&gt;</td><td>An ordered list, because the steps have an order. The browser numbers it.</td></tr>
+<tr><td>class=&quot;plan featured&quot;</td><td>A modifier class: the same card, with one different border. The words &quot;Most chosen&quot; carry the meaning, not only the colour.</td></tr>
+<tr><td>repeat(auto-fit, minmax(13rem, 1fr))</td><td>Plans sit side by side when there is room and stack when there is not.</td></tr>
+<tr><td>flex-direction: column; margin: 0 0 auto</td><td>Pushes the button of each plan to the bottom, so the buttons line up whatever the list length.</td></tr>
+<tr><td>aria-describedby=&quot;email-hint&quot;</td><td>Reads the hint text after the label when the field gets focus.</td></tr>
+<tr><td>@media (prefers-reduced-motion: reduce)</td><td>Turns off smooth scrolling and transitions for people who asked their system for less motion.</td></tr>
+<tr><td>&lt;a class=&quot;btn&quot; href=&quot;#start&quot;&gt;</td><td>A link styled as a button, because it goes to a place on the page. A control that does something is a button; one that goes somewhere is a link.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/12-capstones/39-product-landing-page/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Rename the product and change the hero sentence. Does the title still describe the page?<details class="hint"><summary>Hint</summary><p>Change the title, brand, h1, meta description and footer together.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Press Tab from the top. Which element gets focus after the skip link?<details class="hint"><summary>Hint</summary><p>The brand link, then the three nav items, then the hero button.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Change the button colour to a different blue or green and check white text still has a ratio of 4.5 to 1.<details class="hint"><summary>Hint</summary><p>Change #0b5cad in the CSS in three places: links, buttons and the featured border.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a fourth step to How it works.<details class="hint"><summary>Hint</summary><p>Add one li to the ol. The numbers continue by themselves.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Make the plans show in a single column below 500 pixels, whatever their width.<details class="hint"><summary>Hint</summary><p>Add a media query with grid-template-columns: 1fr for .plans.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Add a monthly and yearly switch to the pricing. Which parts need a script, and which do not?<details class="hint"><summary>Hint</summary><p>Two radio buttons with CSS :has() can change which price shows. A script is needed only for rules that CSS cannot express.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 3 and 4 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A hero picture with no alt</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-hero-image-without-alt.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Notes that open instantly.<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;img</span> src=<span class="n">"hero-narrow.svg"</span> width=<span class="n">"320"</span> height=<span class="n">"220"</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The attribute is missing entirely. The picture shows what the product looks like, so a screen reader user needs a description of it.</p>
+        </div>
+        <div class="broken-item">
+          <h3>Two plans with the same id</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-duplicate-plan-id.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Pricing<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;article</span> id=<span class="n">"plan"</span><span class="k">&gt;</span><span class="k">&lt;h2</span><span class="k">&gt;</span>Free<span class="k">&lt;/h2</span><span class="k">&gt;</span><span class="k">&lt;/article</span><span class="k">&gt;</span>
+  <span class="k">&lt;article</span> id=<span class="n">"plan"</span><span class="k">&gt;</span><span class="k">&lt;h2</span><span class="k">&gt;</span>Plus<span class="k">&lt;/h2</span><span class="k">&gt;</span><span class="k">&lt;/article</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>A link to #plan goes to the first one. The Plus plan can never be linked to, and scripts find only one of them.</p>
+        </div>
+        <div class="broken-item">
+          <h3>Plan names two levels below the section</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-skipped-heading.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Notes that open instantly.<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;h3</span><span class="k">&gt;</span>Free<span class="k">&lt;/h3</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The headings jump from 1 to 3. A screen reader user who navigates by heading hears that a level is missing.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">12-capstones/39-product-landing-page</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-38.html"><span class="k2">Previous</span><span class="v">38 Event Page</span></a>
+      <a class="navcard" href="project-40.html"><span class="k2">Next</span><span class="v">40 Documentation Site</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

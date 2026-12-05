@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes with Storage</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="notes.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Notes with Storage</h1>
+  </header>
+  <main>
+    <p>Write a note and save it. Close the tab, come back, and it is still here. It is stored in this browser only, and never sent anywhere.</p>
+
+    <form id="note-form">
+      <p>
+        <label for="note">New note</label>
+        <textarea id="note" name="note" rows="3"></textarea>
+      </p>
+      <p class="row">
+        <button type="submit" class="btn">Save note</button>
+        <button type="button" class="btn secondary" id="clear">Delete all</button>
+      </p>
+    </form>
+    <p id="status" role="status"></p>
+
+    <section aria-labelledby="h-notes">
+      <h2 id="h-notes">Your notes <span id="count" class="count">0 notes</span></h2>
+      <p id="empty">No notes yet.</p>
+      <ul id="notes"></ul>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podcast Page | Core HTML</title>
+<meta name="description" content="Project 20 of Core HTML: Podcast Page. Sound is easy to add and easy to get wrong. The page needs to play on any browser, say what it is before the file loads,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 08 · Media and graphics · Project 20 of 41</p>
+    <h1>Podcast Page</h1>
+    <div class="tags">
+      <span class="tag">Intermediate</span>
+      <span class="chip" style="background:#fff">audio</span>
+      <span class="chip" style="background:#fff">source and fallback</span>
+      <span class="chip" style="background:#fff">Download link</span>
+      <span class="chip" style="background:#fff">Transcript</span>
+      <span class="chip" style="background:#fff">Topic 41</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>Sound is easy to add and easy to get wrong. The page needs to play on any browser, say what it is before the file loads, offer the file for download, and give people who cannot hear it, or would rather read it, the same content as text.</p>
+        <p>This page has an audio player with two formats and a fallback, chapter buttons that jump to a time, a download link and a written transcript. The audio never starts by itself.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/08-media/20-podcast-page/index.html</span></div>
+          <iframe src="demo/20/index.html" title="Live preview of Podcast Page" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/20/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-20.svg"><img src="flows/project-20.svg" alt="Flow of Project 20, Podcast Page, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A radio with a printed program: the player plays the sound, the buttons skip to a part, and the paper transcript says what it all means.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>play() returns a promise that rejects if the browser blocks playback, for example without a user gesture. Here it is always called from a click handler, so it is allowed. In production, handle the rejection.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>Two source files</b> (Input): The same recording as MP3 and as Ogg, so any browser finds a format it can play. <span class="mono">source type</span></li><li><b>The browser picks one</b> (Work): It plays the first source it understands and ignores the rest. <span class="mono">audio</span></li><li><b>A button sets the time</b> (Work): The script reads data-time and moves the playhead, then calls play(). <span class="mono">currentTime, play()</span></li><li><b>The page says what is happening</b> (Check): A status line tells every user, with a screen reader or without, what started. <span class="mono">role=&quot;status&quot;</span></li><li><b>The transcript backs it up</b> (Result): The same content as text for anyone who cannot or will not listen. <span class="mono">Transcript</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Podcast Page<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+  <span class="k">&lt;script</span> src=<span class="n">"chapters.js"</span> defer<span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span><span class="k">&gt;</span>
+    <span class="k">&lt;h1</span><span class="k">&gt;</span>The Short Wave Podcast<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>Small sounds, explained.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span><span class="k">&gt;</span>
+    <span class="k">&lt;article</span> aria-labelledby=<span class="n">"h-ep"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-ep"</span><span class="k">&gt;</span>Episode 1: Three Notes<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>A six second episode with three notes: low, middle and high.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+      <span class="k">&lt;audio</span> id=<span class="n">"episode"</span> controls preload=<span class="n">"metadata"</span><span class="k">&gt;</span>
+        <span class="k">&lt;source</span> src=<span class="n">"episode.mp3"</span> type=<span class="n">"audio/mpeg"</span><span class="k">&gt;</span>
+        <span class="k">&lt;source</span> src=<span class="n">"episode.ogg"</span> type=<span class="n">"audio/ogg"</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>Your browser cannot play audio. <span class="k">&lt;a</span> href=<span class="n">"episode.mp3"</span><span class="k">&gt;</span>Download the episode<span class="k">&lt;/a</span><span class="k">&gt;</span> instead.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;/audio</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"episode.mp3"</span> download<span class="k">&gt;</span>Download the MP3 (18 KB)<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+      <span class="k">&lt;h3</span><span class="k">&gt;</span>Chapters<span class="k">&lt;/h3</span><span class="k">&gt;</span>
+      <span class="k">&lt;ul</span> class=<span class="n">"chapters"</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn"</span> data-time=<span class="n">"0"</span><span class="k">&gt;</span>Low note<span class="k">&lt;/button</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn"</span> data-time=<span class="n">"2"</span><span class="k">&gt;</span>Middle note<span class="k">&lt;/button</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn"</span> data-time=<span class="n">"4"</span><span class="k">&gt;</span>High note<span class="k">&lt;/button</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span> id=<span class="n">"now"</span> role=<span class="n">"status"</span><span class="k">&gt;</span>Nothing playing yet.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+      <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-tr"</span><span class="k">&gt;</span>
+        <span class="k">&lt;h3</span> id=<span class="n">"h-tr"</span><span class="k">&gt;</span>Transcript<span class="k">&lt;/h3</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>There are no spoken words in this episode. This is what you hear.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+        <span class="k">&lt;ol</span><span class="k">&gt;</span>
+          <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;strong</span><span class="k">&gt;</span>0:00<span class="k">&lt;/strong</span><span class="k">&gt;</span> A low, steady note, about as low as a hum.<span class="k">&lt;/li</span><span class="k">&gt;</span>
+          <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;strong</span><span class="k">&gt;</span>0:02<span class="k">&lt;/strong</span><span class="k">&gt;</span> The note steps up to the middle of the range.<span class="k">&lt;/li</span><span class="k">&gt;</span>
+          <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;strong</span><span class="k">&gt;</span>0:04<span class="k">&lt;/strong</span><span class="k">&gt;</span> A third, higher note, then a short fade to silence.<span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;/ol</span><span class="k">&gt;</span>
+      <span class="k">&lt;/section</span><span class="k">&gt;</span>
+    <span class="k">&lt;/article</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+  <span class="k">&lt;footer</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>Made for the Core HTML course.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;/footer</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.5; }
+<span class="t">header</span> { padding: 1rem; background-color: <span class="n">#3b1d6e</span>; color: <span class="n">#ffffff</span>; }
+<span class="t">header h1</span> { margin: 0; }
+<span class="t">header p</span> { margin: 0.25rem 0 0; }
+<span class="t">main</span> { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+<span class="t">footer</span> { max-width: 40rem; margin: 0 auto; padding: 1rem; color: <span class="n">#4a5560</span>; }
+<span class="t">audio</span> { display: block; width: 100%; margin: 1rem 0; }
+
+<span class="t">.chapters</span> { list-style: none; display: flex; gap: 0.5rem; flex-wrap: wrap; padding: 0; }
+<span class="t">.btn</span> {
+  <span class="k">font</span>: inherit; font-weight: 600; padding: 0.5rem 1rem;
+  <span class="k">background-color</span>: <span class="n">#3b1d6e</span>; color: <span class="n">#ffffff</span>;
+  <span class="k">border</span>: 0; border-radius: 8px; cursor: pointer;
+}
+.btn:focus-visible { outline: 3px solid <span class="n">#f5a300</span>; outline-offset: 2px; }
+
+<span class="t">ol</span> { padding-left: 1.25rem; }
+<span class="t">a</span> { color: <span class="n">#0b4f9c</span>; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;audio controls&gt;</td><td>The player. Without controls there is nothing to press, and the sound is unreachable.</td></tr>
+<tr><td>preload=&quot;metadata&quot;</td><td>Load only the length and basic details up front, not the whole file. Other values: none (nothing), auto (let the browser decide).</td></tr>
+<tr><td>&lt;source src type&gt;</td><td>One file per format, listed in order of preference. The browser plays the first one it understands, so the type attribute saves it from downloading a file it cannot use.</td></tr>
+<tr><td>&lt;p&gt; inside audio</td><td>Fallback content, shown only by browsers that do not know the audio element. Give them the link.</td></tr>
+<tr><td>&lt;a href download&gt;</td><td>Offers the file as a download rather than opening it in the browser.</td></tr>
+<tr><td>data-time=&quot;2&quot;</td><td>A custom data attribute. The script reads it as button.dataset.time and uses it as the start time in seconds.</td></tr>
+<tr><td>player.currentTime = ...</td><td>Moves the playhead. Setting it before metadata has loaded does not work, which is one reason for preload=&quot;metadata&quot;.</td></tr>
+<tr><td>player.play()</td><td>Starts playback. Browsers only allow this after a user action such as a click, which is why audio never starts by itself.</td></tr>
+<tr><td>role=&quot;status&quot;</td><td>A polite live region. A screen reader reads the new text without moving focus.</td></tr>
+<tr><td>Transcript</td><td>The same content as text. It helps people who cannot hear, who are somewhere silent, or who simply read faster than they listen.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/08-media/20-podcast-page/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Change preload to none. What changes in the Network panel of the browser dev tools, and what do you lose?<details class="hint"><summary>Hint</summary><p>With none, the length is unknown until the user presses play, so the chapter buttons cannot jump reliably before that.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add a figure around the player with a figcaption that names the episode.<details class="hint"><summary>Hint</summary><p>figure holds the player, figcaption comes last inside it.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Write the transcript line for 0:05 yourself. What does the fade sound like in words?<details class="hint"><summary>Hint</summary><p>Describe, do not just label: &quot;the high note fades out over about a second&quot;.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a fourth chapter button that jumps to 1 second.<details class="hint"><summary>Hint</summary><p>Copy a li and change the data-time value and the text. No change to the script is needed.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a loop attribute and check that the player starts again at the end. Then decide if looping suits a podcast.<details class="hint"><summary>Hint</summary><p>Boolean attribute: loop with no value.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Make each transcript timestamp a button that jumps the player to that time, reusing the same script.<details class="hint"><summary>Hint</summary><p>Put data-time on the buttons and make sure the script selects them too. Keep the visible text 0:00, 0:02, 0:04.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 2, 4 and 5 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>Audio that starts by itself</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-autoplay.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;audio</span> controls autoplay src=<span class="n">"x.mp3"</span><span class="k">&gt;</span><span class="k">&lt;/audio</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>Sound that starts on its own is blocked by most browsers, and it is rude to people who did not ask for it. It also talks over a screen reader. Let the user press play.</p>
+        </div>
+        <div class="broken-item">
+          <h3>Fallback text before the sources</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-fallback-before-source.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;audio</span> controls<span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>Fallback<span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;source</span> src=<span class="n">"a.mp3"</span> type=<span class="n">"audio/mpeg"</span><span class="k">&gt;</span>
+  <span class="k">&lt;/audio</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The source elements must come first. After other content, a browser may ignore them.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A player that points at a file that is not there</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-missing-file.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;audio</span> controls src=<span class="n">"missing-episode.mp3"</span><span class="k">&gt;</span><span class="k">&lt;/audio</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The page looks fine and the player shows, but it is silent. Only a trip to the Network panel in the developer tools reveals the 404.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">08-media/20-podcast-page</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-19.html"><span class="k2">Previous</span><span class="v">19 Survey Design</span></a>
+      <a class="navcard" href="project-21.html"><span class="k2">Next</span><span class="v">21 Video Lesson Page</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

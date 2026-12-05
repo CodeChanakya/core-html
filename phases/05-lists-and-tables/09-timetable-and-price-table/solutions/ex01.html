@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Timetable and Price Table</title>
+  <link rel="stylesheet" href="ex01.css">
+</head>
+<body>
+  <h1>Timetable and Price Table</h1>
+  <p>Two tables for a one-day workshop. A table is for data that has rows and columns, and every cell should be understood by its row and its column.</p>
+
+  <h2>Timetable</h2>
+  <table class="timetable">
+    <caption>Workshop timetable, Saturday</caption>
+    <thead>
+      <tr>
+        <th scope="col">Time</th>
+        <th scope="col">Room A</th>
+        <th scope="col">Room B</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">09:00</th>
+        <td>HTML basics</td>
+        <td>Git for beginners</td>
+      </tr>
+      <tr>
+        <th scope="row">10:30</th>
+        <td colspan="2">Break, tea and snacks</td>
+      </tr>
+      <tr>
+        <th scope="row">11:00</th>
+        <td>Forms</td>
+        <td>Command line tour</td>
+      </tr>
+      <tr>
+        <th scope="row">12:30</th>
+        <td>Lunch</td>
+        <td>Lunch</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Prices</h2>
+  <table class="prices">
+    <caption>Ticket prices in rupees</caption>
+    <thead>
+      <tr>
+        <th scope="col">Ticket</th>
+        <th scope="col">Price</th>
+        <th scope="col">Includes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Student</th>
+        <td>500</td>
+        <td rowspan="2">Lunch and notes</td>
+      </tr>
+      <tr>
+        <th scope="row">Standard</th>
+        <td>900</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">Group of ten</th>
+        <td colspan="2">7,000 for the group</td>
+      </tr>
+    </tfoot>
+  </table>
+</body>
+</html>

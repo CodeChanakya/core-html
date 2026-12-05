@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block vs Inline Lab | Core HTML</title>
+<meta name="description" content="Project 10 of Core HTML: Block vs Inline Lab. Almost every layout question comes back to one fact: some elements are blocks and some are inline. Blocks start on a new">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 06 · Structure and layout · Project 10 of 41</p>
+    <h1>Block vs Inline Lab</h1>
+    <div class="tags">
+      <span class="tag">Beginner</span>
+      <span class="chip" style="background:#fff">Block and inline</span>
+      <span class="chip" style="background:#fff">div and span</span>
+      <span class="chip" style="background:#fff">display</span>
+      <span class="chip" style="background:#fff">The box model</span>
+      <span class="chip" style="background:#fff">box-sizing</span>
+      <span class="chip" style="background:#fff">Topics 24 to 27</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>Almost every layout question comes back to one fact: some elements are blocks and some are inline. Blocks start on a new line and stretch across the width. Inline elements sit in the flow of text and take only the room they need.</p>
+        <p>This lab shows the difference with a page you can inspect, then adds the other half of the picture, the box model: every element is a box made of content, padding, border and margin.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/06-structure-and-layout/10-block-vs-inline-lab/index.html</span></div>
+          <iframe src="demo/10/index.html" title="Live preview of Block vs Inline Lab" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/10/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-10.svg"><img src="flows/project-10.svg" alt="Flow of Project 10, Block vs Inline Lab, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>Bricks and words: blocks are bricks that stack in a wall, inline elements are words that flow along a line.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>Layout uses formatting contexts: block formatting and inline formatting. Margin collapsing only happens in block context, and inline-block creates its own block context inside the line.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>Each element has a default display</b> (Input): div, p and headings are blocks. span, a, em and strong are inline. <span class="mono">display</span></li><li><b>Blocks stack and fill the width</b> (Work): Each block starts on a new line, so they pile up down the page. <span class="mono">.block</span></li><li><b>Inline elements flow in the text</b> (Work): Pills sit on the same line, and width or height on them has no effect. <span class="mono">.pill</span></li><li><b>inline-block mixes the two</b> (Check): It sits in the line yet accepts a width, so three 100-wide chips stay on one row. <span class="mono">inline-block</span></li><li><b>The box model sets the size</b> (Result): With content-box the box is 250 wide, with border-box exactly 200. <span class="mono">box-sizing</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Block vs Inline Lab<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Block vs Inline Lab<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>Every element is either a block or inline by default. Blocks stack and fill the width. Inline elements flow along the line of text.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Block: one per line<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> class=<span class="n">"block"</span><span class="k">&gt;</span>Block one<span class="k">&lt;/div</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> class=<span class="n">"block"</span><span class="k">&gt;</span>Block two<span class="k">&lt;/div</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> class=<span class="n">"block"</span><span class="k">&gt;</span>Block three<span class="k">&lt;/div</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Inline: side by side in the text<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>A sentence with <span class="k">&lt;span</span> class=<span class="n">"pill"</span><span class="k">&gt;</span>one<span class="k">&lt;/span</span><span class="k">&gt;</span> <span class="k">&lt;span</span> class=<span class="n">"pill"</span><span class="k">&gt;</span>two<span class="k">&lt;/span</span><span class="k">&gt;</span> <span class="k">&lt;span</span> class=<span class="n">"pill"</span><span class="k">&gt;</span>three<span class="k">&lt;/span</span><span class="k">&gt;</span> inline pills that sit on the same line.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Inline-block: a line that respects width<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>
+    <span class="k">&lt;span</span> class=<span class="n">"chip"</span><span class="k">&gt;</span>100 wide<span class="k">&lt;/span</span><span class="k">&gt;</span>
+    <span class="k">&lt;span</span> class=<span class="n">"chip"</span><span class="k">&gt;</span>100 wide<span class="k">&lt;/span</span><span class="k">&gt;</span>
+    <span class="k">&lt;span</span> class=<span class="n">"chip"</span><span class="k">&gt;</span>100 wide<span class="k">&lt;/span</span><span class="k">&gt;</span>
+  <span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Box model: content, padding, border, margin<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> class=<span class="n">"box content-box"</span><span class="k">&gt;</span>content-box: 200 + 40 + 10 = 250 wide<span class="k">&lt;/div</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> class=<span class="n">"box border-box"</span><span class="k">&gt;</span>border-box: 200 wide in total<span class="k">&lt;/div</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Hiding: two ways<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span> class=<span class="n">"gone"</span><span class="k">&gt;</span>display: none takes no space and is gone for everyone.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span> class=<span class="n">"ghost"</span><span class="k">&gt;</span>visibility: hidden keeps its space but cannot be seen.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span> id=<span class="n">"after-hidden"</span><span class="k">&gt;</span>This paragraph follows the two hidden ones.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">body</span> {
+  <span class="k">font-family</span>: system-ui, sans-serif;
+  <span class="k">color</span>: <span class="n">#1a1a1a</span>;
+  <span class="k">max-width</span>: 44rem;
+  <span class="k">margin</span>: 2rem auto;
+  <span class="k">padding</span>: 0 1rem;
+  <span class="k">line-height</span>: 1.5;
+}
+
+<span class="t">h1, h2</span> { color: <span class="n">#0b3d5c</span>; }
+
+<span class="c">/* div is a block by default. This rule only adds a look. */</span>
+<span class="t">.block</span> {
+  <span class="k">background-color</span>: <span class="n">#dbe9f4</span>;
+  <span class="k">border</span>: 1px solid <span class="n">#5b8db8</span>;
+  <span class="k">padding</span>: 0.5rem 1rem;
+  <span class="k">margin-bottom</span>: 0.25rem;
+}
+
+<span class="c">/* span is inline by default: width and height would be ignored on it. */</span>
+<span class="t">.pill</span> {
+  <span class="k">background-color</span>: <span class="n">#ffe9c7</span>;
+  <span class="k">border-radius</span>: 999px;
+  <span class="k">padding</span>: 0.1rem 0.7rem;
+}
+
+<span class="c">/* inline-block: sits in the line like text, but accepts width, height and vertical margin. */</span>
+<span class="t">.chip</span> {
+  <span class="k">display</span>: inline-block;
+  <span class="k">box-sizing</span>: border-box;
+  <span class="k">width</span>: 100px;
+  <span class="k">padding</span>: 0.5rem 0;
+  <span class="k">text-align</span>: center;
+  <span class="k">background-color</span>: <span class="n">#d9f0e3</span>;
+  <span class="k">border</span>: 1px solid <span class="n">#4c9a6a</span>;
+}
+
+<span class="c">/* The box model: width applies to the content unless box-sizing says otherwise. */</span>
+<span class="t">.box</span> {
+  <span class="k">width</span>: 200px;
+  <span class="k">padding</span>: 20px;
+  <span class="k">border</span>: 5px solid <span class="n">#333333</span>;
+  <span class="k">margin-bottom</span>: 1rem;
+  <span class="k">background-color</span>: <span class="n">#f4f4f4</span>;
+}
+<span class="t">.content-box</span> { box-sizing: content-box; }
+<span class="t">.border-box</span> { box-sizing: border-box; }
+
+<span class="t">.gone</span> { display: none; }
+<span class="t">.ghost</span> { visibility: hidden; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;div&gt;</td><td>A generic block container. It has no meaning of its own, so use it when no meaningful element (like a section or a list) fits.</td></tr>
+<tr><td>&lt;span&gt;</td><td>A generic inline container. It has no meaning and no look of its own. Use it to style a few words.</td></tr>
+<tr><td>display: block</td><td>The default for div, p, h1 and others. The element starts on a new line and fills the available width.</td></tr>
+<tr><td>display: inline</td><td>The default for span, a, em and strong. Width and height do not apply, and vertical margins do not push other lines.</td></tr>
+<tr><td>display: inline-block</td><td>A mix: it sits in the line like text, yet accepts width, height and margins. The three chips stay on one line. With border-box, each is exactly 100 wide, border included.</td></tr>
+<tr><td>display: none</td><td>Removes the element from the layout and from the accessibility tree. Nothing is drawn and no space is kept.</td></tr>
+<tr><td>visibility: hidden</td><td>Keeps the space but hides the element. The paragraph below it does not move up.</td></tr>
+<tr><td>padding / border / margin</td><td>Padding is space inside the border, border is the line, margin is space outside it. Margins between neighbouring blocks can merge into one.</td></tr>
+<tr><td>box-sizing: content-box</td><td>The default: width is the content only. 200 + 20 + 20 padding + 5 + 5 border = 250 wide on the page.</td></tr>
+<tr><td>box-sizing: border-box</td><td>Width includes padding and border. The box is exactly 200 wide, which is much easier to plan with.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/06-structure-and-layout/10-block-vs-inline-lab/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Add a fourth block and a fourth pill. Check that blocks stack and pills stay in the line.<details class="hint"><summary>Hint</summary><p>Copy one of each. No CSS change is needed.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Give .pill a width of 200px and see that nothing changes. Then say why.<details class="hint"><summary>Hint</summary><p>Inline elements ignore width and height. Remove the rule afterwards.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Change the chip width to 150px and check that three chips still fit on one line.<details class="hint"><summary>Hint</summary><p>The container is about 44rem wide. Add the three widths, the borders and the gaps.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Make every box on the page use border-box with a single rule, using the universal selector.<details class="hint"><summary>Hint</summary><p>The universal selector is an asterisk. Many projects start their style sheet with it.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Turn the three blocks into a row without changing the HTML, using only display.<details class="hint"><summary>Hint</summary><p>inline-block on .block makes them sit in a line. They will shrink to fit their text.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Put a 20px margin above and below two neighbouring blocks. Measure the gap between them and explain why it is 20, not 40.<details class="hint"><summary>Hint</summary><p>Vertical margins between blocks collapse into the larger of the two.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 1, 4 and 5 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A block inside an inline element</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-block-in-span.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;span</span><span class="k">&gt;</span><span class="k">&lt;div</span><span class="k">&gt;</span>A block inside a span<span class="k">&lt;/div</span><span class="k">&gt;</span><span class="k">&lt;/span</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>A span may only hold inline content. Browsers still draw it, but the nesting is invalid and styles can behave differently from what you expect.</p>
+        </div>
+        <div class="broken-item">
+          <h3>The same class listed twice</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-duplicate-class.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> class=<span class="n">"block block"</span><span class="k">&gt;</span>Twice<span class="k">&lt;/div</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The second one does nothing. It usually means a copy-and-paste slip, and it makes the code harder to read.</p>
+        </div>
+        <div class="broken-item">
+          <h3>Block and inline closed in the wrong order</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-crossed-close.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span><span class="k">&gt;</span><span class="k">&lt;span</span><span class="k">&gt;</span>Crossed<span class="k">&lt;/div</span><span class="k">&gt;</span><span class="k">&lt;/span</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The span opened last, so it must close first. The browser repairs the tree, but the repair may not be the one you meant.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">06-structure-and-layout/10-block-vs-inline-lab</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-09.html"><span class="k2">Previous</span><span class="v">09 Timetable and Price Table</span></a>
+      <a class="navcard" href="project-11.html"><span class="k2">Next</span><span class="v">11 Button Kit</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

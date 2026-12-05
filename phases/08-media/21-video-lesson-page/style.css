@@ -1,0 +1,17 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; line-height: 1.5; }
+header { padding: 1rem; background-color: #1b2a41; color: #ffffff; }
+header h1 { margin: 0; }
+header p { margin: 0.25rem 0 0; }
+main { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+h2 { color: #1b2a41; }
+
+/* Keep the picture inside narrow screens and keep its shape. */
+video { display: block; max-width: 100%; height: auto; background-color: #000000; border-radius: 8px; }
+
+/* Style the captions with ::cue. Only a few properties are allowed. */
+video::cue { background-color: rgba(0, 0, 0, 0.8); color: #ffffff; font-size: 1.1rem; }
+
+select { font: inherit; padding: 0.3rem 0.5rem; }
+select:focus-visible { outline: 3px solid #f5a300; outline-offset: 2px; }
+code { background-color: #eef1f4; padding: 0.1rem 0.3rem; border-radius: 4px; }

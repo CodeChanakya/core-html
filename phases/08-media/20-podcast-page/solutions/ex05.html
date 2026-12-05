@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Podcast Page</title>
+  <link rel="stylesheet" href="ex05.css">
+  <script src="../chapters.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>The Short Wave Podcast</h1>
+    <p>Small sounds, explained.</p>
+  </header>
+  <main>
+    <article aria-labelledby="h-ep">
+      <h2 id="h-ep">Episode 1: Three Notes</h2>
+      <p>A six second episode with three notes: low, middle and high.</p>
+
+      <audio id="episode" controls loop preload="metadata">
+        <source src="../episode.mp3" type="audio/mpeg">
+        <source src="../episode.ogg" type="audio/ogg">
+        <p>Your browser cannot play audio. <a href="../episode.mp3">Download the episode</a> instead.</p>
+      </audio>
+      <p><a href="../episode.mp3" download>Download the MP3 (18 KB)</a></p>
+
+      <h3>Chapters</h3>
+      <ul class="chapters">
+        <li><button type="button" class="btn" data-time="0">Low note</button></li>
+        <li><button type="button" class="btn" data-time="2">Middle note</button></li>
+        <li><button type="button" class="btn" data-time="4">High note</button></li>
+      </ul>
+      <p id="now" role="status">Nothing playing yet.</p>
+
+      <section aria-labelledby="h-tr">
+        <h3 id="h-tr">Transcript</h3>
+        <p>There are no spoken words in this episode. This is what you hear.</p>
+        <ol>
+          <li><strong>0:00</strong> A low, steady note, about as low as a hum.</li>
+          <li><strong>0:02</strong> The note steps up to the middle of the range.</li>
+          <li><strong>0:04</strong> A third, higher note, then a short fade to silence.</li>
+        </ol>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <p>Made for the Core HTML course.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Lists Matter | The Plain Page</title>
+  <link rel="stylesheet" href="ex02.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the article</a>
+  <header class="site-header">
+    <p class="site-name">The Plain Page</p>
+    <nav aria-label="Main">
+      <a href="#content">Article</a>
+      <a href="#comments">Comments</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <article>
+      <header>
+        <h1>Why Lists Matter</h1>
+        <p>By <a href="#about">Asha Rao</a> on <time datetime="2026-12-04">4 December 2026</time></p>
+      </header>
+
+      <p>A good list does one thing: it tells the reader how many things there are before they start. A screen reader says "list, three items", and a skimming eye sees the shape at once.</p>
+
+      <section>
+        <h2>Use the right kind</h2>
+        <p>Unordered for things with no order. Ordered for steps. Description lists for terms and their meanings.</p>
+      </section>
+
+      <section>
+        <h2>Keep items short</h2>
+        <p>If an item needs three sentences it is probably a paragraph with a heading above it.</p>
+      </section>
+
+      <footer>
+        <p>Filed under <a href="#about">HTML basics</a>.</p>
+      </footer>
+    </article>
+
+    <aside aria-labelledby="related">
+      <h2 id="related">Related</h2>
+      <p>Tables are for data with rows and columns, and not for layout.</p>
+    </aside>
+
+    <section id="comments" aria-labelledby="comments-title">
+      <h2 id="comments-title">Comments</h2>
+      <article class="comment">
+        <h3>Ravi</h3>
+        <p>Nested lists were the part I always got wrong.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <a href="#top">Back to top</a>
+    </nav>
+    <address id="about">The Plain Page is written by Asha Rao. Write to <a href="mailto:hello@example.com">hello@example.com</a>.</address>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where Am I</title>
+  <link rel="stylesheet" href="ex03.css">
+  <script src="ex03.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Where Am I</h1>
+  </header>
+  <main>
+    <p>Press the button to ask the browser for your position. The browser will ask your permission first, and you can say no. Nothing on this page is sent anywhere.</p>
+
+    <p class="row">
+      <button type="button" class="btn" id="find">Find me</button>
+      <button type="button" class="btn" id="track">Start tracking</button>
+      <button type="button" class="btn" id="stop" disabled>Stop</button>
+    </p>
+
+    <p id="status" role="status">Not asked yet.</p>
+
+    <section id="result" aria-labelledby="h-result" hidden>
+      <h2 id="h-result">Your position</h2>
+      <dl>
+        <dt>Latitude</dt><dd id="lat"></dd>
+        <dt>Longitude</dt><dd id="lon"></dd>
+        <dt>Accuracy</dt><dd id="acc"></dd>
+        <dt>Distance</dt><dd id="distance"></dd>
+        <dt>Updates</dt><dd id="updates">0</dd>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>

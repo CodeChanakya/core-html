@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Ticker | Core HTML</title>
+<meta name="description" content="Project 33 of Core HTML: Live Ticker. Usually a page asks and a server answers. For prices, scores, progress bars and notifications the server needs to speak ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 10 · Web APIs · Project 33 of 41</p>
+    <h1>Live Ticker</h1>
+    <div class="tags">
+      <span class="tag">Advanced</span>
+      <span class="chip" style="background:#fff">Server-sent events</span>
+      <span class="chip" style="background:#fff">EventSource</span>
+      <span class="chip" style="background:#fff">Named events</span>
+      <span class="chip" style="background:#fff">Reconnecting</span>
+      <span class="chip" style="background:#fff">Topic 55</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>Usually a page asks and a server answers. For prices, scores, progress bars and notifications the server needs to speak first. Server-sent events are the simplest way: the page opens one long connection, and the server writes events down it whenever it has something to say.</p>
+        <p>This page connects to a small Node server that sends a price five times a second and a notice every fifth event. It shows the latest prices, lists notices, and has Pause and Resume buttons. When it resumes, it tells the server the last event it saw, so nothing is missed. The server ships with the project (server.mjs), and you start it with node server.mjs before you open the page.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/10-web-apis/33-live-ticker/index.html</span></div>
+          <iframe src="demo/33/index.html" title="Live preview of Live Ticker" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/33/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-33.svg"><img src="flows/project-33.svg" alt="Flow of Project 33, Live Ticker, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A radio station: you tune in once and the programme arrives by itself. If the signal drops, the radio keeps trying, and you can say where in the programme you stopped.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>Server-sent events carry text one way, from server to page, and reconnect automatically. For two-way traffic, use WebSockets. A browser allows only about six connections per site over HTTP/1.1, so a page with many event streams should share one.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>The page opens one connection</b> (Input): new EventSource keeps a single request open. No polling, no repeated asking. <span class="mono">EventSource</span></li><li><b>The server writes events</b> (Work): Each one has an id, a name and data, and ends with a blank line. <span class="mono">text/event-stream</span></li><li><b>Named listeners handle each kind</b> (Work): tick updates the price and the list. notice adds a line to the notices. <span class="mono">addEventListener</span></li><li><b>Resume asks for the next event</b> (Check): The new request carries from=lastId, and the Missed counter proves nothing was skipped. <span class="mono">lastEventId, from</span></li><li><b>The right things are announced</b> (Result): The status line is a live region. The fast ticker is not, so a screen reader is not flooded. <span class="mono">role=&quot;status&quot;</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Live Ticker<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+  <span class="k">&lt;script</span> src=<span class="n">"ticker.js"</span> defer<span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span><span class="k">&gt;</span>
+    <span class="k">&lt;h1</span><span class="k">&gt;</span>Live Ticker<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>A server pushes a new price five times a second. Start it with <span class="k">&lt;code</span><span class="k">&gt;</span>node server.mjs<span class="k">&lt;/code</span><span class="k">&gt;</span> in this folder, then open this page.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;p</span> id=<span class="n">"status"</span> role=<span class="n">"status"</span><span class="k">&gt;</span>Connecting...<span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span> class=<span class="n">"row"</span><span class="k">&gt;</span>
+      <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn"</span> id=<span class="n">"pause"</span><span class="k">&gt;</span>Pause<span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn secondary"</span> id=<span class="n">"resume"</span><span class="k">&gt;</span>Resume<span class="k">&lt;/button</span><span class="k">&gt;</span>
+    <span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-now"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-now"</span><span class="k">&gt;</span>Now<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;dl</span><span class="k">&gt;</span>
+        <span class="k">&lt;dt</span><span class="k">&gt;</span>Price<span class="k">&lt;/dt</span><span class="k">&gt;</span><span class="k">&lt;dd</span> id=<span class="n">"price"</span><span class="k">&gt;</span>&amp;ndash;<span class="k">&lt;/dd</span><span class="k">&gt;</span>
+        <span class="k">&lt;dt</span><span class="k">&gt;</span>Ticks received<span class="k">&lt;/dt</span><span class="k">&gt;</span><span class="k">&lt;dd</span> id=<span class="n">"count"</span><span class="k">&gt;</span>0<span class="k">&lt;/dd</span><span class="k">&gt;</span>
+        <span class="k">&lt;dt</span><span class="k">&gt;</span>Events missed<span class="k">&lt;/dt</span><span class="k">&gt;</span><span class="k">&lt;dd</span> id=<span class="n">"missed"</span><span class="k">&gt;</span>0<span class="k">&lt;/dd</span><span class="k">&gt;</span>
+      <span class="k">&lt;/dl</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;div</span> class=<span class="n">"cols"</span><span class="k">&gt;</span>
+      <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-log"</span><span class="k">&gt;</span>
+        <span class="k">&lt;h2</span> id=<span class="n">"h-log"</span><span class="k">&gt;</span>Latest ticks<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+        <span class="k">&lt;ol</span> id=<span class="n">"log"</span><span class="k">&gt;</span><span class="k">&lt;/ol</span><span class="k">&gt;</span>
+      <span class="k">&lt;/section</span><span class="k">&gt;</span>
+      <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-notices"</span><span class="k">&gt;</span>
+        <span class="k">&lt;h2</span> id=<span class="n">"h-notices"</span><span class="k">&gt;</span>Notices<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+        <span class="k">&lt;ul</span> id=<span class="n">"notices"</span><span class="k">&gt;</span><span class="k">&lt;/ul</span><span class="k">&gt;</span>
+      <span class="k">&lt;/section</span><span class="k">&gt;</span>
+    <span class="k">&lt;/div</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span> class=<span class="n">"hint"</span><span class="k">&gt;</span>The list is not a live region on purpose. A screen reader that announced five updates a second would be unusable. The status line announces only the changes that matter.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.5; }
+<span class="t">header</span> { padding: 1rem; background-color: <span class="n">#01579b</span>; color: <span class="n">#ffffff</span>; }
+<span class="t">header h1</span> { margin: 0; }
+<span class="t">main</span> { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+<span class="t">h2</span> { color: <span class="n">#01579b</span>; }
+:focus-visible { outline: 3px solid <span class="n">#f5a300</span>; outline-offset: 2px; }
+
+<span class="t">.row</span> { display: flex; gap: 0.5rem; }
+<span class="t">.btn</span> { font: inherit; font-weight: 600; padding: 0.5rem 1rem; background-color: <span class="n">#01579b</span>; color: <span class="n">#ffffff</span>; border: 2px solid <span class="n">#01579b</span>; border-radius: 8px; cursor: pointer; }
+<span class="t">.btn.secondary</span> { background-color: <span class="n">#ffffff</span>; color: <span class="n">#01579b</span>; }
+<span class="t">code</span> { background-color: <span class="n">#eef1f4</span>; padding: 0.1rem 0.3rem; border-radius: 4px; }
+<span class="t">dl</span> { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; }
+<span class="t">dt</span> { font-weight: 600; }
+<span class="t">dd</span> { margin: 0; font-variant-numeric: tabular-nums; }
+<span class="t">.cols</span> { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+<span class="t">ol, ul</span> { margin: 0; padding-left: 1.25rem; min-height: 6rem; }
+<span class="t">.hint</span> { color: <span class="n">#4a5560</span>; font-size: 0.9rem; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>new EventSource(url)</td><td>Opens a one-way connection from the server to the page. The browser keeps it open and reconnects on its own if it drops.</td></tr>
+<tr><td>source.onopen</td><td>Fires when the connection is made. The status line says Connected.</td></tr>
+<tr><td>addEventListener(&quot;tick&quot;, ...)</td><td>Listens for events the server named &quot;tick&quot;. Each name gets its own listener, so the page code stays tidy.</td></tr>
+<tr><td>event.data</td><td>The text the server sent. Here it is JSON, so JSON.parse turns it into an object.</td></tr>
+<tr><td>event.lastEventId</td><td>The id the server gave that event. The browser remembers it and sends it back on a reconnect.</td></tr>
+<tr><td>source.onerror</td><td>Fires when the connection fails or drops. The browser retries by itself; the page just reports it.</td></tr>
+<tr><td>source.close()</td><td>Stops listening and stops the reconnecting. Pause calls this.</td></tr>
+<tr><td>?from=lastId</td><td>On Resume the page opens a new stream and asks to start after the last id it saw, so the Missed counter stays at zero.</td></tr>
+<tr><td>text/event-stream</td><td>The content type that tells the browser this response never ends and is a series of events.</td></tr>
+<tr><td>id, event and data lines</td><td>An event is a few lines of text ending with a blank line: an id, a name and the data.</td></tr>
+<tr><td>retry: 1000</td><td>The server tells the browser how long to wait before reconnecting, in milliseconds.</td></tr>
+<tr><td>Not a live region</td><td>Five announcements a second would drown a screen reader. Only the status line is announced.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/10-web-apis/33-live-ticker/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+        <p><b>This project needs its own small server.</b> The page listens to a small Node server that pushes events. Open a terminal in this folder, run node server.mjs (it needs Node.js), leave it running, and then open index.html. If the server is not running, the page says so.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Start the server in a terminal, open the page and watch. Then stop the server with Ctrl+C. What does the status line say, and what happens when you start it again?<details class="hint"><summary>Hint</summary><p>The browser reconnects by itself, after the retry time the server asked for.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Open the dev tools Network panel, find the events request and look at what it receives.<details class="hint"><summary>Hint</summary><p>Look for the EventStream tab or the Response tab: plain text, one block per event.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Change the heading color and the price size in the CSS.<details class="hint"><summary>Hint</summary><p>CSS only.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Make the server send a tick every second instead of five times a second. Which file changes?<details class="hint"><summary>Hint</summary><p>INTERVAL in server.mjs. Stop and start the server to pick it up.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Show the time each event arrived, beside its price.<details class="hint"><summary>Hint</summary><p>new Date().toLocaleTimeString() inside the tick listener.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Add a Delete button on a notice. Then explain why the Pause button alone cannot make the stream send fewer events.<details class="hint"><summary>Hint</summary><p>Pause only closes the client side. To change what is sent, the page must tell the server, with a query string or a separate request.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 3 and 5 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A page whose script is missing</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-script-missing.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span> id=<span class="n">"status"</span> role=<span class="n">"status"</span><span class="k">&gt;</span>Connecting...<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;script</span> src=<span class="n">"missing-ticker.js"</span> defer<span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The status line says Connecting forever. Nothing ever tries to connect, because the script that would is not there.</p>
+        </div>
+        <div class="broken-item">
+          <h3>Two elements with the same id</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-duplicate-id.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span> id=<span class="n">"price"</span><span class="k">&gt;</span>100<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span> id=<span class="n">"price"</span><span class="k">&gt;</span>101<span class="k">&lt;/p</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The script writes into the first #price. The second stays frozen, and the ticker looks stuck for half the page.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A button with no type</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-button-without-type.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;button</span> id=<span class="n">"pause"</span><span class="k">&gt;</span>Pause<span class="k">&lt;/button</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>A button with no type submits any form around it. Pause and Resume must be type=&quot;button&quot;.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">10-web-apis/33-live-ticker</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-32.html"><span class="k2">Previous</span><span class="v">32 Worker Counter</span></a>
+      <a class="navcard" href="project-34.html"><span class="k2">Next</span><span class="v">34 Best-Practice Audit</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

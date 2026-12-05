@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fix a problem | Tidy docs</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <p class="brand">Tidy docs</p>
+  </header>
+  <div class="layout">
+    <nav aria-label="Documentation" class="side">
+      <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="install.html">Install</a></li>
+          <li><a href="usage.html">Usage</a></li>
+          <li><a href="trouble.html" aria-current="page">Troubleshooting</a></li>
+      </ul>
+    </nav>
+    <main id="content">
+      <nav aria-label="Breadcrumb" class="crumbs">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li aria-current="page">Troubleshooting</li>
+        </ol>
+      </nav>
+      <h1>Fix a problem</h1>
+      <h2 id="not-found">The command is not found</h2>
+      <p>Your shell cannot see the folder where npm puts global tools. Add that folder to your path, then open a new terminal.</p>
+      <h2 id="nothing">Nothing moved</h2>
+      <p>Check that you did not pass <code>--dry-run</code>. A dry run only prints.</p>
+
+      <nav aria-label="Pages" class="pager">
+        <a rel="prev" href="usage.html">Previous: Usage</a>
+        <span></span>
+      </nav>
+    </main>
+  </div>
+  <footer>
+    <p>Tidy is a made-up tool used to teach page building.</p>
+  </footer>
+</body>
+</html>

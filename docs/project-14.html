@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsive Landing Page | Core HTML</title>
+<meta name="description" content="Project 14 of Core HTML: Responsive Landing Page. More than half of visits to most pages come from phones. A page that only works at desktop width is only half a page. Re">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 06 · Structure and layout · Project 14 of 41</p>
+    <h1>Responsive Landing Page</h1>
+    <div class="tags">
+      <span class="tag">Intermediate</span>
+      <span class="chip" style="background:#fff">Viewport meta</span>
+      <span class="chip" style="background:#fff">Mobile first</span>
+      <span class="chip" style="background:#fff">Media queries</span>
+      <span class="chip" style="background:#fff">clamp()</span>
+      <span class="chip" style="background:#fff">Fluid layout</span>
+      <span class="chip" style="background:#fff">Topic 31</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>More than half of visits to most pages come from phones. A page that only works at desktop width is only half a page. Responsive design is one idea: write the page so the same HTML adapts to the width it finds.</p>
+        <p>This landing page starts as a single column for a phone, then adds a row layout and three side-by-side features from 700 pixels up.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/06-structure-and-layout/14-responsive-landing-page/index.html</span></div>
+          <iframe src="demo/14/index.html" title="Live preview of Responsive Landing Page" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/14/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-14.svg"><img src="flows/project-14.svg" alt="Flow of Project 14, Responsive Landing Page, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>Water in a bottle: the same water takes the shape of whatever holds it. One page, shaped by the width of the screen.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>Media queries test the viewport; container queries test the parent. Prefer intrinsic layouts (auto-fit, flex-wrap, clamp) and keep media queries for real structural changes.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>The viewport meta sets the starting width</b> (Input): Phones use their real width instead of pretending to be a desktop. <span class="mono">meta viewport</span></li><li><b>Write the narrow layout first</b> (Work): One column, stacked bar, text that scales with clamp(). <span class="mono">base rules</span></li><li><b>A media query adds the wide layout</b> (Check): From 700px up the bar becomes a row and the features sit three across. <span class="mono">@media (min-width: 700px)</span></li><li><b>Nothing may scroll sideways</b> (Work): A horizontal scrollbar on a phone is the clearest sign a layout is broken. <span class="mono">noHScroll</span></li><li><b>The same page at any width</b> (Result): Make the browser window narrow, then wide, and watch the layout change. <span class="mono">three widths</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Responsive Landing Page<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> class=<span class="n">"topbar"</span><span class="k">&gt;</span>
+    <span class="k">&lt;a</span> class=<span class="n">"logo"</span> href=<span class="n">"#top"</span> id=<span class="n">"top"</span><span class="k">&gt;</span>Tealeaf<span class="k">&lt;/a</span><span class="k">&gt;</span>
+    <span class="k">&lt;div</span> class=<span class="n">"links"</span><span class="k">&gt;</span>
+      <span class="k">&lt;a</span> href=<span class="n">"#features"</span><span class="k">&gt;</span>Features<span class="k">&lt;/a</span><span class="k">&gt;</span>
+      <span class="k">&lt;a</span> href=<span class="n">"#pricing"</span><span class="k">&gt;</span>Pricing<span class="k">&lt;/a</span><span class="k">&gt;</span>
+      <span class="k">&lt;a</span> href=<span class="n">"#contact"</span><span class="k">&gt;</span>Contact<span class="k">&lt;/a</span><span class="k">&gt;</span>
+    <span class="k">&lt;/div</span><span class="k">&gt;</span>
+  <span class="k">&lt;/div</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;div</span> class=<span class="n">"hero"</span><span class="k">&gt;</span>
+    <span class="k">&lt;h1</span><span class="k">&gt;</span>Tea that arrives before the kettle boils<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>A small tea club with a fresh blend every month, delivered to your door.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;a</span> class=<span class="n">"cta"</span> href=<span class="n">"#pricing"</span><span class="k">&gt;</span>See the plans<span class="k">&lt;/a</span><span class="k">&gt;</span>
+  <span class="k">&lt;/div</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;div</span> class=<span class="n">"section"</span> id=<span class="n">"features"</span><span class="k">&gt;</span>
+    <span class="k">&lt;h2</span><span class="k">&gt;</span>Why Tealeaf<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+    <span class="k">&lt;div</span> class=<span class="n">"features"</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> class=<span class="n">"feature"</span><span class="k">&gt;</span><span class="k">&lt;h3</span><span class="k">&gt;</span>Fresh<span class="k">&lt;/h3</span><span class="k">&gt;</span><span class="k">&lt;p</span><span class="k">&gt;</span>Packed within a week of drying.<span class="k">&lt;/p</span><span class="k">&gt;</span><span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> class=<span class="n">"feature"</span><span class="k">&gt;</span><span class="k">&lt;h3</span><span class="k">&gt;</span>Small batches<span class="k">&lt;/h3</span><span class="k">&gt;</span><span class="k">&lt;p</span><span class="k">&gt;</span>No blend is made more than once.<span class="k">&lt;/p</span><span class="k">&gt;</span><span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> class=<span class="n">"feature"</span><span class="k">&gt;</span><span class="k">&lt;h3</span><span class="k">&gt;</span>Fair<span class="k">&lt;/h3</span><span class="k">&gt;</span><span class="k">&lt;p</span><span class="k">&gt;</span>Growers are paid before the harvest.<span class="k">&lt;/p</span><span class="k">&gt;</span><span class="k">&lt;/div</span><span class="k">&gt;</span>
+    <span class="k">&lt;/div</span><span class="k">&gt;</span>
+  <span class="k">&lt;/div</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;div</span> class=<span class="n">"section"</span> id=<span class="n">"pricing"</span><span class="k">&gt;</span>
+    <span class="k">&lt;h2</span><span class="k">&gt;</span>Pricing<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>One plan: 12 euros a month, cancel any time.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;/div</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;div</span> class=<span class="n">"section"</span> id=<span class="n">"contact"</span><span class="k">&gt;</span>
+    <span class="k">&lt;h2</span><span class="k">&gt;</span>Contact<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>Write to hello@example.com and we will reply within a day.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;/div</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="c">/* Mobile first: the base rules are for a narrow screen, and wider screens add to them. */</span>
+<span class="t">*</span> { box-sizing: border-box; }
+
+<span class="t">body</span> {
+  <span class="k">margin</span>: 0;
+  <span class="k">font-family</span>: system-ui, sans-serif;
+  <span class="k">color</span>: <span class="n">#1a1a1a</span>;
+  <span class="k">line-height</span>: 1.5;
+}
+
+<span class="t">.topbar</span> {
+  <span class="k">display</span>: flex;
+  <span class="k">flex-direction</span>: column;
+  <span class="k">gap</span>: 0.5rem;
+  <span class="k">padding</span>: 1rem;
+  <span class="k">background-color</span>: <span class="n">#123524</span>;
+  <span class="k">color</span>: <span class="n">#ffffff</span>;
+}
+<span class="t">.topbar a</span> { color: <span class="n">#ffffff</span>; }
+<span class="t">.logo</span> { font-weight: 800; font-size: 1.25rem; text-decoration: none; }
+<span class="t">.links</span> { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+<span class="t">.hero</span> {
+  <span class="k">padding</span>: 3rem 1rem;
+  <span class="k">background-color</span>: <span class="n">#1f5a3a</span>;
+  <span class="k">color</span>: <span class="n">#ffffff</span>;
+}
+<span class="c">/* clamp(min, preferred, max): the size grows with the screen, between two limits. */</span>
+<span class="t">.hero h1</span> { font-size: clamp(1.75rem, 5vw, 3rem); margin: 0 0 1rem; max-width: 20ch; }
+<span class="t">.cta</span> {
+  <span class="k">display</span>: inline-block;
+  <span class="k">padding</span>: 0.75rem 1.5rem;
+  <span class="k">background-color</span>: <span class="n">#ffffff</span>;
+  <span class="k">color</span>: <span class="n">#123524</span>;
+  <span class="k">font-weight</span>: 700;
+  <span class="k">border-radius</span>: 8px;
+  <span class="k">text-decoration</span>: none;
+}
+
+<span class="t">.section</span> { padding: 2rem 1rem; }
+<span class="t">.section h2</span> { margin-top: 0; color: <span class="n">#123524</span>; }
+
+<span class="c">/* One column on a phone. */</span>
+<span class="t">.features</span> { display: grid; gap: 1rem; }
+<span class="t">.feature</span> { padding: 1rem; background-color: <span class="n">#e8f3ec</span>; border-radius: 8px; }
+<span class="t">.feature h3</span> { margin-top: 0; }
+
+<span class="c">/* From 700px wide: the bar becomes a row and the features sit side by side. */</span>
+@media (min-width: 700px) {
+<span class="t">  .topbar</span> { flex-direction: row; justify-content: space-between; align-items: center; padding: 1rem 3rem; }
+<span class="t">  .hero</span> { padding: 5rem 3rem; }
+<span class="t">  .section</span> { padding: 3rem; }
+<span class="t">  .features</span> { grid-template-columns: repeat(3, 1fr); }
+}</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;meta name=&quot;viewport&quot; ...&gt;</td><td>Required for any of this to work on a phone. Without it the phone draws the page at about 980 pixels wide and shrinks it.</td></tr>
+<tr><td>Mobile first</td><td>The base rules describe the narrow layout, and media queries add rules for bigger screens. Narrow layouts are simpler, and a phone does not have to undo desktop rules.</td></tr>
+<tr><td>flex-direction: column</td><td>On a phone the top bar stacks its logo and links.</td></tr>
+<tr><td>clamp(1.75rem, 5vw, 3rem)</td><td>A fluid font size: never smaller than 1.75rem, never larger than 3rem, and 5 percent of the width in between.</td></tr>
+<tr><td>.features { display: grid; gap: 1rem; }</td><td>With no columns declared, grid makes one column: the three features stack on a phone.</td></tr>
+<tr><td>@media (min-width: 700px)</td><td>A media query. The rules inside apply only when the window is at least 700 pixels wide. Choose breakpoints where the content breaks, not at the sizes of particular devices.</td></tr>
+<tr><td>grid-template-columns: repeat(3, 1fr)</td><td>Inside the query, the features become three columns.</td></tr>
+<tr><td>href=&quot;#features&quot;</td><td>Fragment links jump to ids on the same page, so one page can behave like a small site.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/06-structure-and-layout/14-responsive-landing-page/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Add a fourth feature. How does it sit at phone width, and at desktop width?<details class="hint"><summary>Hint</summary><p>On a phone it stacks. On desktop, three columns leave it alone on the second row.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Change the breakpoint from 700px to 900px and open the page at 800px wide.<details class="hint"><summary>Hint</summary><p>Drag the window narrower, or use device mode in developer tools.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Change the hero background to another dark color, and keep the text readable.<details class="hint"><summary>Hint</summary><p>Compare the text and the new background with any contrast checker. The ratio must stay at 4.5 to 1 or more.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Make the features four columns from 1000px wide, using a second media query.<details class="hint"><summary>Hint</summary><p>Use min-width: 1000px and repeat(4, 1fr). Add a fourth feature first.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Replace the three columns with auto-fit and minmax so the page needs no media query for the features.<details class="hint"><summary>Hint</summary><p>grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)).</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Make a long link list behave on a phone: wrap the links onto two lines on a phone and keep them on one line on desktop.<details class="hint"><summary>Hint</summary><p>flex-wrap on .links, and check there is no horizontal scroll at 320px.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 1, 4 and 5 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A stylesheet that is not where the link says</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-missing-stylesheet.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"missing.css"</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Page<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The page loads, the style sheet silently does not, and everything falls back to browser defaults. The browser only logs a quiet 404, and the page just looks unstyled.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A timed redirect on a landing page</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-timed-redirect.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> http-equiv=<span class="n">"refresh"</span> content=<span class="n">"5; url=other.html"</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Page<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>Redirecting by timer, instead of from the server, surprises users and assistive technology, and gets the original page ignored by search engines.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A call to action with no words</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-empty-link.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;a</span> class=<span class="n">"cta"</span> href=<span class="n">"#pricing"</span><span class="k">&gt;</span><span class="k">&lt;/a</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>An empty link is invisible to a screen reader and cannot be understood from a list of links.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">06-structure-and-layout/14-responsive-landing-page</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-13.html"><span class="k2">Previous</span><span class="v">13 Layout Lab</span></a>
+      <a class="navcard" href="project-15.html"><span class="k2">Next</span><span class="v">15 Semantic Blog Page</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

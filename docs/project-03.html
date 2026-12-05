@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe Card | Core HTML</title>
+<meta name="description" content="Project 3 of Core HTML: Recipe Card. A recipe is a good first real document: it has a title, sections, steps and a few things that deserve emphasis. You will">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 02 · Text and content · Project 03 of 41</p>
+    <h1>Recipe Card</h1>
+    <div class="tags">
+      <span class="tag">Beginner</span>
+      <span class="chip" style="background:#fff">Headings h1 to h3</span>
+      <span class="chip" style="background:#fff">Paragraphs</span>
+      <span class="chip" style="background:#fff">Line breaks</span>
+      <span class="chip" style="background:#fff">strong, em, mark, small</span>
+      <span class="chip" style="background:#fff">Topics 7 to 10</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>A recipe is a good first real document: it has a title, sections, steps and a few things that deserve emphasis. You will build one for a cup of tea.</p>
+        <p>The goal is to choose each element for what the text is, not for how it looks. A heading is a heading because it names a section; strong is for importance, em is for stress, mark is for something to notice. How they look comes later, with styles.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/02-text/03-recipe-card/index.html</span></div>
+          <iframe src="demo/03/index.html" title="Live preview of Recipe Card" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/03/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-03.svg"><img src="flows/project-03.svg" alt="Flow of Project 03, Recipe Card, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A recipe in a cookbook: a title, sections, numbered steps, and a few words in bold or italics where they matter.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>Each element has a role in the accessibility tree: headings can be listed and jumped to, and strong and em are conveyed by some screen readers as changes in voice.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>You choose a title and sections</b> (Input): One h1 names the page. h2 headings split it into ingredients, method and notes. <span class="mono">h1, h2</span></li><li><b>Steps sit under the method</b> (Work): Each step has an h3 and a paragraph, so the page has a clear outline. <span class="mono">h3, p</span></li><li><b>Pick elements by meaning</b> (Check): Importance is strong, stress is em, a thing to notice is mark, fine print is small. <span class="mono">strong, em, mark</span></li><li><b>Short lines stay together</b> (Work): The ingredients are one paragraph with line breaks, because they belong together. <span class="mono">br</span></li><li><b>A readable card</b> (Result): Browser default styles make headings large, strong bold and em italic, with space between blocks. <span class="mono">browser window</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Masala Chai | Recipe Card<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Masala Chai<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span><span class="k">&lt;em</span><span class="k">&gt;</span>A spiced milk tea for four cups. Ready in fifteen minutes.<span class="k">&lt;/em</span><span class="k">&gt;</span><span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Ingredients<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>2 cups water<span class="k">&lt;br</span><span class="k">&gt;</span>
+  1 cup whole milk<span class="k">&lt;br</span><span class="k">&gt;</span>
+  4 tsp loose black tea<span class="k">&lt;br</span><span class="k">&gt;</span>
+  4 green cardamom pods, crushed<span class="k">&lt;br</span><span class="k">&gt;</span>
+  1 small piece of fresh ginger, sliced<span class="k">&lt;br</span><span class="k">&gt;</span>
+  Sugar to taste<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Method<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;h3</span><span class="k">&gt;</span>Step 1: Simmer the spices<span class="k">&lt;/h3</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>Bring the water to a boil with the cardamom and ginger. Let it bubble gently for <span class="k">&lt;strong</span><span class="k">&gt;</span>three minutes<span class="k">&lt;/strong</span><span class="k">&gt;</span>.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;h3</span><span class="k">&gt;</span>Step 2: Add the tea<span class="k">&lt;/h3</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>Stir in the tea leaves and simmer for one more minute, until the water turns dark.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;h3</span><span class="k">&gt;</span>Step 3: Add the milk<span class="k">&lt;/h3</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>Pour in the milk and heat until it rises to the rim. <span class="k">&lt;mark</span><span class="k">&gt;</span>Lower the heat as soon as it does, or it will boil over.<span class="k">&lt;/mark</span><span class="k">&gt;</span> Strain into cups and sweeten.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;hr</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Notes<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span><span class="k">&lt;strong</span><span class="k">&gt;</span>Tip:<span class="k">&lt;/strong</span><span class="k">&gt;</span> crush the cardamom with the flat of a knife so the seeds open and release their smell.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span><span class="k">&lt;small</span><span class="k">&gt;</span>Serves 4. Keeps in a flask for two hours.<span class="k">&lt;/small</span><span class="k">&gt;</span><span class="k">&lt;/p</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;h1&gt; ... &lt;h3&gt;</td><td>Headings run from h1 (the page title) down to h6. They make an outline: h2 sections sit under the h1, h3 steps sit under an h2. Never skip a level just to get smaller text. Screen reader users jump from heading to heading.</td></tr>
+<tr><td>&lt;em&gt;</td><td>Emphasis. Reads with stress in speech (&quot;it is *ready*&quot;). Browsers show it in italics by default.</td></tr>
+<tr><td>&lt;strong&gt;</td><td>Strong importance. Browsers show it in bold. Use it for what the reader must not miss.</td></tr>
+<tr><td>&lt;mark&gt;</td><td>Highlighted for reference: text that matters in this context, like a search hit or a warning.</td></tr>
+<tr><td>&lt;small&gt;</td><td>Side comments and fine print, such as notes, caveats and legal text. It is not just &quot;make it smaller&quot;.</td></tr>
+<tr><td>&lt;br&gt;</td><td>A line break inside one paragraph. Good for lines that belong together, like ingredients or an address. Do not use br to make space between paragraphs.</td></tr>
+<tr><td>&lt;hr&gt;</td><td>A break between two topics, drawn as a line by default.</td></tr>
+<tr><td>Blank lines in the file</td><td>The browser collapses runs of spaces and new lines into a single space. Blank lines and indentation in the source are for you, not for the page.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/02-text/03-recipe-card/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Replace the recipe with one you know well: a new title, new ingredients and your own three steps.<details class="hint"><summary>Hint</summary><p>Keep the structure: one h1, h2 sections, h3 steps. Only the words change.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add an h2 called &quot;Serving ideas&quot; before the Notes section, with one paragraph.<details class="hint"><summary>Hint</summary><p>Headings and paragraphs are siblings inside the body.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Make the word &quot;gently&quot; in step 1 emphasized, and check which element you used and why.<details class="hint"><summary>Hint</summary><p>em is for stress in speech. Say the sentence aloud and listen for which word you lean on.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a fourth step. Then reread the headings only, as an outline, and check that they still make sense on their own.<details class="hint"><summary>Hint</summary><p>An outline is the list of headings in order. A reader (or a screen reader) can skim a page by headings alone.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Put the cooking time and the number of servings at the top, in one paragraph with two lines.<details class="hint"><summary>Hint</summary><p>Two short lines that belong together are a good use of br.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Look up one situation where a heading level is skipped by mistake (h1 then h3) and fix it in a copy of the page.<details class="hint"><summary>Hint</summary><p>Change the h3 to an h2, so the order is h1, h2, h3 with nothing skipped. The message names the line where the level jumps.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 1, 2 and 3 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A heading level is skipped</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-skipped-heading.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Masala Chai<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;h3</span><span class="k">&gt;</span>Ingredients<span class="k">&lt;/h3</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>Tea, milk, water.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The page looks fine, with a smaller heading than expected. But the outline now has a hole, and a screen reader user who lists headings by level will find a missing one.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A heading with no text</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-empty-heading.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Masala Chai<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;h2</span><span class="k">&gt;</span><span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>Tea, milk, water.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>An empty heading shows as nothing on the page, but it still appears in the outline as a nameless entry.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A tag that was removed from HTML</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-font-tag.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Masala Chai<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span><span class="k">&lt;font</span> color=<span class="n">"red"</span><span class="k">&gt;</span>Do not boil over.<span class="k">&lt;/font</span><span class="k">&gt;</span><span class="k">&lt;/p</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The font element is from the 1990s and was removed from the standard. Browsers still draw it, but styling belongs in CSS, and warnings belong in strong or mark.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">02-text/03-recipe-card</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-02.html"><span class="k2">Previous</span><span class="v">02 Anatomy of a Page</span></a>
+      <a class="navcard" href="project-04.html"><span class="k2">Next</span><span class="v">04 Dev Notes</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

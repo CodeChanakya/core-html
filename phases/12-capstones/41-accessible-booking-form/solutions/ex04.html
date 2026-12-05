@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a table | Old Mill Kitchen</title>
+  <link rel="stylesheet" href="ex04.css">
+  <script src="../booking.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <p class="brand">Old Mill Kitchen</p>
+  </header>
+  <main id="main">
+    <h1>Book a table</h1>
+    <p>Fields marked with an asterisk (*) are required.</p>
+
+    <div id="summary" class="summary" role="alert" tabindex="-1" hidden>
+      <h2>There is a problem</h2>
+      <ul></ul>
+    </div>
+
+    <form id="booking" action="../pages/echo.html" method="get" novalidate>
+      <fieldset>
+        <legend>Your details</legend>
+        <p>
+          <label for="name">Full name *</label>
+          <input type="text" id="name" name="name" autocomplete="name" required data-error="Enter your full name." aria-describedby="name-error">
+          <span class="error" id="name-error"></span>
+        </p>
+        <p>
+          <label for="email">Email address *</label>
+          <input type="email" id="email" name="email" autocomplete="email" required data-error="Enter an email address, such as name@example.com." aria-describedby="email-hint email-error">
+          <span class="hint" id="email-hint">We send the confirmation here.</span>
+          <span class="error" id="email-error"></span>
+        </p>
+        <p>
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-hint">
+          <span class="hint" id="phone-hint">Optional. Only used if we must reach you on the day.</span>
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your visit</legend>
+        <p>
+          <label for="date">Date *</label>
+          <input type="date" id="date" name="date" required data-error="Choose a date." aria-describedby="date-error">
+          <span class="error" id="date-error"></span>
+        </p>
+        <p>
+          <label for="time">Time *</label>
+          <select id="time" name="time" required data-error="Choose a time." aria-describedby="time-error">
+            <option value="">Choose a time</option>
+            <option value="18:00">18:00</option>
+            <option value="19:00">19:00</option>
+            <option value="20:00">20:00</option>
+            <option value="21:00">21:00</option>
+          </select>
+          <span class="error" id="time-error"></span>
+        </p>
+        <p>
+          <label for="guests">Number of guests *</label>
+          <input type="number" id="guests" name="guests" min="1" max="10" inputmode="numeric" required data-error="Enter a number of guests from 1 to 10." aria-describedby="guests-hint guests-error">
+          <span class="hint" id="guests-hint">For more than 10, please phone us.</span>
+          <span class="error" id="guests-error"></span>
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Seating</legend>
+        <label class="choice"><input type="radio" name="seating" value="any" checked> No preference</label>
+        <label class="choice"><input type="radio" name="seating" value="inside"> Inside</label>
+        <label class="choice"><input type="radio" name="seating" value="garden"> Garden</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Anything we should prepare?</legend>
+        <label class="choice"><input type="checkbox" name="needs" value="step-free"> Step-free access</label>
+        <label class="choice"><input type="checkbox" name="needs" value="high-chair"> A high chair</label>
+        <label class="choice"><input type="checkbox" name="needs" value="quiet"> A quiet table</label>
+      </fieldset>
+
+      <p>
+        <label for="notes">Other notes</label>
+        <textarea id="notes" name="notes" rows="3" maxlength="200"></textarea>
+      </p>
+      <button type="submit" class="btn">Book my table</button>
+    </form>
+  </main>
+  <footer>
+    <p>Old Mill Kitchen is a made-up restaurant used to teach page building.</p>
+  </footer>
+</body>
+</html>

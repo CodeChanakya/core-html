@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; line-height: 1.5; }
+header { padding: 1rem; background-color: #0e5a4a; color: #ffffff; }
+header h1 { margin: 0; }
+main { max-width: 44rem; margin: 0 auto; padding: 1rem; }
+
+/* The drawing surface. touch-action stops the page from scrolling while you draw on a touch screen. */
+canvas {
+  display: block; max-width: 100%; height: auto;
+  box-shadow: 0 0 0 2px #4a5560; border-radius: 8px; background-color: #ffffff;
+  touch-action: none; cursor: crosshair;
+}
+
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.75rem; }
+.swatch, .btn {
+  font: inherit; font-weight: 600; padding: 0.45rem 0.9rem;
+  background-color: #ffffff; color: #1a1a1a;
+  border: 2px solid #4a5560; border-radius: 8px; cursor: pointer;
+}
+.swatch { border-left-width: 12px; }
+.swatch[aria-pressed="true"] { background-color: #e6f2ef; outline: 2px solid #0e5a4a; }
+.btn { background-color: #0e5a4a; color: #ffffff; border-color: #0e5a4a; }
+.swatch:focus-visible, .btn:focus-visible, input:focus-visible { outline: 3px solid #f5a300; outline-offset: 2px; }

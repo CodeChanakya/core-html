@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; line-height: 1.5; }
+header { padding: 1rem; background-color: #0b4f9c; color: #ffffff; }
+header h1 { margin: 0; }
+main { max-width: 44rem; margin: 0 auto; padding: 1rem; }
+
+/* The sprite takes no space on the page. */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* One rule draws every icon: outline only, in the color of the surrounding text. */
+.icon {
+  width: 24px; height: 24px; vertical-align: middle;
+  fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.icon.small { width: 16px; height: 16px; }
+.icon.medium { width: 32px; height: 32px; }
+.icon.large { width: 48px; height: 48px; }
+.icon.accent { color: #b3261e; }
+.icon.dim { opacity: 0.35; }
+
+.grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: 0.75rem; padding: 0; }
+.grid li { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; padding: 0.75rem; border: 1px solid #c4ccd4; border-radius: 8px; color: #0b4f9c; }
+.grid span { color: #1a1a1a; font-size: 0.9rem; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font: inherit; font-weight: 600; text-decoration: none; padding: 0.5rem 0.9rem;
+  background-color: #0b4f9c; color: #ffffff;
+  border: 0; border-radius: 8px; cursor: pointer;
+}
+.btn:hover { background-color: #083a73; }
+.btn:focus-visible { outline: 3px solid #f5a300; outline-offset: 2px; }
+.rating { color: #7a4b00; }
+.sizes { display: flex; align-items: center; gap: 1rem; color: #0b4f9c; }

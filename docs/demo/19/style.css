@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; line-height: 1.5; }
+header { padding: 1rem; background-color: #123524; color: #ffffff; }
+header h1 { margin: 0; }
+main { max-width: 36rem; margin: 0 auto; padding: 1rem; }
+
+fieldset { margin: 0 0 1.25rem; padding: 0.75rem 1rem 1rem; border: 2px solid #8a97a3; border-radius: 10px; }
+legend { font-weight: 700; padding: 0 0.5rem; color: #123524; }
+
+.choices { display: flex; flex-direction: column; gap: 0.25rem; }
+.choices label { display: flex; gap: 0.5rem; align-items: center; font-weight: 400; }
+.field { margin-bottom: 1rem; }
+.field label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+select, input[type="text"], textarea {
+  width: 100%; font: inherit; padding: 0.55rem 0.7rem;
+  border: 2px solid #5f6b76; border-radius: 6px; background-color: #ffffff; color: #1a1a1a;
+}
+input[type="range"] { width: 100%; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-visible { outline: 3px solid #f5a300; outline-offset: 2px; }
+.btn {
+  font: inherit; font-weight: 600; padding: 0.65rem 1.25rem;
+  background-color: #0b5cad; color: #ffffff; border: 0; border-radius: 8px; cursor: pointer;
+}

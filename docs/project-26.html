@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARIA Widgets | Core HTML</title>
+<meta name="description" content="Project 26 of Core HTML: ARIA Widgets. HTML has no tabs and no menu. When you build one from ordinary elements, the browser has no idea what it is, so a screen">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 09 · Accessibility · Project 26 of 41</p>
+    <h1>ARIA Widgets</h1>
+    <div class="tags">
+      <span class="tag">Advanced</span>
+      <span class="chip" style="background:#fff">role</span>
+      <span class="chip" style="background:#fff">aria-selected</span>
+      <span class="chip" style="background:#fff">aria-expanded</span>
+      <span class="chip" style="background:#fff">Roving tabindex</span>
+      <span class="chip" style="background:#fff">Menu button</span>
+      <span class="chip" style="background:#fff">Topic 48</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>HTML has no tabs and no menu. When you build one from ordinary elements, the browser has no idea what it is, so a screen reader cannot tell the user there are three tabs and that the second is selected. ARIA, short for Accessible Rich Internet Applications, is a set of attributes that tell assistive technology what a widget is and what state it is in.</p>
+        <p>It describes and adds nothing else. A role does not give an element keyboard support; the script does that. This page builds the two patterns that matter most: tabs, with arrow-key movement, and a menu button with Escape and arrow keys.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/09-accessibility/26-aria-widgets/index.html</span></div>
+          <iframe src="demo/26/index.html" title="Live preview of ARIA Widgets" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/26/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-26.svg"><img src="flows/project-26.svg" alt="Flow of Project 26, ARIA Widgets, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>Labels on a machine you built yourself: the labels tell people what each part is, but they do not make the parts work.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>The authoring practices of the W3C describe each pattern in full. Prefer a native element first, a disclosure (button plus hidden list of links) second and a full ARIA widget last. Every widget you build is a keyboard, focus and announcement contract you must keep.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>Roles name the parts</b> (Input): tablist, tab and tabpanel say what the widget is made of. <span class="mono">role</span></li><li><b>States say how it is right now</b> (Work): aria-selected and aria-expanded change with every click or key press. <span class="mono">aria-selected, aria-expanded</span></li><li><b>Script supplies the behaviour</b> (Work): Arrow keys, Home, End, Escape and the focus changes are all code. ARIA gives none of them. <span class="mono">keydown</span></li><li><b>Only one tab is in the Tab order</b> (Check): The selected tab has tabindex 0 and the others -1, so Tab passes the widget once. <span class="mono">tabindex</span></li><li><b>The same widget for everyone</b> (Result): Mouse, keyboard and screen reader users get the same states and the same result. <span class="mono">press, focused</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>ARIA Widgets<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+  <span class="k">&lt;script</span> src=<span class="n">"widgets.js"</span> defer<span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span><span class="k">&gt;</span>
+    <span class="k">&lt;h1</span><span class="k">&gt;</span>ARIA Widgets<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span><span class="k">&gt;</span>
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-tabs"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-tabs"</span><span class="k">&gt;</span>Tabs<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> role=<span class="n">"tablist"</span> aria-label=<span class="n">"About this course"</span><span class="k">&gt;</span>
+        <span class="k">&lt;button</span> type=<span class="n">"button"</span> role=<span class="n">"tab"</span> id=<span class="n">"tab-1"</span> aria-selected=<span class="n">"true"</span> aria-controls=<span class="n">"panel-1"</span><span class="k">&gt;</span>Overview<span class="k">&lt;/button</span><span class="k">&gt;</span>
+        <span class="k">&lt;button</span> type=<span class="n">"button"</span> role=<span class="n">"tab"</span> id=<span class="n">"tab-2"</span> aria-selected=<span class="n">"false"</span> aria-controls=<span class="n">"panel-2"</span> tabindex=<span class="n">"-1"</span><span class="k">&gt;</span>Install<span class="k">&lt;/button</span><span class="k">&gt;</span>
+        <span class="k">&lt;button</span> type=<span class="n">"button"</span> role=<span class="n">"tab"</span> id=<span class="n">"tab-3"</span> aria-selected=<span class="n">"false"</span> aria-controls=<span class="n">"panel-3"</span> tabindex=<span class="n">"-1"</span><span class="k">&gt;</span>Usage<span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> role=<span class="n">"tabpanel"</span> id=<span class="n">"panel-1"</span> aria-labelledby=<span class="n">"tab-1"</span> tabindex=<span class="n">"0"</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>Core HTML is 41 projects, from a page that says hello to an accessible booking form.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> role=<span class="n">"tabpanel"</span> id=<span class="n">"panel-2"</span> aria-labelledby=<span class="n">"tab-2"</span> tabindex=<span class="n">"0"</span> hidden<span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>Nothing to install to learn. Open a page in a browser.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> role=<span class="n">"tabpanel"</span> id=<span class="n">"panel-3"</span> aria-labelledby=<span class="n">"tab-3"</span> tabindex=<span class="n">"0"</span> hidden<span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>Read the project, open the page, change it, and break it.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-menu"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-menu"</span><span class="k">&gt;</span>Menu button<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> class=<span class="n">"menu-wrap"</span><span class="k">&gt;</span>
+        <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn"</span> id=<span class="n">"menu-btn"</span> aria-haspopup=<span class="n">"menu"</span> aria-expanded=<span class="n">"false"</span> aria-controls=<span class="n">"menu"</span><span class="k">&gt;</span>Actions<span class="k">&lt;/button</span><span class="k">&gt;</span>
+        <span class="k">&lt;ul</span> id=<span class="n">"menu"</span> role=<span class="n">"menu"</span> aria-labelledby=<span class="n">"menu-btn"</span> hidden<span class="k">&gt;</span>
+          <span class="k">&lt;li</span> role=<span class="n">"none"</span><span class="k">&gt;</span><span class="k">&lt;button</span> type=<span class="n">"button"</span> role=<span class="n">"menuitem"</span><span class="k">&gt;</span>Copy link<span class="k">&lt;/button</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+          <span class="k">&lt;li</span> role=<span class="n">"none"</span><span class="k">&gt;</span><span class="k">&lt;button</span> type=<span class="n">"button"</span> role=<span class="n">"menuitem"</span><span class="k">&gt;</span>Rename<span class="k">&lt;/button</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+          <span class="k">&lt;li</span> role=<span class="n">"none"</span><span class="k">&gt;</span><span class="k">&lt;button</span> type=<span class="n">"button"</span> role=<span class="n">"menuitem"</span><span class="k">&gt;</span>Delete<span class="k">&lt;/button</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span> id=<span class="n">"chosen"</span> role=<span class="n">"status"</span><span class="k">&gt;</span>Nothing chosen yet.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-rule"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-rule"</span><span class="k">&gt;</span>The first rule of ARIA<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>If a native element does the job, use it. A button, a link, a details element and a dialog come with the roles, states and keyboard behaviour built in. ARIA only describes; it never adds behaviour.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.5; }
+<span class="t">header</span> { padding: 1rem; background-color: <span class="n">#00574b</span>; color: <span class="n">#ffffff</span>; }
+<span class="t">header h1</span> { margin: 0; }
+<span class="t">main</span> { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+<span class="t">h2</span> { color: <span class="n">#00574b</span>; }
+:focus-visible { outline: 3px solid <span class="n">#f5a300</span>; outline-offset: 2px; }
+<span class="t">[hidden]</span> { display: none; }
+
+<span class="c">/* Tabs: the state in the HTML (aria-selected) drives the look. */</span>
+<span class="t">[role="tablist"]</span> { display: flex; gap: 0.25rem; border-bottom: 2px solid <span class="n">#c4ccd4</span>; }
+<span class="t">[role="tab"]</span> { font: inherit; font-weight: 600; padding: 0.5rem 1rem; background-color: transparent; color: <span class="n">#1a1a1a</span>; border: 0; border-bottom: 4px solid transparent; cursor: pointer; }
+<span class="t">[role="tab"][aria-selected="true"]</span> { color: <span class="n">#00574b</span>; border-bottom-color: <span class="n">#00574b</span>; }
+<span class="t">[role="tabpanel"]</span> { padding: 0.5rem 0; }
+
+<span class="c">/* Menu button */</span>
+<span class="t">.menu-wrap</span> { position: relative; display: inline-block; }
+<span class="t">.btn</span> { font: inherit; font-weight: 600; padding: 0.5rem 1rem; background-color: <span class="n">#00574b</span>; color: <span class="n">#ffffff</span>; border: 0; border-radius: 8px; cursor: pointer; }
+<span class="t">[role="menu"]</span> { position: absolute; top: calc(100% + 0.25rem); left: 0; min-width: 10rem; margin: 0; padding: 0.25rem; list-style: none; background-color: <span class="n">#ffffff</span>; border: 2px solid <span class="n">#4a5560</span>; border-radius: 8px; z-index: 5; }
+<span class="t">[role="menuitem"]</span> { display: block; width: 100%; font: inherit; text-align: left; padding: 0.4rem 0.75rem; background-color: transparent; color: <span class="n">#1a1a1a</span>; border: 0; border-radius: 4px; cursor: pointer; }
+[role="menuitem"]:hover, [role="menuitem"]:focus { background-color: <span class="n">#e0f2ef</span>; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>role=&quot;tablist&quot; / &quot;tab&quot; / &quot;tabpanel&quot;</td><td>Name the three parts of a tab widget, so a screen reader announces &quot;tab, 2 of 3&quot;.</td></tr>
+<tr><td>aria-selected=&quot;true&quot;</td><td>Says which tab is chosen. The script flips it, and the CSS styles the selected tab from it.</td></tr>
+<tr><td>aria-controls</td><td>Says which panel a tab or button controls.</td></tr>
+<tr><td>aria-labelledby=&quot;tab-1&quot;</td><td>Names each panel by its tab.</td></tr>
+<tr><td>tabindex=&quot;-1&quot; on unselected tabs</td><td>Roving tabindex: only the selected tab is in the Tab order. Tab enters the tab list once; the arrow keys move inside it.</td></tr>
+<tr><td>ArrowRight / ArrowLeft / Home / End</td><td>The keys users of a tab list expect. The script wraps from last to first and back.</td></tr>
+<tr><td>aria-haspopup=&quot;menu&quot;</td><td>Tells a screen reader the button opens a menu.</td></tr>
+<tr><td>aria-expanded</td><td>True while the menu is open, false when closed.</td></tr>
+<tr><td>role=&quot;menu&quot; and role=&quot;menuitem&quot;</td><td>An action menu. Not for site navigation: a list of links is simpler and better there.</td></tr>
+<tr><td>role=&quot;none&quot; on li</td><td>Removes the list-item meaning, so the menu items are direct children of the menu for assistive tools.</td></tr>
+<tr><td>Escape returns focus</td><td>Closing with Escape puts focus back on the button, so keyboard users do not lose their place.</td></tr>
+<tr><td>role=&quot;status&quot;</td><td>A polite live region that announces the choice without moving focus.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/09-accessibility/26-aria-widgets/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Add a fourth tab, FAQ, with its own panel. Does the script need to change?<details class="hint"><summary>Hint</summary><p>Add a button with role=&quot;tab&quot; and a panel with role=&quot;tabpanel&quot;. The script finds tabs by role, so it needs no change.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Make the selected tab stand out more: a thicker underline in a different color, using only CSS and the aria-selected attribute.<details class="hint"><summary>Hint</summary><p>Change the [aria-selected=&quot;true&quot;] rule. State in the HTML, style in the CSS.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Open the accessibility panel in your browser dev tools and read how the tabs and the menu appear in the accessibility tree.<details class="hint"><summary>Hint</summary><p>Look for the roles, the names and the selected and expanded states.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a fourth menu item, &quot;Share&quot;. Check the arrow keys wrap correctly with four items.<details class="hint"><summary>Hint</summary><p>Copy a li with its button. The script collects all menuitems, so ArrowDown from the last goes to the first.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Change the tabs so that arrow keys only move focus, and Enter or Space selects (manual activation). When is that better?<details class="hint"><summary>Hint</summary><p>Remove selectTab from the arrow-key handler and select on click and on Enter and Space. It is better when showing a panel is slow or expensive.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Add type-ahead to the menu: pressing the letter D jumps to &quot;Delete&quot;. Then say when role=&quot;menu&quot; is the wrong choice, and what to use instead.<details class="hint"><summary>Hint</summary><p>Find the first item whose text starts with the key. Site navigation should be a button that reveals a list of links, with no menu roles at all.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 1, 2 and 4 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A button given the role button</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-role-the-element-already-has.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;button</span> type=<span class="n">"button"</span> role=<span class="n">"button"</span><span class="k">&gt;</span>Save<span class="k">&lt;/button</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The element already has that role. ARIA that repeats the native meaning adds noise and, in other cases, can override it. Use a role only when no native element fits.</p>
+        </div>
+        <div class="broken-item">
+          <h3>aria-label on an element with no role</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-label-on-a-plain-div.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> aria-label=<span class="n">"Search results"</span><span class="k">&gt;</span>Three results<span class="k">&lt;/div</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>A plain div has no role to name, so most screen readers ignore the label. Use a section, a nav or give it a role, or just write the words as visible text.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A focusable control inside aria-hidden</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-hidden-parent-focusable-child.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> aria-hidden=<span class="n">"true"</span><span class="k">&gt;</span>
+    <span class="k">&lt;button</span> type=<span class="n">"button"</span><span class="k">&gt;</span>Save<span class="k">&lt;/button</span><span class="k">&gt;</span>
+  <span class="k">&lt;/div</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>A keyboard user can Tab to a control that assistive technology says is not there. Hide a thing completely, with hidden or display: none, or not at all.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">09-accessibility/26-aria-widgets</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-25.html"><span class="k2">Previous</span><span class="v">25 Keyboard Lab</span></a>
+      <a class="navcard" href="project-27.html"><span class="k2">Next</span><span class="v">27 Contrast Checker</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

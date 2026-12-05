@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kanban Board</title>
+  <link rel="stylesheet" href="ex03.css">
+  <script src="../board.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Kanban Board</h1>
+  </header>
+  <main>
+    <p>Drag a card to another column, or use the arrow buttons on it.</p>
+    <div class="board">
+    <section class="col" aria-labelledby="h-todo">
+      <h2 id="h-todo">To do <span class="count">2</span></h2>
+      <ul class="cards" id="todo">
+        <li class="card" id="c1" draggable="true">
+          <span class="title">Write the intro</span>
+          <span class="moves">
+            <button type="button" data-dir="-1" aria-label="Move Write the intro left">&larr;</button>
+            <button type="button" data-dir="1" aria-label="Move Write the intro right">&rarr;</button>
+          </span>
+        </li>
+        <li class="card" id="c2" draggable="true">
+          <span class="title">Add a footer</span>
+          <span class="moves">
+            <button type="button" data-dir="-1" aria-label="Move Add a footer left">&larr;</button>
+            <button type="button" data-dir="1" aria-label="Move Add a footer right">&rarr;</button>
+          </span>
+        </li>
+      </ul>
+    </section>
+    <section class="col" aria-labelledby="h-doing">
+      <h2 id="h-doing">Doing <span class="count">1</span></h2>
+      <ul class="cards" id="doing">
+        <li class="card" id="c3" draggable="true">
+          <span class="title">Style the page</span>
+          <span class="moves">
+            <button type="button" data-dir="-1" aria-label="Move Style the page left">&larr;</button>
+            <button type="button" data-dir="1" aria-label="Move Style the page right">&rarr;</button>
+          </span>
+        </li>
+      </ul>
+    </section>
+    <section class="col" aria-labelledby="h-done">
+      <h2 id="h-done">Done <span class="count">1</span></h2>
+      <ul class="cards" id="done">
+        <li class="card" id="c4" draggable="true">
+          <span class="title">Pick a title</span>
+          <span class="moves">
+            <button type="button" data-dir="-1" aria-label="Move Pick a title left">&larr;</button>
+            <button type="button" data-dir="1" aria-label="Move Pick a title right">&rarr;</button>
+          </span>
+        </li>
+      </ul>
+    </section>
+    </div>
+    <p id="live" role="status">Nothing moved yet.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; line-height: 1.5; }
+
+/* The skip link waits off screen and appears when it has focus. */
+.skip { position: absolute; left: 0.5rem; top: -4rem; padding: 0.5rem 1rem; background-color: #ffffff; color: #1a1a1a; border: 2px solid #1a1a1a; border-radius: 8px; z-index: 10; }
+.skip:focus { top: 0.5rem; }
+.skip-2 { left: 14rem; }
+
+header { padding: 1rem; background-color: #4a148c; color: #ffffff; }
+header h1 { margin: 0 0 0.5rem; }
+nav ul { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+nav a { color: #ffffff; }
+main { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+h2 { color: #4a148c; }
+a { color: #0b4f9c; }
+
+/* Never remove the focus outline without putting a better one in its place. */
+:focus-visible { outline: 3px solid #f5a300; outline-offset: 2px; }
+header :focus-visible { outline-color: #ffffff; }
+
+.row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.btn { font: inherit; font-weight: 600; padding: 0.5rem 1rem; background-color: #4a148c; color: #ffffff; border: 0; border-radius: 8px; cursor: pointer; }
+input { font: inherit; padding: 0.4rem 0.6rem; border: 2px solid #4a5560; border-radius: 6px; }
+.scroller { height: 5rem; overflow: auto; border: 2px solid #4a5560; border-radius: 8px; padding: 0.5rem 1rem; }
+.panel { margin-top: 0.5rem; padding: 0.5rem 1rem; background-color: #f3eaf9; border-radius: 8px; }
+[hidden] { display: none; }

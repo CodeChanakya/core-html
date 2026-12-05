@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Page | Core HTML</title>
+<meta name="description" content="Project 38 of Core HTML: Event Page. An event page has one job: tell a person when, where and how to come, and let them sign up. It uses more kinds of elemen">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 12 · Capstones · Project 38 of 41</p>
+    <h1>Event Page</h1>
+    <div class="tags">
+      <span class="tag">Capstone</span>
+      <span class="chip" style="background:#fff">Capstone</span>
+      <span class="chip" style="background:#fff">time</span>
+      <span class="chip" style="background:#fff">Tables</span>
+      <span class="chip" style="background:#fff">details</span>
+      <span class="chip" style="background:#fff">Form controls</span>
+      <span class="chip" style="background:#fff">address</span>
+      <span class="chip" style="background:#fff">Capstone</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>An event page has one job: tell a person when, where and how to come, and let them sign up. It uses more kinds of element than a portfolio does: dates and times, a schedule table, an address, questions that fold open, and a form with radio buttons, a menu and a checkbox.</p>
+        <p>Build a page for a one-day meetup. Mark every date and time with the time element, put the schedule in a real table with a caption and headers, give the venue an address element, fold the questions away with details and make the registration form complete.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/12-capstones/38-event-page/index.html</span></div>
+          <iframe src="demo/38/index.html" title="Live preview of Event Page" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/38/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-38.svg"><img src="flows/project-38.svg" alt="Flow of Project 38, Event Page, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A notice board outside a hall: when, where, what is on, and a sign-up sheet at the bottom.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>Event pages can also carry JSON-LD with an Event type, so a search engine can show the date and place in its results. The same facts, written once for people and once for machines.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>A visitor wants to attend</b> (Input): They need the date, the place and the price quickly. <span class="mono">time, dl, address</span></li><li><b>They read the schedule</b> (Work): A table with headers lets a reader, or a screen reader, find a time and a room. <span class="mono">table, th scope</span></li><li><b>They open the questions</b> (Work): Folded answers keep the page short without hiding anything from search. <span class="mono">details, summary</span></li><li><b>The form checks itself</b> (Check): Required fields and the email type catch mistakes first. <span class="mono">required, type=&quot;email&quot;</span></li><li><b>The choices reach the echo page</b> (Result): Ticket, track and details appear as names and values. <span class="mono">pages/echo.html</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Pages That Last | Meetup on 14 March 2027<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"description"</span> content=<span class="n">"A free one-day meetup about building web pages that last, on 14 March 2027 in Pune."</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;a</span> class=<span class="n">"skip"</span> href=<span class="n">"#main"</span><span class="k">&gt;</span>Skip to content<span class="k">&lt;/a</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span> class=<span class="n">"top"</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span> class=<span class="n">"brand"</span><span class="k">&gt;</span>Pages That Last<span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;nav</span> aria-label=<span class="n">"Main"</span><span class="k">&gt;</span>
+      <span class="k">&lt;ul</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"#schedule"</span><span class="k">&gt;</span>Schedule<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"#venue"</span><span class="k">&gt;</span>Venue<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"#faq"</span><span class="k">&gt;</span>Questions<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"#register"</span><span class="k">&gt;</span>Register<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+    <span class="k">&lt;/nav</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span> id=<span class="n">"main"</span><span class="k">&gt;</span>
+    <span class="k">&lt;section</span> class=<span class="n">"hero"</span> aria-labelledby=<span class="n">"h-hero"</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span> class=<span class="n">"kicker"</span><span class="k">&gt;</span>A one-day meetup<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;h1</span> id=<span class="n">"h-hero"</span><span class="k">&gt;</span>Pages That Last<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span> class=<span class="n">"when"</span><span class="k">&gt;</span><span class="k">&lt;time</span> datetime=<span class="n">"2027-03-14"</span><span class="k">&gt;</span>Sunday 14 March 2027<span class="k">&lt;/time</span><span class="k">&gt;</span>, <span class="k">&lt;time</span> datetime=<span class="n">"09:30"</span><span class="k">&gt;</span>9:30<span class="k">&lt;/time</span><span class="k">&gt;</span> to <span class="k">&lt;time</span> datetime=<span class="n">"16:00"</span><span class="k">&gt;</span>16:00<span class="k">&lt;/time</span><span class="k">&gt;</span><span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;a</span> class=<span class="n">"btn"</span> href=<span class="n">"#register"</span><span class="k">&gt;</span>Reserve a seat<span class="k">&lt;/a</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-facts"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-facts"</span><span class="k">&gt;</span>At a glance<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;dl</span> class=<span class="n">"facts"</span><span class="k">&gt;</span>
+        <span class="k">&lt;div</span><span class="k">&gt;</span><span class="k">&lt;dt</span><span class="k">&gt;</span>Where<span class="k">&lt;/dt</span><span class="k">&gt;</span><span class="k">&lt;dd</span><span class="k">&gt;</span>Old Mill Hall, Pune<span class="k">&lt;/dd</span><span class="k">&gt;</span><span class="k">&lt;/div</span><span class="k">&gt;</span>
+        <span class="k">&lt;div</span><span class="k">&gt;</span><span class="k">&lt;dt</span><span class="k">&gt;</span>Price<span class="k">&lt;/dt</span><span class="k">&gt;</span><span class="k">&lt;dd</span><span class="k">&gt;</span>Free<span class="k">&lt;/dd</span><span class="k">&gt;</span><span class="k">&lt;/div</span><span class="k">&gt;</span>
+        <span class="k">&lt;div</span><span class="k">&gt;</span><span class="k">&lt;dt</span><span class="k">&gt;</span>Seats<span class="k">&lt;/dt</span><span class="k">&gt;</span><span class="k">&lt;dd</span><span class="k">&gt;</span>120<span class="k">&lt;/dd</span><span class="k">&gt;</span><span class="k">&lt;/div</span><span class="k">&gt;</span>
+        <span class="k">&lt;div</span><span class="k">&gt;</span><span class="k">&lt;dt</span><span class="k">&gt;</span>Language<span class="k">&lt;/dt</span><span class="k">&gt;</span><span class="k">&lt;dd</span><span class="k">&gt;</span>English<span class="k">&lt;/dd</span><span class="k">&gt;</span><span class="k">&lt;/div</span><span class="k">&gt;</span>
+      <span class="k">&lt;/dl</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> id=<span class="n">"schedule"</span> aria-labelledby=<span class="n">"h-sched"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-sched"</span><span class="k">&gt;</span>Schedule<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;div</span> class=<span class="n">"scroll"</span> tabindex=<span class="n">"0"</span><span class="k">&gt;</span>
+        <span class="k">&lt;table</span><span class="k">&gt;</span>
+          <span class="k">&lt;caption</span><span class="k">&gt;</span>Talks and breaks on the day<span class="k">&lt;/caption</span><span class="k">&gt;</span>
+          <span class="k">&lt;thead</span><span class="k">&gt;</span>
+            <span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;th</span> scope=<span class="n">"col"</span><span class="k">&gt;</span>Time<span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;th</span> scope=<span class="n">"col"</span><span class="k">&gt;</span>Session<span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;th</span> scope=<span class="n">"col"</span><span class="k">&gt;</span>Room<span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
+          <span class="k">&lt;/thead</span><span class="k">&gt;</span>
+          <span class="k">&lt;tbody</span><span class="k">&gt;</span>
+          <span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span><span class="k">&lt;time</span> datetime=<span class="n">"09:30"</span><span class="k">&gt;</span>09:30<span class="k">&lt;/time</span><span class="k">&gt;</span><span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;td</span><span class="k">&gt;</span>Doors open<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;td</span><span class="k">&gt;</span>Foyer<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
+          <span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span><span class="k">&lt;time</span> datetime=<span class="n">"10:00"</span><span class="k">&gt;</span>10:00<span class="k">&lt;/time</span><span class="k">&gt;</span><span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;td</span><span class="k">&gt;</span>Welcome and first talk<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;td</span><span class="k">&gt;</span>Hall A<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
+          <span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span><span class="k">&lt;time</span> datetime=<span class="n">"11:30"</span><span class="k">&gt;</span>11:30<span class="k">&lt;/time</span><span class="k">&gt;</span><span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;td</span><span class="k">&gt;</span>Workshop: accessible forms<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;td</span><span class="k">&gt;</span>Room 2<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
+          <span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span><span class="k">&lt;time</span> datetime=<span class="n">"13:00"</span><span class="k">&gt;</span>13:00<span class="k">&lt;/time</span><span class="k">&gt;</span><span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;td</span><span class="k">&gt;</span>Lunch<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;td</span><span class="k">&gt;</span>Foyer<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
+          <span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;th</span> scope=<span class="n">"row"</span><span class="k">&gt;</span><span class="k">&lt;time</span> datetime=<span class="n">"14:00"</span><span class="k">&gt;</span>14:00<span class="k">&lt;/time</span><span class="k">&gt;</span><span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;td</span><span class="k">&gt;</span>Panel: pages that last<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;td</span><span class="k">&gt;</span>Hall A<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
+          <span class="k">&lt;/tbody</span><span class="k">&gt;</span>
+        <span class="k">&lt;/table</span><span class="k">&gt;</span>
+      <span class="k">&lt;/div</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> id=<span class="n">"venue"</span> aria-labelledby=<span class="n">"h-venue"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-venue"</span><span class="k">&gt;</span>Venue<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;address</span><span class="k">&gt;</span>Old Mill Hall<span class="k">&lt;br</span><span class="k">&gt;</span>12 River Road<span class="k">&lt;br</span><span class="k">&gt;</span>Pune 411001<span class="k">&lt;/address</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>Step-free entrance on the east side. Quiet room on the first floor. The nearest bus stop is Mill Gate, two minutes on foot.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> id=<span class="n">"faq"</span> aria-labelledby=<span class="n">"h-faq"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-faq"</span><span class="k">&gt;</span>Questions<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;details</span><span class="k">&gt;</span>
+        <span class="k">&lt;summary</span><span class="k">&gt;</span>Do I need to bring anything?<span class="k">&lt;/summary</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>Only a laptop if you want to join the workshop. Power sockets are at every table.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;/details</span><span class="k">&gt;</span>
+      <span class="k">&lt;details</span><span class="k">&gt;</span>
+        <span class="k">&lt;summary</span><span class="k">&gt;</span>Will the talks be recorded?<span class="k">&lt;/summary</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>Yes. Videos with captions will be posted within a week.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;/details</span><span class="k">&gt;</span>
+      <span class="k">&lt;details</span><span class="k">&gt;</span>
+        <span class="k">&lt;summary</span><span class="k">&gt;</span>Is food provided?<span class="k">&lt;/summary</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>Lunch is included. Tell us about dietary needs when you register.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;/details</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> id=<span class="n">"register"</span> aria-labelledby=<span class="n">"h-reg"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-reg"</span><span class="k">&gt;</span>Register<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;form</span> action=<span class="n">"pages/echo.html"</span> method=<span class="n">"get"</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span> for=<span class="n">"name"</span><span class="k">&gt;</span>Your name<span class="k">&lt;/label</span><span class="k">&gt;</span>
+          <span class="k">&lt;input</span> type=<span class="n">"text"</span> id=<span class="n">"name"</span> name=<span class="n">"name"</span> autocomplete=<span class="n">"name"</span> required<span class="k">&gt;</span>
+        <span class="k">&lt;/p</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span> for=<span class="n">"email"</span><span class="k">&gt;</span>Email address<span class="k">&lt;/label</span><span class="k">&gt;</span>
+          <span class="k">&lt;input</span> type=<span class="n">"email"</span> id=<span class="n">"email"</span> name=<span class="n">"email"</span> autocomplete=<span class="n">"email"</span> required<span class="k">&gt;</span>
+        <span class="k">&lt;/p</span><span class="k">&gt;</span>
+        <span class="k">&lt;fieldset</span><span class="k">&gt;</span>
+          <span class="k">&lt;legend</span><span class="k">&gt;</span>Ticket<span class="k">&lt;/legend</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span> class=<span class="n">"choice"</span><span class="k">&gt;</span><span class="k">&lt;input</span> type=<span class="n">"radio"</span> name=<span class="n">"ticket"</span> value=<span class="n">"standard"</span> checked<span class="k">&gt;</span> Standard<span class="k">&lt;/label</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span> class=<span class="n">"choice"</span><span class="k">&gt;</span><span class="k">&lt;input</span> type=<span class="n">"radio"</span> name=<span class="n">"ticket"</span> value=<span class="n">"student"</span><span class="k">&gt;</span> Student<span class="k">&lt;/label</span><span class="k">&gt;</span>
+        <span class="k">&lt;/fieldset</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span> for=<span class="n">"track"</span><span class="k">&gt;</span>Afternoon track<span class="k">&lt;/label</span><span class="k">&gt;</span>
+          <span class="k">&lt;select</span> id=<span class="n">"track"</span> name=<span class="n">"track"</span><span class="k">&gt;</span>
+            <span class="k">&lt;option</span> value=<span class="n">"panel"</span><span class="k">&gt;</span>Panel: pages that last<span class="k">&lt;/option</span><span class="k">&gt;</span>
+            <span class="k">&lt;option</span> value=<span class="n">"workshop"</span><span class="k">&gt;</span>Workshop: accessible forms<span class="k">&lt;/option</span><span class="k">&gt;</span>
+          <span class="k">&lt;/select</span><span class="k">&gt;</span>
+        <span class="k">&lt;/p</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span> class=<span class="n">"choice"</span><span class="k">&gt;</span><span class="k">&lt;input</span> type=<span class="n">"checkbox"</span> name=<span class="n">"updates"</span> value=<span class="n">"yes"</span><span class="k">&gt;</span> Send me news of the next meetup<span class="k">&lt;/label</span><span class="k">&gt;</span>
+        <span class="k">&lt;/p</span><span class="k">&gt;</span>
+        <span class="k">&lt;button</span> type=<span class="n">"submit"</span> class=<span class="n">"btn"</span><span class="k">&gt;</span>Reserve my seat<span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;/form</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+  <span class="k">&lt;footer</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>Pages That Last is run by volunteers. Questions? Write to the address on the registration page.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;/footer</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">html</span> { scroll-behavior: smooth; }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.6; }
+<span class="t">a</span> { color: <span class="n">#8a2b0b</span>; }
+:focus-visible { outline: 3px solid <span class="n">#f5a300</span>; outline-offset: 2px; }
+<span class="t">.skip</span> { position: absolute; left: 0.5rem; top: -4rem; background-color: <span class="n">#ffffff</span>; color: <span class="n">#1a1a1a</span>; padding: 0.5rem 1rem; border: 2px solid <span class="n">#1a1a1a</span>; z-index: 10; }
+.skip:focus { top: 0.5rem; }
+
+<span class="t">.top</span> { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.75rem 1rem; background-color: <span class="n">#3b1a0a</span>; }
+<span class="t">.brand</span> { margin: 0; color: <span class="n">#ffffff</span>; font-weight: 700; font-size: 1.25rem; }
+<span class="t">.top ul</span> { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+<span class="t">.top a</span> { color: <span class="n">#ffffff</span>; }
+
+<span class="t">main</span> { max-width: 52rem; margin: 0 auto; padding: 0 1rem; }
+<span class="t">section</span> { padding: 1.5rem 0; scroll-margin-top: 4rem; }
+<span class="t">h1</span> { font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; margin: 0 0 0.5rem; }
+<span class="t">h2</span> { color: <span class="n">#3b1a0a</span>; margin-top: 0; }
+<span class="t">.hero</span> { padding: 3rem 0 2rem; }
+<span class="t">.kicker</span> { margin: 0; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; color: <span class="n">#8a2b0b</span>; }
+<span class="t">.when</span> { font-size: 1.25rem; }
+<span class="t">.btn</span> { display: inline-block; font: inherit; font-weight: 600; padding: 0.6rem 1.25rem; background-color: <span class="n">#8a2b0b</span>; color: <span class="n">#ffffff</span>; border: 2px solid <span class="n">#8a2b0b</span>; border-radius: 8px; text-decoration: none; cursor: pointer; }
+
+<span class="t">.facts</span> { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem; margin: 0; }
+<span class="t">.facts div</span> { background-color: <span class="n">#fbf0e8</span>; border-radius: 8px; padding: 0.5rem 0.75rem; }
+<span class="t">.facts dt</span> { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+<span class="t">.facts dd</span> { margin: 0; font-size: 1.25rem; font-weight: 700; }
+
+<span class="t">.scroll</span> { overflow-x: auto; }
+<span class="t">table</span> { border-collapse: collapse; width: 100%; min-width: 30rem; }
+<span class="t">caption</span> { text-align: left; font-weight: 600; padding-bottom: 0.5rem; }
+<span class="t">th, td</span> { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid <span class="n">#d9c9bd</span>; }
+<span class="t">thead th</span> { background-color: <span class="n">#3b1a0a</span>; color: <span class="n">#ffffff</span>; }
+<span class="t">address</span> { font-style: normal; font-weight: 600; margin-bottom: 0.75rem; }
+
+<span class="t">details</span> { border: 1px solid <span class="n">#d9c9bd</span>; border-radius: 8px; padding: 0.5rem 0.75rem; margin-bottom: 0.5rem; }
+<span class="t">summary</span> { cursor: pointer; font-weight: 600; }
+
+<span class="t">form</span> { max-width: 32rem; }
+<span class="t">label</span> { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+<span class="t">.choice</span> { font-weight: 400; display: flex; align-items: center; gap: 0.5rem; }
+<span class="t">input[type="text"], input[type="email"], select</span> { width: 100%; font: inherit; padding: 0.5rem 0.6rem; border: 2px solid <span class="n">#4a5560</span>; border-radius: 6px; }
+<span class="t">input[type="radio"], input[type="checkbox"]</span> { width: 1.25rem; height: 1.25rem; }
+<span class="t">fieldset</span> { border: 2px solid <span class="n">#d9c9bd</span>; border-radius: 8px; margin: 0 0 1rem; }
+<span class="t">footer</span> { padding: 1.5rem 1rem; text-align: center; background-color: <span class="n">#fbf0e8</span>; }
+<span class="t">footer p</span> { margin: 0; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;time datetime=&quot;2027-03-14&quot;&gt;</td><td>The text is for people. The datetime value is for machines, in a fixed format, so calendars and search engines can read it.</td></tr>
+<tr><td>&lt;dl class=&quot;facts&quot;&gt;</td><td>A description list: a term and its value. It fits facts such as Where and Price.</td></tr>
+<tr><td>&lt;caption&gt;</td><td>The title of a table. A screen reader reads it when it reaches the table.</td></tr>
+<tr><td>&lt;th scope=&quot;col&quot;&gt; and &lt;th scope=&quot;row&quot;&gt;</td><td>Say which cells are headers for the column below and for the row beside. A screen reader reads the header with each cell.</td></tr>
+<tr><td>&lt;div class=&quot;scroll&quot; tabindex=&quot;0&quot;&gt;</td><td>Lets a wide table scroll sideways inside its own box instead of pushing the whole page wider. tabindex makes the box reachable by keyboard.</td></tr>
+<tr><td>&lt;address&gt;</td><td>Contact or location details for the page. The browser keeps the line breaks you write with br.</td></tr>
+<tr><td>&lt;details&gt; and &lt;summary&gt;</td><td>A folding block with no script. The summary is the always-visible line, and the open attribute is added when it is open.</td></tr>
+<tr><td>&lt;fieldset&gt; and &lt;legend&gt;</td><td>Group related controls. The legend names the group, so &quot;Standard&quot; is announced with &quot;Ticket&quot;.</td></tr>
+<tr><td>&lt;input type=&quot;radio&quot; name=&quot;ticket&quot;&gt;</td><td>Radio buttons that share a name are one choice: selecting one clears the others.</td></tr>
+<tr><td>&lt;select&gt; and &lt;option&gt;</td><td>A menu. The value of the chosen option is what gets sent.</td></tr>
+<tr><td>&lt;input type=&quot;checkbox&quot;&gt;</td><td>Sent only when ticked. An unticked box leaves no trace in the echo page.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/12-capstones/38-event-page/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Change the date, venue and name to an event of your own. Which attributes must change besides the text?<details class="hint"><summary>Hint</summary><p>The datetime attributes on every time element, the title and the description. A date that says one thing in the text and another in datetime is a bug.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Open each question with the keyboard. Which keys work?<details class="hint"><summary>Hint</summary><p>Tab to the summary, then Enter or Space. No script is needed.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Change the table header colour in the CSS and check the white text still reads well.<details class="hint"><summary>Hint</summary><p>Change the background of thead th. Keep contrast at 4.5 to 1 or better.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a closing session at 15:30 to the schedule.<details class="hint"><summary>Hint</summary><p>Add a row to tbody with a th scope=&quot;row&quot; containing a time element, then the session and room.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a text area to the form for dietary needs, with a label and a hint.<details class="hint"><summary>Hint</summary><p>A label, a textarea named diet, and a short hint tied to it with aria-describedby.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Make the schedule turn into a stacked list on narrow screens without losing the header relationships.<details class="hint"><summary>Hint</summary><p>Keep the table markup. Use CSS display changes with data-label attributes and check the result with a screen reader.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 3 and 4 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A table with no head, no body and no header cells</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-table-without-sections.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Schedule<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;table</span><span class="k">&gt;</span>
+    <span class="k">&lt;caption</span><span class="k">&gt;</span>Talks<span class="k">&lt;/caption</span><span class="k">&gt;</span>
+    <span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;td</span><span class="k">&gt;</span>Time<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
+  <span class="k">&lt;/table</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The browser draws it, but the rows are not in a tbody and nothing is marked as a header, so a screen reader cannot say which column a cell belongs to. Use thead, tbody and th with scope.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A summary outside a details element</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-summary-outside-details.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Questions<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;summary</span><span class="k">&gt;</span>Is lunch included?<span class="k">&lt;/summary</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>A summary only works as the first child of details. On its own it does nothing and is not announced as a control.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A radio button with no label</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-radio-without-label.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;form</span> action=<span class="n">"pages/echo.html"</span><span class="k">&gt;</span>
+    <span class="k">&lt;input</span> type=<span class="n">"radio"</span> name=<span class="n">"ticket"</span> value=<span class="n">"standard"</span><span class="k">&gt;</span>
+  <span class="k">&lt;/form</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>A screen reader says &quot;radio button, not checked&quot; and nothing about what it chooses.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">12-capstones/38-event-page</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-37.html"><span class="k2">Previous</span><span class="v">37 Portfolio Site</span></a>
+      <a class="navcard" href="project-39.html"><span class="k2">Next</span><span class="v">39 Product Landing Page</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

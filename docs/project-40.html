@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation Site | Core HTML</title>
+<meta name="description" content="Project 40 of Core HTML: Documentation Site. Documentation is a site, not a page: several pages that share a layout, tell the reader where they are, and let them mov">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 12 · Capstones · Project 40 of 41</p>
+    <h1>Documentation Site</h1>
+    <div class="tags">
+      <span class="tag">Capstone</span>
+      <span class="chip" style="background:#fff">Capstone</span>
+      <span class="chip" style="background:#fff">Multi-page site</span>
+      <span class="chip" style="background:#fff">Navigation</span>
+      <span class="chip" style="background:#fff">Breadcrumbs</span>
+      <span class="chip" style="background:#fff">Code blocks</span>
+      <span class="chip" style="background:#fff">aria-current</span>
+      <span class="chip" style="background:#fff">Capstone</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>Documentation is a site, not a page: several pages that share a layout, tell the reader where they are, and let them move forward and back. The reader came with a question and wants the answer fast, so structure matters more here than decoration.</p>
+        <p>Build a four-page site for a made-up tool. Every page has the same header, the same side navigation with the current page marked, and previous and next links. The Usage page adds a table of contents, a table of options and code blocks.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/12-capstones/40-documentation-site/index.html</span></div>
+          <iframe src="demo/40/index.html" title="Live preview of Documentation Site" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/40/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-40.svg"><img src="flows/project-40.svg" alt="Flow of Project 40, Documentation Site, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A guidebook with tabs: every page has the same margin and the same tabs, a finger marks where you are, and the bottom of each page points to the next.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>A large documentation site is made by a static site generator. It is a build step with templates, but its output is the same plain HTML you wrote here, so everything you learned about structure still decides how good it is.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>A reader arrives with a question</b> (Input): Often from a search engine, on any page, not the home page. <span class="mono">title, h1</span></li><li><b>The layout tells them where they are</b> (Work): Side navigation with the current page marked, and a breadcrumb. <span class="mono">aria-current, breadcrumb</span></li><li><b>They jump to the answer</b> (Work): A table of contents links to the headings, and the target is highlighted. <span class="mono">ids, :target</span></li><li><b>Every link must lead somewhere</b> (Check): Click every link and every table-of-contents entry. A dead one leads nowhere. <span class="mono">links</span></li><li><b>They move on with previous and next</b> (Result): Each page ends with a way forward and back. <span class="mono">rel=&quot;prev&quot;, rel=&quot;next&quot;</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Tidy, a folder cleaner | Tidy docs<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;a</span> class=<span class="n">"skip"</span> href=<span class="n">"#content"</span><span class="k">&gt;</span>Skip to content<span class="k">&lt;/a</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span> class=<span class="n">"top"</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span> class=<span class="n">"brand"</span><span class="k">&gt;</span>Tidy docs<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> class=<span class="n">"layout"</span><span class="k">&gt;</span>
+    <span class="k">&lt;nav</span> aria-label=<span class="n">"Documentation"</span> class=<span class="n">"side"</span><span class="k">&gt;</span>
+      <span class="k">&lt;ul</span><span class="k">&gt;</span>
+          <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"index.html"</span> aria-current=<span class="n">"page"</span><span class="k">&gt;</span>Home<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+          <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"pages/install.html"</span><span class="k">&gt;</span>Install<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+          <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"pages/usage.html"</span><span class="k">&gt;</span>Usage<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+          <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"pages/trouble.html"</span><span class="k">&gt;</span>Troubleshooting<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+    <span class="k">&lt;/nav</span><span class="k">&gt;</span>
+    <span class="k">&lt;main</span> id=<span class="n">"content"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h1</span><span class="k">&gt;</span>Tidy, a folder cleaner<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>Tidy sorts a messy folder into tidy ones by file type. It never deletes anything and it can undo its last run.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"quick"</span><span class="k">&gt;</span>Quick start<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;pre</span> tabindex=<span class="n">"0"</span><span class="k">&gt;</span><span class="k">&lt;code</span><span class="k">&gt;</span>tidy ~/Downloads --dry-run
+tidy ~/Downloads<span class="k">&lt;/code</span><span class="k">&gt;</span><span class="k">&lt;/pre</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>The first command only shows what would move. The second does it. Read <span class="k">&lt;a</span> href=<span class="n">"pages/install.html"</span><span class="k">&gt;</span>Install<span class="k">&lt;/a</span><span class="k">&gt;</span> first if the command is not found.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+      <span class="k">&lt;nav</span> aria-label=<span class="n">"Pages"</span> class=<span class="n">"pager"</span><span class="k">&gt;</span>
+        <span class="k">&lt;span</span><span class="k">&gt;</span><span class="k">&lt;/span</span><span class="k">&gt;</span>
+        <span class="k">&lt;a</span> rel=<span class="n">"next"</span> href=<span class="n">"pages/install.html"</span><span class="k">&gt;</span>Next: Install<span class="k">&lt;/a</span><span class="k">&gt;</span>
+      <span class="k">&lt;/nav</span><span class="k">&gt;</span>
+    <span class="k">&lt;/main</span><span class="k">&gt;</span>
+  <span class="k">&lt;/div</span><span class="k">&gt;</span>
+  <span class="k">&lt;footer</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>Tidy is a made-up tool used to teach page building.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;/footer</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.6; }
+<span class="t">a</span> { color: <span class="n">#0b5cad</span>; }
+:focus-visible { outline: 3px solid <span class="n">#f5a300</span>; outline-offset: 2px; }
+<span class="t">code</span> { font-family: ui-monospace, Consolas, monospace; background-color: <span class="n">#eef1f4</span>; padding: 0.1rem 0.3rem; border-radius: 4px; }
+<span class="t">pre</span> { background-color: <span class="n">#14213d</span>; color: <span class="n">#f1f4f8</span>; padding: 0.75rem 1rem; border-radius: 8px; overflow-x: auto; }
+<span class="t">pre code</span> { background: none; padding: 0; color: inherit; }
+<span class="t">.skip</span> { position: absolute; left: 0.5rem; top: -4rem; background-color: <span class="n">#ffffff</span>; color: <span class="n">#1a1a1a</span>; padding: 0.5rem 1rem; border: 2px solid <span class="n">#1a1a1a</span>; z-index: 10; }
+.skip:focus { top: 0.5rem; }
+
+<span class="t">.top</span> { padding: 0.75rem 1rem; background-color: <span class="n">#14213d</span>; }
+<span class="t">.brand</span> { margin: 0; color: <span class="n">#ffffff</span>; font-weight: 800; font-size: 1.25rem; }
+<span class="t">.layout</span> { display: grid; grid-template-columns: 1fr; gap: 1rem; max-width: 60rem; margin: 0 auto; padding: 1rem; }
+@media (min-width: 700px) { .layout { grid-template-columns: 13rem 1fr; align-items: start; } }
+
+<span class="t">.side ul</span> { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem; }
+@media (min-width: 700px) { .side ul { flex-direction: column; } }
+<span class="t">.side a</span> { display: block; padding: 0.4rem 0.75rem; border-radius: 6px; color: <span class="n">#14213d</span>; text-decoration: none; }
+.side a:hover { background-color: <span class="n">#eef1f4</span>; }
+<span class="t">.side a[aria-current="page"]</span> { background-color: <span class="n">#14213d</span>; color: <span class="n">#ffffff</span>; font-weight: 600; }
+
+<span class="t">main</span> { min-width: 0; }
+<span class="t">h1</span> { margin-top: 0; }
+<span class="t">h2</span> { margin-top: 2rem; scroll-margin-top: 1rem; }
+<span class="t">.crumbs ol</span> { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0 0 1rem; gap: 0.5rem; }
+.crumbs li + li::before { content: "/"; margin-right: 0.5rem; color: <span class="n">#4a5560</span>; }
+<span class="t">.toc</span> { border: 1px solid <span class="n">#c4ccd4</span>; border-radius: 8px; padding: 0.5rem 1rem; margin-bottom: 1rem; }
+<span class="t">.toc-title</span> { margin: 0; font-weight: 700; }
+<span class="t">.toc ul</span> { margin: 0.25rem 0; padding-left: 1.25rem; }
+:target { background-color: <span class="n">#fff6d6</span>; }
+
+<span class="t">.scroll</span> { overflow-x: auto; }
+<span class="t">table</span> { border-collapse: collapse; width: 100%; min-width: 28rem; }
+<span class="t">caption</span> { text-align: left; font-weight: 600; padding-bottom: 0.5rem; }
+<span class="t">th, td</span> { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid <span class="n">#c4ccd4</span>; }
+<span class="t">thead th</span> { background-color: <span class="n">#eef1f4</span>; }
+<span class="t">.pager</span> { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid <span class="n">#c4ccd4</span>; }
+<span class="t">footer</span> { padding: 1.5rem 1rem; text-align: center; background-color: <span class="n">#eef1f4</span>; }
+<span class="t">footer p</span> { margin: 0; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;nav aria-label=&quot;Documentation&quot;&gt;</td><td>The side navigation. The label tells a screen reader user which of the three navigations on the page this is.</td></tr>
+<tr><td>aria-current=&quot;page&quot;</td><td>Marks the link to the page you are on. A screen reader says &quot;current page&quot;, and the CSS uses the attribute to style it, so the two cannot disagree.</td></tr>
+<tr><td>&lt;nav aria-label=&quot;Breadcrumb&quot;&gt; with &lt;ol&gt;</td><td>An ordered list of where you are: Home, then this page. The last item is text, not a link.</td></tr>
+<tr><td>&lt;nav aria-label=&quot;On this page&quot;&gt;</td><td>A table of contents made of links to the ids of the headings below.</td></tr>
+<tr><td>:target</td><td>The element a link jumped to. A light background shows the reader where they landed.</td></tr>
+<tr><td>scroll-margin-top</td><td>Keeps a heading clear of the top edge after a jump.</td></tr>
+<tr><td>&lt;pre tabindex=&quot;0&quot;&gt;&lt;code&gt;</td><td>A code block. pre keeps the line breaks, code says it is code, and tabindex lets a keyboard user scroll a wide line.</td></tr>
+<tr><td>&lt;div class=&quot;scroll&quot; tabindex=&quot;0&quot;&gt;</td><td>A table that is wider than a phone scrolls inside its own box instead of widening the page.</td></tr>
+<tr><td>rel=&quot;prev&quot; and rel=&quot;next&quot;</td><td>Tell browsers and search engines which pages come before and after this one.</td></tr>
+<tr><td>grid-template-columns: 13rem 1fr</td><td>A narrow side column and a wide content column from 700 pixels up. On a phone the navigation sits above the content.</td></tr>
+<tr><td>min-width: 0 on main</td><td>Lets the content shrink inside the grid, so a wide code block scrolls and does not stretch the page.</td></tr>
+<tr><td>href=&quot;../index.html&quot;</td><td>Pages in the pages folder go up one folder to find the home page and the stylesheet.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/12-capstones/40-documentation-site/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Change the tool name and the three commands to a tool you know. Which pages need to change?<details class="hint"><summary>Hint</summary><p>All four pages: the title, the h1 and the footer on each, plus the brand in the header.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Use only the keyboard to get from the Home page to the options table. How many Tab presses does it take, and which would you remove?<details class="hint"><summary>Hint</summary><p>Skip link, five sidebar stops, then content. The skip link is what lets you avoid the sidebar.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Change the colour of the current page in the side navigation.<details class="hint"><summary>Hint</summary><p>Change the background of .side a[aria-current=&quot;page&quot;]. Keep white text readable.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a Quick start code block to the home page with two more commands.<details class="hint"><summary>Hint</summary><p>Add a pre with tabindex and a code element. Keep each line short, and check it at 320 pixels.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a fifth page, Glossary, to every sidebar and to the previous and next links.<details class="hint"><summary>Hint</summary><p>Make the page, add its link to all five navs, and update the pager of Troubleshooting and the new page.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Make the table of contents on the Usage page follow the reader down the page. What could go wrong on a small screen?<details class="hint"><summary>Hint</summary><p>position: sticky with top. On a phone it can cover the text, so turn it off below 700 pixels.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 3 and 4 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A next link to a page that does not exist</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-dead-link.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Install Tidy<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;a</span> rel=<span class="n">"next"</span> href=<span class="n">"usage-guide.html"</span><span class="k">&gt;</span>Next: Usage<span class="k">&lt;/a</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The link looks right and leads to an error. On a documentation site a dead link sends a reader away from the answer.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A table of contents link to a heading that does not exist</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-dead-anchor.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Use Tidy<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;a</span> href=<span class="n">"#options"</span><span class="k">&gt;</span>Options<span class="k">&lt;/a</span><span class="k">&gt;</span>
+  <span class="k">&lt;h2</span> id=<span class="n">"option"</span><span class="k">&gt;</span>Options<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The link says #options and the heading id is option. The page does not move, and nothing says why.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A role that the element already has</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-nav-without-label.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;nav</span> role=<span class="n">"navigation"</span> aria-label=<span class="n">"Documentation"</span><span class="k">&gt;</span>
+    <span class="k">&lt;a</span> href=<span class="n">"index.html"</span><span class="k">&gt;</span>Home<span class="k">&lt;/a</span><span class="k">&gt;</span>
+  <span class="k">&lt;/nav</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>nav already is a navigation landmark. The extra role changes nothing and shows the author did not know.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">12-capstones/40-documentation-site</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-39.html"><span class="k2">Previous</span><span class="v">39 Product Landing Page</span></a>
+      <a class="navcard" href="project-41.html"><span class="k2">Next</span><span class="v">41 Accessible Booking Form</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

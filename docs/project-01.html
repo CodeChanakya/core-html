@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My First Page | Core HTML</title>
+<meta name="description" content="Project 1 of Core HTML: My First Page. You want a page that opens in a browser and says something. Nobody has to install anything for that: a web page is a pla">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 01 · Foundations · Project 01 of 41</p>
+    <h1>My First Page</h1>
+    <div class="tags">
+      <span class="tag">Beginner</span>
+      <span class="chip" style="background:#fff">What HTML is</span>
+      <span class="chip" style="background:#fff">How a browser reads it</span>
+      <span class="chip" style="background:#fff">Tags and text</span>
+      <span class="chip" style="background:#fff">Topics 1 to 3</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>You want a page that opens in a browser and says something. Nobody has to install anything for that: a web page is a plain text file, and the browser turns the text into what you see.</p>
+        <p>This is the smallest page that is still correct. It has the frame every HTML page needs, one heading and two paragraphs. Once you can read these twelve lines, you can read the start of any page on the web.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/01-foundations/01-my-first-page/index.html</span></div>
+          <iframe src="demo/01/index.html" title="Live preview of My First Page" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/01/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-01.svg"><img src="flows/project-01.svg" alt="Flow of Project 01, My First Page, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A recipe card for the browser: it reads your text from top to bottom and draws exactly what each tag says.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>Browsers do not reject bad HTML. The parsing rules in the HTML standard say how to repair every kind of mistake, so every browser repairs it the same way.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>You write a text file</b> (Input): A file ending in .html holds plain text with tags such as h1 and p written in angle brackets. <span class="mono">index.html</span></li><li><b>The browser reads the head</b> (Work): It takes the title for the tab and the character set for decoding, and shows none of it on the page. <span class="mono">&lt;head&gt;</span></li><li><b>The doctype picks the mode</b> (Check): The first line makes the browser use modern, standards mode instead of an old compatibility mode. <span class="mono">&lt;!DOCTYPE html&gt;</span></li><li><b>The browser draws the body</b> (Work): Headings get big text, paragraphs get space around them and long lines wrap to the window. <span class="mono">&lt;body&gt;</span></li><li><b>A page you can see</b> (Result): One heading and two paragraphs, titled My First Page on the tab. <span class="mono">browser window</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>My First Page<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Hello, web<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>This is my first web page. A browser reads the text in this file and draws what it describes.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>Change any word here, save the file, and reload the tab to see it change.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;!DOCTYPE html&gt;</td><td>Tells the browser this is a modern HTML page. Without it, browsers fall back to an old compatibility mode and lay things out differently. It always goes on the first line.</td></tr>
+<tr><td>&lt;html lang=&quot;en&quot;&gt;</td><td>The root element: everything else lives inside it. The lang attribute names the language of the page, which helps screen readers pick the right voice and helps search engines and translation tools.</td></tr>
+<tr><td>&lt;head&gt; ... &lt;/head&gt;</td><td>Information about the page that is not shown on the page itself: its title, its character set, links to style sheets.</td></tr>
+<tr><td>&lt;meta charset=&quot;utf-8&quot;&gt;</td><td>Says how the bytes in the file map to characters. UTF-8 covers every language and emoji. Keep it near the top of the head so the browser knows early.</td></tr>
+<tr><td>&lt;title&gt;My First Page&lt;/title&gt;</td><td>The text on the browser tab, in bookmarks and in search results. It is not drawn inside the page.</td></tr>
+<tr><td>&lt;body&gt; ... &lt;/body&gt;</td><td>Everything the visitor sees goes here.</td></tr>
+<tr><td>&lt;h1&gt;Hello, web&lt;/h1&gt;</td><td>A level-1 heading: the main title of the page. Use one per page.</td></tr>
+<tr><td>&lt;p&gt;...&lt;/p&gt;</td><td>A paragraph. Browsers add space above and below each one, and wrap the text to fit the window.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/01-foundations/01-my-first-page/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Change the title and the heading to your own name, and reload the tab.<details class="hint"><summary>Hint</summary><p>The title and the heading are two different places. Change both.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add a third paragraph that says where you live.<details class="hint"><summary>Hint</summary><p>Copy one of the p lines. A paragraph is just p, text, closing p.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add an h2 heading called &quot;About me&quot; above the new paragraph.<details class="hint"><summary>Hint</summary><p>h2 is one level below h1. Headings and paragraphs sit side by side inside the body.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Make one word in the first paragraph bold and another one italic, using the elements meant for that.<details class="hint"><summary>Hint</summary><p>Look at strong and em. They also say something about meaning, not only looks.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a comment above the heading that explains what the heading is for. Check that the comment does not appear on the page.<details class="hint"><summary>Hint</summary><p>A comment starts with an angle bracket, an exclamation mark and two dashes, and ends with two dashes and an angle bracket.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Write a page in another language. Set lang to match, and check that the characters show up correctly.<details class="hint"><summary>Hint</summary><p>lang takes a short code like &quot;hi&quot;, &quot;es&quot; or &quot;fr&quot;. The meta charset line is what makes accented letters and other scripts safe.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 1, 3 and 4 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A paragraph that is never closed</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-unclosed-paragraph.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Hello, web<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span><span class="k">&lt;strong</span><span class="k">&gt;</span>This text is bold and the strong tag is never closed.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The strong element is opened inside the paragraph and the paragraph is closed first. Browsers quietly repair this, which is why the mistake can go unnoticed: every later line may turn bold.</p>
+        </div>
+        <div class="broken-item">
+          <h3>The doctype line is missing</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-no-doctype.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Hello, web<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>Without the doctype, browsers switch to quirks mode, an old compatibility layout. Most pages still look fine, until a margin or a box size is quietly different.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A title element with nothing in it</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-empty-title.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span><span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Hello, web<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The tab shows the file name instead of a title, bookmarks are unnamed and search results have nothing to show.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">01-foundations/01-my-first-page</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-02.html"><span class="k2">Next</span><span class="v">02 Anatomy of a Page</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

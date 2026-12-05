@@ -1,0 +1,40 @@
+body {
+  font-family: system-ui, sans-serif;
+  color: #1a1a1a;
+  max-width: 44rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+h1, h2 { color: #0b3d5c; }
+.row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+
+/* One class for every button-shaped control, whether it is a button or a link. */
+.btn {
+  display: inline-block;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.6rem 1.1rem;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary { background-color: #0b5cad; color: #ffffff; }
+.secondary { background-color: #ffffff; color: #0b3d5c; border-color: #0b3d5c; }
+.danger { background-color: #b3261e; color: #ffffff; }
+.icon { width: 2.75rem; padding: 0.6rem 0; }
+
+/* States: hover for the mouse, focus-visible for the keyboard, active while pressed. */
+.btn:hover { filter: brightness(1.12); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible {
+  outline: 3px solid #f5a300;
+  outline-offset: 2px;
+}
+
+/* A disabled button cannot be clicked or focused. */
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

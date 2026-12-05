@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Popover Help</title>
+  <link rel="stylesheet" href="ex04.css">
+</head>
+<body>
+  <header>
+    <h1>Popover Help</h1>
+  </header>
+  <main>
+    <p>Help bubbles with no JavaScript. The browser opens them, closes them, handles Escape and returns focus.</p>
+
+    <section aria-labelledby="h-auto">
+      <h2 id="h-auto">Help bubbles</h2>
+      <p>These close on Escape, or when you click anywhere else. Opening one closes the other.</p>
+      <p>
+        <button type="button" class="btn" id="b-html" popovertarget="tip-html">What is HTML?</button>
+      </p>
+      <div id="tip-html" popover="manual">
+        <h3>HTML</h3>
+        <p>The language that gives a web page its structure: headings, paragraphs, links, images and forms.</p>
+        <button type="button" class="btn" popovertarget="tip-html" popovertargetaction="hide">Close</button>
+      </div>
+      <p>
+        <button type="button" class="btn" id="b-css" popovertarget="tip-css">What is CSS?</button>
+      </p>
+      <div id="tip-css" popover>
+        <h3>CSS</h3>
+        <p>The language that says how that structure looks: colors, sizes, spacing and layout.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-manual">
+      <h2 id="h-manual">A notice that stays</h2>
+      <p>This one stays open until you close it, even if you click elsewhere.</p>
+      <p>
+        <button type="button" class="btn" id="b-notice" popovertarget="notice">Show notice</button>
+      </p>
+      <div id="notice" popover="manual">
+        <h3>New in this version</h3>
+        <p>Every project now has a Fix It exercise.</p>
+        <button type="button" class="btn" id="b-close" popovertarget="notice" popovertargetaction="hide">Close</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

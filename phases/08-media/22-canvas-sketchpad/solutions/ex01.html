@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canvas Sketchpad</title>
+  <link rel="stylesheet" href="ex01.css">
+  <script src="../sketch.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Canvas Sketchpad</h1>
+  </header>
+  <main>
+    <p>Drag on the white area to draw. A canvas is a grid of pixels; the page paints on it with a script.</p>
+
+    <canvas id="pad" width="400" height="240">
+      Your browser does not support the canvas element, so the sketchpad is not available.
+    </canvas>
+
+    <div class="tools" role="group" aria-label="Drawing tools">
+      <button type="button" class="swatch" data-color="#1a1a1a" aria-pressed="true">Black</button>
+      <button type="button" class="swatch" data-color="#c62828" aria-pressed="false">Red</button>
+      <button type="button" class="swatch" data-color="#1565c0" aria-pressed="false">Blue</button>
+      <label for="size">Brush size</label>
+      <input type="range" id="size" min="1" max="30" value="8">
+      <output id="size-out" for="size">8</output>
+    </div>
+
+    <div class="tools" role="group" aria-label="Shapes and clear">
+      <button type="button" id="stamp-circle" class="btn">Stamp a circle</button>
+      <button type="button" id="stamp-square" class="btn">Stamp a square</button>
+      <button type="button" id="clear" class="btn">Clear</button>
+    </div>
+  </main>
+</body>
+</html>

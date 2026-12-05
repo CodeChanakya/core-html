@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registration Form</title>
+  <link rel="stylesheet" href="ex02.css">
+</head>
+<body>
+  <header>
+    <h1>Registration Form</h1>
+  </header>
+  <main>
+    <p>Every rule here is checked by the browser before the form is sent. There is no password field on purpose: this form sends by GET, which puts values in the address bar, and passwords must never travel that way.</p>
+    <form action="../pages/echo.html" method="get">
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" autocomplete="username" required minlength="3" maxlength="16" pattern="[a-z0-9_]+" aria-describedby="username-hint">
+        <small id="username-hint">3 to 16 characters: lowercase letters, digits and underscores.</small>
+      </div>
+      <div class="field">
+        <label for="fullname">Full name</label>
+        <input type="text" id="fullname" name="fullname" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="birth">Date of birth</label>
+        <input type="date" id="birth" name="birth" autocomplete="bday" min="1900-01-01" max="2012-12-31" required>
+      </div>
+      <div class="field">
+        <label for="age">Years of experience</label>
+        <input type="number" id="age" name="years" min="0" max="60" step="1" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="phone">Phone (optional)</label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" pattern="[0-9 +]{7,20}">
+      </div>
+      <div class="field">
+        <label for="site">Website</label>
+        <input type="url" id="site" name="website" autocomplete="url" placeholder="https://example.com" required>
+      </div>
+      <div class="field">
+        <label><input type="checkbox" name="terms" value="accepted" required> I accept the terms</label>
+      </div>
+      <button type="submit" class="btn">Register</button>
+    </form>
+  </main>
+</body>
+</html>

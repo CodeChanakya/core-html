@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Worker Counter</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="primes.js" defer></script>
+  <script src="counter.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Worker Counter</h1>
+  </header>
+  <main>
+    <p>Count the primes up to a limit, the slow way, two ways. While it runs, keep pressing Tap me and watch the heartbeat.</p>
+    <p>A worker needs a web server: run <code>python3 -m http.server 8080</code> in the repository folder and open this page from <code>localhost:8080</code>.</p>
+
+    <p>
+      <label for="limit">Count the primes up to</label>
+      <select id="limit" name="limit">
+        <option value="1000000">1 million</option>
+        <option value="10000000">10 million</option>
+        <option value="100000000" selected>100 million</option>
+      </select>
+    </p>
+    <p class="row">
+      <button type="button" class="btn" id="run-worker">Count in a worker</button>
+      <button type="button" class="btn warn" id="run-block">Count on the page</button>
+      <button type="button" class="btn secondary" id="reset">Reset</button>
+    </p>
+    <p id="status" role="status">Ready.</p>
+    <p class="big" id="result"></p>
+
+    <section aria-labelledby="h-live">
+      <h2 id="h-live">Is the page alive?</h2>
+      <dl>
+        <dt>Heartbeat ticks</dt><dd id="ticks">0</dd>
+        <dt>Longest pause (ms)</dt><dd id="gap">0</dd>
+        <dt>Taps</dt><dd id="taps">0</dd>
+      </dl>
+      <p><button type="button" class="btn" id="tap">Tap me</button></p>
+    </section>
+  </main>
+</body>
+</html>

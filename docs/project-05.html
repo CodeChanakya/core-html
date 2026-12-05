@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link Hub | Core HTML</title>
+<meta name="description" content="Project 5 of Core HTML: Link Hub. The web is pages joined by links, and the link is HTML&#x27;s most important element. This project is a three-page mini site,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 03 · Links, images and page basics · Project 05 of 41</p>
+    <h1>Link Hub</h1>
+    <div class="tags">
+      <span class="tag">Beginner</span>
+      <span class="chip" style="background:#fff">The a element</span>
+      <span class="chip" style="background:#fff">Relative and absolute paths</span>
+      <span class="chip" style="background:#fff">Fragments</span>
+      <span class="chip" style="background:#fff">mailto and tel</span>
+      <span class="chip" style="background:#fff">target and rel</span>
+      <span class="chip" style="background:#fff">Topics 14 and 16 to 18</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>The web is pages joined by links, and the link is HTML&#x27;s most important element. This project is a three-page mini site, so you can see all the ways a link can point: to another page in the folder, to a place on the same page, to a page far away, and to an email or phone number.</p>
+        <p>The hard part is not the tag. It is the address. A relative address depends on where the page sits in the folder tree, and getting it wrong is the most common reason a link breaks. </p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/03-links-and-images/05-link-hub/index.html</span></div>
+          <iframe src="demo/05/index.html" title="Live preview of Link Hub" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/05/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-05.svg"><img src="flows/project-05.svg" alt="Flow of Project 05, Link Hub, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>Road signs: each link tells the browser where to go, from a street in the same town to a city far away.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>A URL is resolved against the base URL of the document, which is its own address unless a base element changes it. That is why the same relative link works on file:// and on a live site.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>You write an address in href</b> (Input): It may be relative to this file, absolute with a full URL, a fragment, or mailto and tel. <span class="mono">href</span></li><li><b>The browser resolves it</b> (Work): A relative address is worked out from the folder of the page that holds it, with ../ meaning up one folder. <span class="mono">../index.html</span></li><li><b>Check where it opens</b> (Check): target=&quot;_blank&quot; opens a new tab, and rel=&quot;noopener noreferrer&quot; protects the original page. <span class="mono">target, rel</span></li><li><b>ids are the anchors</b> (Store): A # link jumps to the element with that id, so ids must exist and be unique. <span class="mono">#top</span></li><li><b>Visitors move around</b> (Result): Links appear blue and underlined, and the cursor changes over each one. <span class="mono">browser window</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Link Hub<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span> id=<span class="n">"top"</span><span class="k">&gt;</span>Link Hub<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>A small site of three pages that link to each other, to places on the same page, and to the wider web.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span> id=<span class="n">"pages"</span><span class="k">&gt;</span>Pages in this site<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"pages/tools.html"</span><span class="k">&gt;</span>Tools I use<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;br</span><span class="k">&gt;</span>
+  <span class="k">&lt;a</span> href=<span class="n">"pages/reading.html"</span><span class="k">&gt;</span>Reading list<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span> id=<span class="n">"web"</span><span class="k">&gt;</span>Elsewhere on the web<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>The <span class="k">&lt;a</span> href=<span class="n">"https://developer.mozilla.org/en-US/docs/Web/HTML"</span> target=<span class="n">"_blank"</span> rel=<span class="n">"noopener noreferrer"</span><span class="k">&gt;</span>MDN guide to HTML<span class="k">&lt;/a</span><span class="k">&gt;</span> opens in a new tab. The <span class="k">&lt;a</span> href=<span class="n">"https://html.spec.whatwg.org/"</span><span class="k">&gt;</span>HTML standard<span class="k">&lt;/a</span><span class="k">&gt;</span> opens in this one.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span> id=<span class="n">"contact"</span><span class="k">&gt;</span>Contact<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>Email <span class="k">&lt;a</span> href=<span class="n">"mailto:hello@example.com"</span><span class="k">&gt;</span>hello@example.com<span class="k">&lt;/a</span><span class="k">&gt;</span> or call <span class="k">&lt;a</span> href=<span class="n">"tel:+911234567890"</span><span class="k">&gt;</span>+91&amp;nbsp;12345&amp;nbsp;67890<span class="k">&lt;/a</span><span class="k">&gt;</span>.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;p</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"#top"</span><span class="k">&gt;</span>Back to the top<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/p</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;a href=&quot;pages/tools.html&quot;&gt;</td><td>A relative link: the address is worked out from where this file sits. &quot;pages/tools.html&quot; means &quot;the folder named pages next to me, and the file tools.html in it&quot;.</td></tr>
+<tr><td>href=&quot;../index.html&quot;</td><td>Two dots mean &quot;go up one folder&quot;. From pages/tools.html, ../index.html is the home page. This is the other half of relative addresses.</td></tr>
+<tr><td>href=&quot;reading.html&quot;</td><td>A file in the same folder needs no folder name at all.</td></tr>
+<tr><td>href=&quot;https://...&quot;</td><td>An absolute address: a full URL with the scheme and the host. It works from anywhere.</td></tr>
+<tr><td>target=&quot;_blank&quot;</td><td>Open the link in a new tab. Use it sparingly, because it takes the reader away from the page they were on, and many readers prefer to choose.</td></tr>
+<tr><td>rel=&quot;noopener noreferrer&quot;</td><td>Goes with target=&quot;_blank&quot; on links to other sites. noopener stops the new page from reaching back into yours through a script; noreferrer stops the browser from telling the other site where the visitor came from.</td></tr>
+<tr><td>href=&quot;#top&quot;</td><td>A fragment: a link to the element with that id on the page. The id=&quot;top&quot; on the h1 is the destination. A link to another page can carry one too: ../index.html#web.</td></tr>
+<tr><td>mailto: and tel:</td><td>Schemes other than http. mailto opens the email app, and tel starts a call on devices that can make one. The number is written with non-breaking spaces so it never splits across two lines.</td></tr>
+<tr><td>Descriptive link text</td><td>The words inside the link say where it goes: &quot;Tools I use&quot;, not &quot;click here&quot;. People who scan a page by its links, and screen readers that list them, rely on that.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/03-links-and-images/05-link-hub/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Add a third page, pages/about.html, and link to it from the home page.<details class="hint"><summary>Hint</summary><p>Create the file first, then add one more a line to the home page. Open the link and check it.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Change the link text &quot;Back to the top&quot; so it says where it goes, then explain why one is better than &quot;click here&quot;.<details class="hint"><summary>Hint</summary><p>Read the sentence out of context, as if the link were the only thing you heard.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add a link near the top that jumps down to the Contact section.<details class="hint"><summary>Hint</summary><p>You need an id on the target and a # link that matches it, letter for letter.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">From pages/tools.html, add a link straight to the &quot;Contact&quot; section of the home page.<details class="hint"><summary>Hint</summary><p>Go up one folder, then the file, then a hash and the id.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Make the MDN link open in the same tab, and then explain when a new tab is the better choice.<details class="hint"><summary>Hint</summary><p>Remove target and the rel that goes with it. Think about forms the reader has half filled in.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Move pages/ to a folder called guides/ and fix every link that breaks. Then click every link to confirm you did not miss any.<details class="hint"><summary>Hint</summary><p>Click every link in the page. A link that shows a not-found page, or does nothing, is one you have not fixed yet. Fix them one by one.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 1, 3 and 5 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A link with no words in it</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-wrong-path.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"https://example.com/"</span><span class="k">&gt;</span><span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/p</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>An empty link has nothing to click, and a screen reader announces just &quot;link&quot;. Every link needs text, or an image with an alt, that says where it goes.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A target name that is not allowed</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-bad-target.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"https://example.com/"</span> target=<span class="n">"_new"</span><span class="k">&gt;</span>Example<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/p</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>Names that start with an underscore are reserved for the four keywords _blank, _self, _parent and _top. &quot;_new&quot; is not one of them, and browsers treat unknown names as the name of a window to reuse, which is rarely what the author meant.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A fragment link to an id that does not exist</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-missing-anchor.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span> id=<span class="n">"top"</span><span class="k">&gt;</span>Page<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"#bottom"</span><span class="k">&gt;</span>Jump to the bottom<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/p</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>Clicking does nothing, because no element has id=&quot;bottom&quot;. The page is valid HTML, so nothing complains. Only clicking the link shows that nothing happens.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">03-links-and-images/05-link-hub</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-04.html"><span class="k2">Previous</span><span class="v">04 Dev Notes</span></a>
+      <a class="navcard" href="project-06.html"><span class="k2">Next</span><span class="v">06 Photo Gallery</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

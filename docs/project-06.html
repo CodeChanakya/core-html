@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Gallery | Core HTML</title>
+<meta name="description" content="Project 6 of Core HTML: Photo Gallery. Images are the first thing in HTML that is not text, and the first place where an accessible page and an inaccessible on">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 03 · Links, images and page basics · Project 06 of 41</p>
+    <h1>Photo Gallery</h1>
+    <div class="tags">
+      <span class="tag">Beginner</span>
+      <span class="chip" style="background:#fff">img</span>
+      <span class="chip" style="background:#fff">alt text</span>
+      <span class="chip" style="background:#fff">width and height</span>
+      <span class="chip" style="background:#fff">figure and figcaption</span>
+      <span class="chip" style="background:#fff">Lazy loading</span>
+      <span class="chip" style="background:#fff">Topic 15</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>Images are the first thing in HTML that is not text, and the first place where an accessible page and an inaccessible one look exactly the same to a sighted visitor. The picture shows; whether it also says something to everyone else is up to the alt attribute.</p>
+        <p>This gallery has six pictures in three groups, each in a figure with a caption, plus one purely decorative divider. The images are SVG files in this repo, drawn for this course, so the whole project works offline and the load check can verify that every one of them arrives.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/03-links-and-images/06-photo-gallery/index.html</span></div>
+          <iframe src="demo/06/index.html" title="Live preview of Photo Gallery" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/06/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-06.svg"><img src="flows/project-06.svg" alt="Flow of Project 06, Photo Gallery, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A museum label: the picture hangs on the wall, and the label next to it tells everyone what they are looking at.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>Width and height as attributes are used by the browser to compute an aspect ratio before the image loads, which avoids layout shift. Layout shift is one of the Core Web Vitals.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>Each image has a source file</b> (Input): src points at the file, with a path worked out from the page. <span class="mono">src</span></li><li><b>Every image gets a text alternative</b> (Check): alt describes it for people who cannot see it. Decoration gets an empty alt on purpose. <span class="mono">alt</span></li><li><b>The size is reserved up front</b> (Work): width and height tell the browser how much room to keep, so nothing jumps when the file arrives. <span class="mono">width, height</span></li><li><b>Lazy loading saves a download</b> (Work): Pictures below the fold are fetched only as the reader scrolls toward them. <span class="mono">loading=&quot;lazy&quot;</span></li><li><b>A captioned gallery</b> (Result): Six figures in three groups, each with a visible caption. <span class="mono">figure, figcaption</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Photo Gallery<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Photo Gallery<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span><span class="k">&gt;</span>Six drawings of one place at different times of day. Each picture has a short text description, so people who cannot see it still know what it shows.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Morning<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;figure</span><span class="k">&gt;</span>
+    <span class="k">&lt;img</span> src=<span class="n">"images/sunrise.svg"</span> alt=<span class="n">"A red sun rising behind two dark purple hills"</span> width=<span class="n">"400"</span> height=<span class="n">"300"</span> loading=<span class="n">"lazy"</span><span class="k">&gt;</span>
+    <span class="k">&lt;figcaption</span><span class="k">&gt;</span>Sunrise<span class="k">&lt;/figcaption</span><span class="k">&gt;</span>
+  <span class="k">&lt;/figure</span><span class="k">&gt;</span>
+  <span class="k">&lt;figure</span><span class="k">&gt;</span>
+    <span class="k">&lt;img</span> src=<span class="n">"images/hills.svg"</span> alt=<span class="n">"Rolling green hills under a pale blue sky with a small sun"</span> width=<span class="n">"400"</span> height=<span class="n">"300"</span> loading=<span class="n">"lazy"</span><span class="k">&gt;</span>
+    <span class="k">&lt;figcaption</span><span class="k">&gt;</span>Hills in the morning<span class="k">&lt;/figcaption</span><span class="k">&gt;</span>
+  <span class="k">&lt;/figure</span><span class="k">&gt;</span>
+  <span class="k">&lt;img</span> src=<span class="n">"images/divider.svg"</span> alt=<span class="n">""</span> width=<span class="n">"200"</span> height=<span class="n">"12"</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Day<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;figure</span><span class="k">&gt;</span>
+    <span class="k">&lt;img</span> src=<span class="n">"images/river.svg"</span> alt=<span class="n">"A blue river winding through a green meadow under a bright sun"</span> width=<span class="n">"400"</span> height=<span class="n">"300"</span> loading=<span class="n">"lazy"</span><span class="k">&gt;</span>
+    <span class="k">&lt;figcaption</span><span class="k">&gt;</span>River at noon<span class="k">&lt;/figcaption</span><span class="k">&gt;</span>
+  <span class="k">&lt;/figure</span><span class="k">&gt;</span>
+  <span class="k">&lt;figure</span><span class="k">&gt;</span>
+    <span class="k">&lt;img</span> src=<span class="n">"images/field.svg"</span> alt=<span class="n">"A golden field with four furrows under a blue sky with white clouds"</span> width=<span class="n">"400"</span> height=<span class="n">"300"</span> loading=<span class="n">"lazy"</span><span class="k">&gt;</span>
+    <span class="k">&lt;figcaption</span><span class="k">&gt;</span>Wheat field<span class="k">&lt;/figcaption</span><span class="k">&gt;</span>
+  <span class="k">&lt;/figure</span><span class="k">&gt;</span>
+  <span class="k">&lt;img</span> src=<span class="n">"images/divider.svg"</span> alt=<span class="n">""</span> width=<span class="n">"200"</span> height=<span class="n">"12"</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Night<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+  <span class="k">&lt;figure</span><span class="k">&gt;</span>
+    <span class="k">&lt;img</span> src=<span class="n">"images/dusk.svg"</span> alt=<span class="n">"Dark blue mountains against a purple and pink evening sky with a pale moon"</span> width=<span class="n">"400"</span> height=<span class="n">"300"</span> loading=<span class="n">"lazy"</span><span class="k">&gt;</span>
+    <span class="k">&lt;figcaption</span><span class="k">&gt;</span>Dusk in the mountains<span class="k">&lt;/figcaption</span><span class="k">&gt;</span>
+  <span class="k">&lt;/figure</span><span class="k">&gt;</span>
+  <span class="k">&lt;figure</span><span class="k">&gt;</span>
+    <span class="k">&lt;img</span> src=<span class="n">"images/night.svg"</span> alt=<span class="n">"A crescent moon and many small stars over a dark hill"</span> width=<span class="n">"400"</span> height=<span class="n">"300"</span> loading=<span class="n">"lazy"</span><span class="k">&gt;</span>
+    <span class="k">&lt;figcaption</span><span class="k">&gt;</span>A clear night<span class="k">&lt;/figcaption</span><span class="k">&gt;</span>
+  <span class="k">&lt;/figure</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;img src=&quot;images/sunrise.svg&quot;&gt;</td><td>Draws an image. The src is a path, worked out like a link. img is a void element, so it has no closing tag.</td></tr>
+<tr><td>alt=&quot;A red sun rising behind...&quot;</td><td>The text alternative. It is shown if the image fails, and read aloud by screen readers. Describe what the picture is for, not &quot;image of&quot;.</td></tr>
+<tr><td>alt=&quot;&quot;</td><td>An empty alt, on the divider, says the image is decoration. Screen readers skip it. Leaving alt out entirely is different: readers then announce the file name.</td></tr>
+<tr><td>width=&quot;400&quot; height=&quot;300&quot;</td><td>The size the image will be drawn at. Giving both lets the browser reserve the space before the file arrives, so the page does not jump around as images load.</td></tr>
+<tr><td>loading=&quot;lazy&quot;</td><td>Tells the browser it may wait to fetch the image until it is close to the screen. A good default for images below the fold. Do not use it on the first image a visitor sees.</td></tr>
+<tr><td>&lt;figure&gt; ... &lt;figcaption&gt;</td><td>A figure groups an image with its caption. figcaption is the visible caption; it is not a replacement for alt, because it is not always a description of what is in the picture.</td></tr>
+<tr><td>&lt;h2&gt;Morning&lt;/h2&gt;</td><td>Groups the pictures, and gives the page an outline you can jump around by.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/03-links-and-images/06-photo-gallery/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Write a better alt for the sunrise picture, in one sentence, so someone who cannot see it can picture it.<details class="hint"><summary>Hint</summary><p>Say what is in it and, if it matters, the mood. Skip &quot;picture of&quot;.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Change the caption of the river picture to &quot;River at midday, looking north&quot;.<details class="hint"><summary>Hint</summary><p>The caption is the text inside figcaption. It does not have to match the alt.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add a new figure to the Night group using images/night.svg again, with its own alt and caption.<details class="hint"><summary>Hint</summary><p>Copy a figure and change src, alt and the caption. The browser loads the same file once.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Make each picture a link to its own full-size file, with the link text coming from the image alt.<details class="hint"><summary>Hint</summary><p>Put the img inside an a element. The alt then becomes the link text for screen readers.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Remove the width and height from one image, reload, and watch the text jump as the image arrives. Then put them back.<details class="hint"><summary>Hint</summary><p>Throttle the network in developer tools to see it more clearly.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Replace one SVG with a PNG you make yourself, and add a second source for different screen densities using srcset.<details class="hint"><summary>Hint</summary><p>srcset lists files with a &quot;2x&quot; marker. Browsers pick the best match.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 1, 2 and 3 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>An image with no alt attribute</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-missing-alt.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;img</span> src=<span class="n">"../images/sunrise.svg"</span> width=<span class="n">"400"</span> height=<span class="n">"300"</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The picture draws fine. A screen reader, though, reads out the file name or skips the image, and the page offers no text if the image fails to load.</p>
+        </div>
+        <div class="broken-item">
+          <h3>An image with no src</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-missing-src.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;img</span> alt=<span class="n">"A sunrise"</span> width=<span class="n">"400"</span> height=<span class="n">"300"</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>With nothing to load, the browser draws a broken-image icon or nothing at all.</p>
+        </div>
+        <div class="broken-item">
+          <h3>An image whose file is not where the path says</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-wrong-path.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;img</span> src=<span class="n">"images/sunrise.svg"</span> alt=<span class="n">"A sunrise"</span> width=<span class="n">"400"</span> height=<span class="n">"300"</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>This file sits in broken/, so the path images/sunrise.svg would have to be broken/images/sunrise.svg, which does not exist. The page is valid HTML, so only looking at the page shows the broken picture. This is the single most common reason an image is missing.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">03-links-and-images/06-photo-gallery</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-05.html"><span class="k2">Previous</span><span class="v">05 Link Hub</span></a>
+      <a class="navcard" href="project-07.html"><span class="k2">Next</span><span class="v">07 Color Palette Board</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

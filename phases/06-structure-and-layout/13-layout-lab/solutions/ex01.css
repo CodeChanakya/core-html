@@ -1,0 +1,62 @@
+body {
+  font-family: system-ui, sans-serif;
+  color: #1a1a1a;
+  max-width: 44rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  line-height: 1.5;
+}
+* { box-sizing: border-box; }
+h1, h2 { color: #0b3d5c; }
+
+/* FLOAT: the image moves left, and the text flows around it. */
+.float-img { float: right; margin: 0 0 0.5rem 1rem; }
+/* A float takes its box out of the flow, so the parent needs to be told to contain it. */
+.float-demo::after { content: ""; display: block; clear: both; }
+
+/* FLEX: one axis. justify-content spreads items along it. */
+.flex-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background-color: #0b3d5c;
+  color: #ffffff;
+}
+.cards-flex { display: flex; gap: 1rem; margin-top: 1rem; }
+.card {
+  flex: 1;
+  padding: 1rem;
+  background-color: #dbe9f4;
+  border: 1px solid #5b8db8;
+  text-align: center;
+}
+
+/* GRID: two axes. repeat(3, 1fr) makes three equal columns. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.cell {
+  padding: 1rem;
+  background-color: #d9f0e3;
+  border: 1px solid #4c9a6a;
+  text-align: center;
+}
+
+/* GRID AREAS: name the regions, then place elements in them. */
+.layout {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  grid-template-areas:
+    "header header"
+    "side   main"
+    "footer footer";
+  gap: 0.5rem;
+}
+.layout > div { padding: 1rem; background-color: #f0e6d2; border: 1px solid #b59a5b; }
+.area-header { grid-area: header; }
+.area-side { grid-area: side; }
+.area-main { grid-area: main; }
+.area-footer { grid-area: footer; }

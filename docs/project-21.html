@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Lesson Page | Core HTML</title>
+<meta name="description" content="Project 21 of Core HTML: Video Lesson Page. Video has more ways to go wrong than any other element: it may not play in a browser, it may be wider than a phone, it s">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 08 · Media and graphics · Project 21 of 41</p>
+    <h1>Video Lesson Page</h1>
+    <div class="tags">
+      <span class="tag">Intermediate</span>
+      <span class="chip" style="background:#fff">video</span>
+      <span class="chip" style="background:#fff">track and captions</span>
+      <span class="chip" style="background:#fff">poster</span>
+      <span class="chip" style="background:#fff">Responsive video</span>
+      <span class="chip" style="background:#fff">Topic 42</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>Video has more ways to go wrong than any other element: it may not play in a browser, it may be wider than a phone, it shows a black box until it loads, and it is useless to anyone who cannot hear it.</p>
+        <p>This page plays one clip with two formats, a poster picture, a captions file and a speed control, and it stays inside a narrow screen. Captions are a separate file that browsers refuse to read from a double-clicked page, so this project needs a local web server. The Run it section says how.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/08-media/21-video-lesson-page/index.html</span></div>
+          <iframe src="demo/21/index.html" title="Live preview of Video Lesson Page" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/21/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-21.svg"><img src="flows/project-21.svg" alt="Flow of Project 21, Video Lesson Page, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A cinema with subtitles: a poster outside, a projector that picks the film reel it can run, and words at the bottom of the screen.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>Caption tracks are fetched with CORS rules, so from file:// the origin is opaque and the track is refused. That is why this project needs a local server.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>The poster is shown</b> (Input): Before anything loads, the poster picture says what is here and holds the space. <span class="mono">poster</span></li><li><b>The browser picks a source</b> (Work): It tries mp4 first and falls back to webm if it cannot decode the first. <span class="mono">source type</span></li><li><b>Captions load from their own file</b> (Work): Each cue is a time range and text. A web server is needed because file:// is blocked. <span class="mono">track, WebVTT</span></li><li><b>The speed control sets playbackRate</b> (Check): A select, with a real label, changes how fast the clip plays. <span class="mono">playbackRate</span></li><li><b>The picture fits any screen</b> (Result): max-width and a reserved size keep the video inside a narrow phone without a sideways scroll. <span class="mono">max-width</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Video Lesson Page<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+  <span class="k">&lt;script</span> src=<span class="n">"speed.js"</span> defer<span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span><span class="k">&gt;</span>
+    <span class="k">&lt;h1</span><span class="k">&gt;</span>Video Lesson<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>One short clip, done properly.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span><span class="k">&gt;</span>
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-video"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-video"</span><span class="k">&gt;</span>Lesson 1: The test pattern<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;video</span> id=<span class="n">"lesson"</span> controls playsinline preload=<span class="n">"metadata"</span> poster=<span class="n">"poster.svg"</span> width=<span class="n">"320"</span> height=<span class="n">"180"</span><span class="k">&gt;</span>
+        <span class="k">&lt;source</span> src=<span class="n">"lesson.mp4"</span> type=<span class="n">"video/mp4"</span><span class="k">&gt;</span>
+        <span class="k">&lt;source</span> src=<span class="n">"lesson.webm"</span> type=<span class="n">"video/webm"</span><span class="k">&gt;</span>
+        <span class="k">&lt;track</span> kind=<span class="n">"captions"</span> src=<span class="n">"captions.vtt"</span> srclang=<span class="n">"en"</span> label=<span class="n">"English"</span> default<span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>Your browser cannot play video. <span class="k">&lt;a</span> href=<span class="n">"lesson.mp4"</span><span class="k">&gt;</span>Download the lesson<span class="k">&lt;/a</span><span class="k">&gt;</span> instead.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;/video</span><span class="k">&gt;</span>
+
+      <span class="k">&lt;p</span><span class="k">&gt;</span>
+        <span class="k">&lt;label</span> for=<span class="n">"speed"</span><span class="k">&gt;</span>Speed<span class="k">&lt;/label</span><span class="k">&gt;</span>
+        <span class="k">&lt;select</span> id=<span class="n">"speed"</span> name=<span class="n">"speed"</span><span class="k">&gt;</span>
+          <span class="k">&lt;option</span> value=<span class="n">"0.5"</span><span class="k">&gt;</span>0.5x<span class="k">&lt;/option</span><span class="k">&gt;</span>
+          <span class="k">&lt;option</span> value=<span class="n">"1"</span> selected<span class="k">&gt;</span>1x<span class="k">&lt;/option</span><span class="k">&gt;</span>
+          <span class="k">&lt;option</span> value=<span class="n">"1.5"</span><span class="k">&gt;</span>1.5x<span class="k">&lt;/option</span><span class="k">&gt;</span>
+          <span class="k">&lt;option</span> value=<span class="n">"2"</span><span class="k">&gt;</span>2x<span class="k">&lt;/option</span><span class="k">&gt;</span>
+        <span class="k">&lt;/select</span><span class="k">&gt;</span>
+      <span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span> id=<span class="n">"speed-note"</span> role=<span class="n">"status"</span><span class="k">&gt;</span>Playing at 1x<span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-notes"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-notes"</span><span class="k">&gt;</span>What is in the clip<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>A six second test pattern with a moving counter and a steady tone. The captions describe the picture, because the clip has no speech.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>Captions load from a separate file, so this page needs a web server to show them: run <span class="k">&lt;code</span><span class="k">&gt;</span>python3 -m http.server 8080<span class="k">&lt;/code</span><span class="k">&gt;</span> in the repository folder and open it from <span class="k">&lt;code</span><span class="k">&gt;</span>localhost:8080<span class="k">&lt;/code</span><span class="k">&gt;</span>.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.5; }
+<span class="t">header</span> { padding: 1rem; background-color: <span class="n">#1b2a41</span>; color: <span class="n">#ffffff</span>; }
+<span class="t">header h1</span> { margin: 0; }
+<span class="t">header p</span> { margin: 0.25rem 0 0; }
+<span class="t">main</span> { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+<span class="t">h2</span> { color: <span class="n">#1b2a41</span>; }
+
+<span class="c">/* Keep the picture inside narrow screens and keep its shape. */</span>
+<span class="t">video</span> { display: block; max-width: 100%; height: auto; background-color: <span class="n">#000000</span>; border-radius: 8px; }
+
+<span class="c">/* Style the captions with ::cue. Only a few properties are allowed. */</span>
+video::cue { background-color: rgba(0, 0, 0, 0.8); color: <span class="n">#ffffff</span>; font-size: 1.1rem; }
+
+<span class="t">select</span> { font: inherit; padding: 0.3rem 0.5rem; }
+select:focus-visible { outline: 3px solid <span class="n">#f5a300</span>; outline-offset: 2px; }
+<span class="t">code</span> { background-color: <span class="n">#eef1f4</span>; padding: 0.1rem 0.3rem; border-radius: 4px; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;video controls playsinline&gt;</td><td>The player. controls gives play, volume and full screen. playsinline stops phones from forcing full screen the moment you press play.</td></tr>
+<tr><td>poster=&quot;poster.svg&quot;</td><td>The picture shown before playback. Without it you see a black box, or the first frame once it loads.</td></tr>
+<tr><td>width and height</td><td>Reserve the space before the video loads, so the page does not jump. CSS then shrinks it with max-width and height: auto.</td></tr>
+<tr><td>&lt;source type&gt;</td><td>One file per format, in order of preference. mp4 plays almost everywhere; webm is a smaller alternative.</td></tr>
+<tr><td>&lt;track kind=&quot;captions&quot;&gt;</td><td>A text file of what is said and heard, with times. kind=&quot;subtitles&quot; is only a translation of speech; captions also include sounds.</td></tr>
+<tr><td>srclang and label</td><td>The language code and the name shown in the captions menu.</td></tr>
+<tr><td>default</td><td>Turns this track on by default.</td></tr>
+<tr><td>captions.vtt</td><td>A WebVTT file: the line WEBVTT, then cues made of a time range and some text.</td></tr>
+<tr><td>video::cue</td><td>Styles the caption text. Only a few properties are allowed, such as color, background and font size.</td></tr>
+<tr><td>playbackRate</td><td>A property of the video element. 1 is normal speed. The select just copies its value into it.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/08-media/21-video-lesson-page/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+        <p><b>This project needs a local web server.</b>  Open a terminal in the repository folder, run <span class="mono">python3 -m http.server 8080</span>, and open <span class="mono">http://localhost:8080/phases/08-media/21-video-lesson-page/index.html</span>. In VS Code, the Live Server extension does the same. </p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Change the video so it has no poster. What do you see before pressing play?<details class="hint"><summary>Hint</summary><p>Remove the poster attribute. Compare in the browser, then put it back.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add muted to the video. Why is muted a common partner of autoplay?<details class="hint"><summary>Hint</summary><p>Browsers allow muted autoplay but block autoplay with sound.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Change the first caption line to something clearer, and reload.<details class="hint"><summary>Hint</summary><p>Edit captions.vtt, not the page, and keep the time range.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a fourth cue to the captions file for 05.000 to 06.000.<details class="hint"><summary>Hint</summary><p>Cues are separated by a blank line.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Make the video responsive to 100% of its container with the right aspect ratio, using aspect-ratio instead of the height attribute.<details class="hint"><summary>Hint</summary><p>video { width: 100%; aspect-ratio: 16 / 9; }</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Add a second track with kind=&quot;descriptions&quot; or a second language, and find where the browser lists it.<details class="hint"><summary>Hint</summary><p>Each track needs its own srclang and label. Only one may have default.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 1, 2 and 5 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>Video that plays by itself</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-autoplay.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;video</span> controls autoplay src=<span class="n">"x.mp4"</span><span class="k">&gt;</span><span class="k">&lt;/video</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>Browsers block autoplay with sound, and people hate it anyway. If a video must start by itself it has to be muted, and still needs a way to stop it.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A preload value that does not exist</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-bad-preload.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;video</span> controls preload=<span class="n">"fast"</span> src=<span class="n">"x.mp4"</span><span class="k">&gt;</span><span class="k">&lt;/video</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>preload accepts none, metadata or auto. Anything else is ignored, so the browser falls back to its own choice and you never find out.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A captions file that is not there</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-missing-captions.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;video</span> controls src=<span class="n">"x.mp4"</span><span class="k">&gt;</span>
+    <span class="k">&lt;track</span> kind=<span class="n">"captions"</span> src=<span class="n">"missing-captions.vtt"</span> srclang=<span class="n">"en"</span> label=<span class="n">"English"</span> default<span class="k">&gt;</span>
+  <span class="k">&lt;/video</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The page validates and the video plays, but the captions silently never appear. Only the Network panel in the developer tools shows the broken path.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">08-media/21-video-lesson-page</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-20.html"><span class="k2">Previous</span><span class="v">20 Podcast Page</span></a>
+      <a class="navcard" href="project-22.html"><span class="k2">Next</span><span class="v">22 Canvas Sketchpad</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

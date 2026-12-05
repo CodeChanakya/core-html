@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Best-Practice Audit</title>
+  <link rel="stylesheet" href="ex04.css">
+  <script src="ex04.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Best-Practice Audit</h1>
+  </header>
+  <main>
+    <p>Paste a page of HTML and the audit checks it against twelve rules from this course. It reads the HTML as text and never runs it.</p>
+
+    <p>
+      <label for="source">HTML to check</label>
+      <textarea id="source" rows="12" spellcheck="false"></textarea>
+    </p>
+    <p class="row">
+      <button type="button" class="btn" id="audit">Audit</button>
+      <button type="button" class="btn secondary" id="load-bad">Load a page with problems</button>
+      <button type="button" class="btn secondary" id="load-good">Load a clean page</button>
+    </p>
+
+    <section aria-labelledby="h-res">
+      <h2 id="h-res">Result</h2>
+      <p id="summary" role="status" class="big">Nothing checked yet.</p>
+      <ol id="results"></ol>
+    </section>
+  </main>
+</body>
+</html>

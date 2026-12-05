@@ -1,0 +1,38 @@
+body {
+  font-family: system-ui, sans-serif;
+  color: #1a1a1a;
+  max-width: 44rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+h1, h2 { color: #0b3d5c; }
+
+/* Collapse the double borders between cells into one. */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding: 0.5rem 0;
+}
+
+th, td {
+  border: 1px solid #8a97a3;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+/* Column headers get a tinted background; row headers stay plain. */
+thead th { background-color: #dbe9f4; }
+
+/* Stripe every second body row so the eye can follow it across. */
+tbody tr:nth-child(even) { background-color: #f3f6f9; }
+
+tfoot th, tfoot td { background-color: #f0e6d2; }
+
+.num { text-align: right; }

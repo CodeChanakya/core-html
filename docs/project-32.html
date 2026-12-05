@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worker Counter | Core HTML</title>
+<meta name="description" content="Project 32 of Core HTML: Worker Counter. A page has one main thread. It draws the screen, runs your scripts and answers clicks, one thing at a time. Give it a lo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 10 · Web APIs · Project 32 of 41</p>
+    <h1>Worker Counter</h1>
+    <div class="tags">
+      <span class="tag">Advanced</span>
+      <span class="chip" style="background:#fff">Web Workers</span>
+      <span class="chip" style="background:#fff">postMessage</span>
+      <span class="chip" style="background:#fff">The main thread</span>
+      <span class="chip" style="background:#fff">importScripts</span>
+      <span class="chip" style="background:#fff">Topic 54</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>A page has one main thread. It draws the screen, runs your scripts and answers clicks, one thing at a time. Give it a long calculation and it can do nothing else until it finishes: the page freezes, buttons stop working, animations stop. A Web Worker is a second thread that runs a script away from the page and talks to it only by messages.</p>
+        <p>This page counts primes up to a limit in two ways, once on the page and once in a worker, while a heartbeat ticks and a Tap me button waits for clicks. On the page, the heartbeat stops and the longest pause jumps to hundreds of milliseconds. In the worker, the heartbeat carries on and every tap is counted. This project needs a local web server, because browsers do not start workers from a double-clicked file.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/10-web-apis/32-worker-counter/index.html</span></div>
+          <iframe src="demo/32/index.html" title="Live preview of Worker Counter" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/32/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-32.svg"><img src="flows/project-32.svg" alt="Flow of Project 32, Worker Counter, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A restaurant with one waiter: if the waiter stops to cook, nobody gets served. With a kitchen behind the pass, the waiter keeps serving and the kitchen sends the food out when it is ready.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>Workers share nothing with the page: no DOM, no window, no variables. Large data is best handed over with transferable objects, which move the memory instead of copying it. Many real pages use one worker for parsing, search or image work.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>A job is handed to the worker</b> (Input): postMessage copies the limit across. The page does not wait for an answer. <span class="mono">postMessage</span></li><li><b>The worker runs on its own thread</b> (Work): It loads the same primes.js and works away from the page. <span class="mono">new Worker, importScripts</span></li><li><b>The page carries on</b> (Work): The heartbeat keeps ticking and every tap on Tap me is counted. <span class="mono">main thread</span></li><li><b>The numbers prove it</b> (Check): The longest pause stays short with a worker and jumps to hundreds of milliseconds on the page. <span class="mono">heartbeat, gap</span></li><li><b>The answer arrives as a message</b> (Result): onmessage shows it, then the worker is terminated to free its memory. <span class="mono">onmessage, terminate</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Worker Counter<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+  <span class="k">&lt;script</span> src=<span class="n">"primes.js"</span> defer<span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+  <span class="k">&lt;script</span> src=<span class="n">"counter.js"</span> defer<span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span><span class="k">&gt;</span>
+    <span class="k">&lt;h1</span><span class="k">&gt;</span>Worker Counter<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>Count the primes up to a limit, the slow way, two ways. While it runs, keep pressing Tap me and watch the heartbeat.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>A worker needs a web server: run <span class="k">&lt;code</span><span class="k">&gt;</span>python3 -m http.server 8080<span class="k">&lt;/code</span><span class="k">&gt;</span> in the repository folder and open this page from <span class="k">&lt;code</span><span class="k">&gt;</span>localhost:8080<span class="k">&lt;/code</span><span class="k">&gt;</span>.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;p</span><span class="k">&gt;</span>
+      <span class="k">&lt;label</span> for=<span class="n">"limit"</span><span class="k">&gt;</span>Count the primes up to<span class="k">&lt;/label</span><span class="k">&gt;</span>
+      <span class="k">&lt;select</span> id=<span class="n">"limit"</span> name=<span class="n">"limit"</span><span class="k">&gt;</span>
+        <span class="k">&lt;option</span> value=<span class="n">"1000000"</span><span class="k">&gt;</span>1 million<span class="k">&lt;/option</span><span class="k">&gt;</span>
+        <span class="k">&lt;option</span> value=<span class="n">"10000000"</span><span class="k">&gt;</span>10 million<span class="k">&lt;/option</span><span class="k">&gt;</span>
+        <span class="k">&lt;option</span> value=<span class="n">"100000000"</span> selected<span class="k">&gt;</span>100 million<span class="k">&lt;/option</span><span class="k">&gt;</span>
+      <span class="k">&lt;/select</span><span class="k">&gt;</span>
+    <span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span> class=<span class="n">"row"</span><span class="k">&gt;</span>
+      <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn"</span> id=<span class="n">"run-worker"</span><span class="k">&gt;</span>Count in a worker<span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn warn"</span> id=<span class="n">"run-block"</span><span class="k">&gt;</span>Count on the page<span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn secondary"</span> id=<span class="n">"reset"</span><span class="k">&gt;</span>Reset<span class="k">&lt;/button</span><span class="k">&gt;</span>
+    <span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span> id=<span class="n">"status"</span> role=<span class="n">"status"</span><span class="k">&gt;</span>Ready.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span> class=<span class="n">"big"</span> id=<span class="n">"result"</span><span class="k">&gt;</span><span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> aria-labelledby=<span class="n">"h-live"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-live"</span><span class="k">&gt;</span>Is the page alive?<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;dl</span><span class="k">&gt;</span>
+        <span class="k">&lt;dt</span><span class="k">&gt;</span>Heartbeat ticks<span class="k">&lt;/dt</span><span class="k">&gt;</span><span class="k">&lt;dd</span> id=<span class="n">"ticks"</span><span class="k">&gt;</span>0<span class="k">&lt;/dd</span><span class="k">&gt;</span>
+        <span class="k">&lt;dt</span><span class="k">&gt;</span>Longest pause (ms)<span class="k">&lt;/dt</span><span class="k">&gt;</span><span class="k">&lt;dd</span> id=<span class="n">"gap"</span><span class="k">&gt;</span>0<span class="k">&lt;/dd</span><span class="k">&gt;</span>
+        <span class="k">&lt;dt</span><span class="k">&gt;</span>Taps<span class="k">&lt;/dt</span><span class="k">&gt;</span><span class="k">&lt;dd</span> id=<span class="n">"taps"</span><span class="k">&gt;</span>0<span class="k">&lt;/dd</span><span class="k">&gt;</span>
+      <span class="k">&lt;/dl</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span><span class="k">&lt;button</span> type=<span class="n">"button"</span> class=<span class="n">"btn"</span> id=<span class="n">"tap"</span><span class="k">&gt;</span>Tap me<span class="k">&lt;/button</span><span class="k">&gt;</span><span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.5; }
+<span class="t">header</span> { padding: 1rem; background-color: <span class="n">#bf360c</span>; color: <span class="n">#ffffff</span>; }
+<span class="t">header h1</span> { margin: 0; }
+<span class="t">main</span> { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+<span class="t">h2</span> { color: <span class="n">#bf360c</span>; }
+:focus-visible { outline: 3px solid <span class="n">#f5a300</span>; outline-offset: 2px; }
+
+<span class="t">.row</span> { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+<span class="t">.btn</span> { font: inherit; font-weight: 600; padding: 0.5rem 1rem; background-color: <span class="n">#bf360c</span>; color: <span class="n">#ffffff</span>; border: 2px solid <span class="n">#bf360c</span>; border-radius: 8px; cursor: pointer; }
+<span class="t">.btn.warn</span> { background-color: <span class="n">#4a5560</span>; border-color: <span class="n">#4a5560</span>; }
+<span class="t">.btn.secondary</span> { background-color: <span class="n">#ffffff</span>; color: <span class="n">#bf360c</span>; }
+<span class="t">select</span> { font: inherit; padding: 0.3rem 0.5rem; }
+<span class="t">.big</span> { font-size: 1.25rem; font-weight: 600; min-height: 1.75rem; }
+<span class="t">code</span> { background-color: <span class="n">#eef1f4</span>; padding: 0.1rem 0.3rem; border-radius: 4px; }
+<span class="t">dl</span> { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; }
+<span class="t">dt</span> { font-weight: 600; }
+<span class="t">dd</span> { margin: 0; font-variant-numeric: tabular-nums; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>primes.js</td><td>A plain function with no page code in it. Because it touches nothing on the page, both the page and the worker can load it.</td></tr>
+<tr><td>new Worker(url)</td><td>Starts a second thread running that file. It has no access to the page, the DOM or the window.</td></tr>
+<tr><td>worker.postMessage(value)</td><td>Sends a copy of a value to the worker. Only simple data travels: numbers, strings, arrays, plain objects.</td></tr>
+<tr><td>self.onmessage in the worker</td><td>The worker waits for a message, does the work and replies with self.postMessage.</td></tr>
+<tr><td>new URL(&quot;worker.js&quot;, document.currentScript.src)</td><td>Finds the worker file next to the script that starts it. A plain relative path is read from the page&#x27;s folder, which breaks when the same script is used from another page.</td></tr>
+<tr><td>importScripts(&quot;primes.js&quot;)</td><td>Loads another script into the worker, so the same function is used in both places.</td></tr>
+<tr><td>worker.onmessage on the page</td><td>Receives the answer later. The page never waits; it is told when the answer is ready.</td></tr>
+<tr><td>worker.terminate()</td><td>Stops the worker and frees its memory once the job is done.</td></tr>
+<tr><td>The heartbeat</td><td>A setInterval that ticks every 100 ms and records the longest gap between ticks. A frozen page cannot tick, so the gap shows the freeze.</td></tr>
+<tr><td>setTimeout(..., 50) before blocking</td><td>Gives the browser one frame to show &quot;Working...&quot; before the page freezes. Without it the message would never appear.</td></tr>
+<tr><td>worker.onerror</td><td>A worker that cannot start, for example from file://, reports an error here, and the page can say what to do.</td></tr>
+<tr><td>Typed array Uint8Array</td><td>A fixed block of bytes: the fast, compact way to keep millions of flags.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/10-web-apis/32-worker-counter/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+        <p><b>This project needs a local web server.</b> Browsers refuse to start a Web Worker from a double-clicked page. Open a terminal in the repository folder, run <span class="mono">python3 -m http.server 8080</span>, and open <span class="mono">http://localhost:8080/phases/10-web-apis/32-worker-counter/index.html</span>. In VS Code, the Live Server extension does the same. Without it the page shows a message that says what to do.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Run the worker version, then the page version, and keep pressing Tap me. What happens to the taps and to the heartbeat in each?<details class="hint"><summary>Hint</summary><p>In the worker version every tap counts. In the page version the taps wait, then arrive all at once.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Open the dev tools Performance panel and record the page version. Find the long task.<details class="hint"><summary>Hint</summary><p>A long red-flagged task on the main thread is exactly what a worker removes.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Change the default limit to 10 million.<details class="hint"><summary>Hint</summary><p>Move selected to a different option. Check the numbers with a calculator or the table of primes.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Show how long the worker took, measured on the page with performance.now().<details class="hint"><summary>Hint</summary><p>Take the time before postMessage and again in onmessage, and print the difference.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a Cancel button that stops a running worker.<details class="hint"><summary>Hint</summary><p>Keep the worker in a variable outside the click handler, and call terminate() on it.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Report progress: have the worker send a message every 10 percent, and show a progress bar with the progress element.<details class="hint"><summary>Hint</summary><p>Post { progress } messages from inside the loop and { done } at the end. The page tells them apart by their shape.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 3 and 4 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>A page that loads a script that is missing</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-worker-script-missing.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;button</span> type=<span class="n">"button"</span> id=<span class="n">"run"</span><span class="k">&gt;</span>Count<span class="k">&lt;/button</span><span class="k">&gt;</span>
+  <span class="k">&lt;script</span> src=<span class="n">"missing-counter.js"</span> defer<span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The button does nothing and the page shows no message. A 404 on a script is the quietest way a page can break.</p>
+        </div>
+        <div class="broken-item">
+          <h3>Two elements with the same id</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-duplicate-id.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span> id=<span class="n">"result"</span><span class="k">&gt;</span>First<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span> id=<span class="n">"result"</span><span class="k">&gt;</span>Second<span class="k">&lt;/p</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The script finds only the first #result. The second never changes, and the page looks as if the answer is missing.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A button with no type</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-button-without-type.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;button</span> id=<span class="n">"run"</span><span class="k">&gt;</span>Count<span class="k">&lt;/button</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>Inside a form it would also submit the form. Always type=&quot;button&quot; for a button that only runs a script.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">10-web-apis/32-worker-counter</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-31.html"><span class="k2">Previous</span><span class="v">31 Notes with Storage</span></a>
+      <a class="navcard" href="project-33.html"><span class="k2">Next</span><span class="v">33 Live Ticker</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

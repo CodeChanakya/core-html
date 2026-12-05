@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; line-height: 1.5; }
+header { padding: 1rem; background-color: #01579b; color: #ffffff; }
+header h1 { margin: 0; }
+main { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+h2 { color: #01579b; }
+:focus-visible { outline: 3px solid #f5a300; outline-offset: 2px; }
+
+.row { display: flex; gap: 0.5rem; }
+.btn { font: inherit; font-weight: 600; padding: 0.5rem 1rem; background-color: #01579b; color: #ffffff; border: 2px solid #01579b; border-radius: 8px; cursor: pointer; }
+.btn.secondary { background-color: #ffffff; color: #01579b; }
+code { background-color: #eef1f4; padding: 0.1rem 0.3rem; border-radius: 4px; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; }
+dt { font-weight: 600; }
+dd { margin: 0; font-variant-numeric: tabular-nums; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+ol, ul { margin: 0; padding-left: 1.25rem; min-height: 6rem; }
+.hint { color: #4a5560; font-size: 0.9rem; }
+dd#price { font-size: 2rem; font-weight: 700; color: #01579b; }

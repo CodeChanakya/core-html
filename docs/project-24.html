@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix the Inaccessible Page | Core HTML</title>
+<meta name="description" content="Project 24 of Core HTML: Fix the Inaccessible Page. Most accessibility failures are small and ordinary: a missing alt, a heading chosen for its size, a placeholder pretendi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 09 · Accessibility · Project 24 of 41</p>
+    <h1>Fix the Inaccessible Page</h1>
+    <div class="tags">
+      <span class="tag">Intermediate</span>
+      <span class="chip" style="background:#fff">Alt text</span>
+      <span class="chip" style="background:#fff">Heading order</span>
+      <span class="chip" style="background:#fff">Labels</span>
+      <span class="chip" style="background:#fff">Link text</span>
+      <span class="chip" style="background:#fff">Landmarks</span>
+      <span class="chip" style="background:#fff">lang and title</span>
+      <span class="chip" style="background:#fff">Topics 45 and 46</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>Most accessibility failures are small and ordinary: a missing alt, a heading chosen for its size, a placeholder pretending to be a label, a link that says &quot;click here&quot;. They are cheap to fix and they decide whether a page is usable with a screen reader, a keyboard or a zoomed screen.</p>
+        <p>This project gives you both sides. The page in index.html is the repaired version of a small library page, and it passes every check in this repo. The page it came from is exercises/start.html, with ten faults left in on purpose. Find them, fix them, and compare.html prove each repair: the language, the title, every image, the heading order, the labels, the contrast, the landmarks and the skip link.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/09-accessibility/24-fix-the-inaccessible-page/index.html</span></div>
+          <iframe src="demo/24/index.html" title="Live preview of Fix the Inaccessible Page" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/24/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-24.svg"><img src="flows/project-24.svg" alt="Flow of Project 24, Fix the Inaccessible Page, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>A shop with a ramp, big signs and a person at the door: the same shop, but anyone can get in and find what they came for.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>Automated tools cannot judge whether alt text is good, whether a link makes sense out of context or whether the focus order is logical. These checks prove the markup is correct; testing with a real screen reader, such as NVDA or VoiceOver, proves the experience is.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>Start with a faulty page</b> (Input): exercises/start.html has ten ordinary faults, each of them common on real sites. <span class="mono">start.html</span></li><li><b>Fix the page-level things first</b> (Work): Language, title and zoom decide how the whole page is announced and shown. <span class="mono">lang, title, viewport</span></li><li><b>Fix the content</b> (Work): Alt text, heading order, link text, labels and a real button. <span class="mono">alt, h1 to h2, label, button</span></li><li><b>Let tools find what you missed</b> (Check): A validator catches structure; the accessibility audit in Chrome dev tools catches contrast and names. <span class="mono">validator, audit</span></li><li><b>A page anyone can use</b> (Result): Keyboard, screen reader, zoom and low vision all work. <span class="mono">index.html</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Greenfield Library: opening hours and new books<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;a</span> class=<span class="n">"skip"</span> href=<span class="n">"#main"</span><span class="k">&gt;</span>Skip to main content<span class="k">&lt;/a</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span><span class="k">&gt;</span>
+    <span class="k">&lt;h1</span><span class="k">&gt;</span>Greenfield Library<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+    <span class="k">&lt;nav</span> aria-label=<span class="n">"Main"</span><span class="k">&gt;</span>
+      <span class="k">&lt;ul</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"#hours"</span><span class="k">&gt;</span>Opening hours<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"#new"</span><span class="k">&gt;</span>New this month<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"#join"</span><span class="k">&gt;</span>Newsletter<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+    <span class="k">&lt;/nav</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;main</span> id=<span class="n">"main"</span><span class="k">&gt;</span>
+    <span class="k">&lt;section</span> id=<span class="n">"hours"</span> aria-labelledby=<span class="n">"h-hours"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-hours"</span><span class="k">&gt;</span>Opening hours<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;ul</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span>Monday to Friday: 9:00 to 18:00<span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span>Saturday: 10:00 to 16:00<span class="k">&lt;/li</span><span class="k">&gt;</span>
+        <span class="k">&lt;li</span><span class="k">&gt;</span>Sunday: closed<span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> id=<span class="n">"new"</span> aria-labelledby=<span class="n">"h-new"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-new"</span><span class="k">&gt;</span>New this month<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;figure</span><span class="k">&gt;</span>
+        <span class="k">&lt;img</span> src=<span class="n">"images/books.svg"</span> alt=<span class="n">"A stack of three hardback books: green at the bottom, then yellow, then blue"</span> width=<span class="n">"240"</span> height=<span class="n">"160"</span><span class="k">&gt;</span>
+        <span class="k">&lt;figcaption</span><span class="k">&gt;</span>Three new arrivals on the front desk.<span class="k">&lt;/figcaption</span><span class="k">&gt;</span>
+      <span class="k">&lt;/figure</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>Read the <span class="k">&lt;a</span> href=<span class="n">"#join"</span><span class="k">&gt;</span>full list of new titles in the newsletter<span class="k">&lt;/a</span><span class="k">&gt;</span>.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;img</span> class=<span class="n">"divider"</span> src=<span class="n">"images/divider.svg"</span> alt=<span class="n">""</span> width=<span class="n">"240"</span> height=<span class="n">"12"</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> id=<span class="n">"join"</span> aria-labelledby=<span class="n">"h-join"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"h-join"</span><span class="k">&gt;</span>Join the newsletter<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;form</span> action=<span class="n">"pages/echo.html"</span> method=<span class="n">"get"</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>
+          <span class="k">&lt;label</span> for=<span class="n">"email"</span><span class="k">&gt;</span>Email address<span class="k">&lt;/label</span><span class="k">&gt;</span>
+          <span class="k">&lt;input</span> type=<span class="n">"email"</span> id=<span class="n">"email"</span> name=<span class="n">"email"</span> autocomplete=<span class="n">"email"</span> required aria-describedby=<span class="n">"email-hint"</span><span class="k">&gt;</span>
+        <span class="k">&lt;/p</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span> id=<span class="n">"email-hint"</span> class=<span class="n">"hint"</span><span class="k">&gt;</span>We send one email a month.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+        <span class="k">&lt;button</span> type=<span class="n">"submit"</span> class=<span class="n">"btn"</span><span class="k">&gt;</span>Sign up<span class="k">&lt;/button</span><span class="k">&gt;</span>
+      <span class="k">&lt;/form</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;footer</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>Greenfield Library. A page for the Core HTML course.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;/footer</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">body</span> { margin: 0; font-family: system-ui, sans-serif; color: <span class="n">#1a1a1a</span>; line-height: 1.5; }
+
+<span class="c">/* A skip link is the first thing a keyboard user reaches. It stays off screen until it has focus. */</span>
+<span class="t">.skip</span> { position: absolute; left: 0.5rem; top: -4rem; padding: 0.5rem 1rem; background-color: <span class="n">#ffffff</span>; color: <span class="n">#1a1a1a</span>; border: 2px solid <span class="n">#1a1a1a</span>; border-radius: 8px; z-index: 10; }
+.skip:focus { top: 0.5rem; }
+
+<span class="t">header</span> { padding: 1rem; background-color: <span class="n">#1b5e20</span>; color: <span class="n">#ffffff</span>; }
+<span class="t">header h1</span> { margin: 0 0 0.5rem; }
+<span class="t">nav ul</span> { display: flex; gap: 1rem; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+<span class="t">nav a</span> { color: <span class="n">#ffffff</span>; }
+
+<span class="t">main</span> { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+<span class="t">footer</span> { max-width: 40rem; margin: 0 auto; padding: 1rem; color: <span class="n">#4a5560</span>; }
+<span class="t">h2</span> { color: <span class="n">#1b5e20</span>; }
+<span class="t">a</span> { color: <span class="n">#0b4f9c</span>; }
+:focus-visible { outline: 3px solid <span class="n">#f5a300</span>; outline-offset: 2px; }
+
+<span class="t">.hint</span> { color: <span class="n">#4a5560</span>; font-size: 0.9rem; margin-top: 0; }
+<span class="t">input</span> { font: inherit; padding: 0.4rem 0.6rem; border: 2px solid <span class="n">#4a5560</span>; border-radius: 6px; }
+<span class="t">label</span> { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+<span class="t">.btn</span> { font: inherit; font-weight: 600; padding: 0.55rem 1.1rem; background-color: <span class="n">#1b5e20</span>; color: <span class="n">#ffffff</span>; border: 0; border-radius: 8px; cursor: pointer; }
+<span class="t">table</span> { border-collapse: collapse; width: 100%; }
+<span class="t">caption</span> { text-align: left; font-weight: 600; padding-bottom: 0.25rem; }
+<span class="t">th, td</span> { border: 1px solid <span class="n">#c4ccd4</span>; padding: 0.4rem 0.6rem; text-align: left; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;html lang=&quot;en&quot;&gt;</td><td>Tells screen readers which language to pronounce the page in. Without it, English text can be read with the wrong voice.</td></tr>
+<tr><td>&lt;title&gt;</td><td>The first thing a screen reader announces and the text of the browser tab. Make it say what is on this page, not just &quot;Page&quot;.</td></tr>
+<tr><td>viewport without user-scalable=no</td><td>The original disabled zoom. People with low vision need to pinch and zoom, so never turn it off.</td></tr>
+<tr><td>&lt;h1&gt; then &lt;h2&gt;</td><td>Headings are an outline, not a font size. One h1, then h2 for sections, and no skipped levels. Style the size with CSS.</td></tr>
+<tr><td>alt=&quot;A stack of three hardback books...&quot;</td><td>Says what the image shows, in the context of the page. Not &quot;image of&quot; and not the file name.</td></tr>
+<tr><td>alt=&quot;&quot;</td><td>An empty alt marks a decorative image, so a screen reader skips it. Leaving alt off is different: it reads the file name.</td></tr>
+<tr><td>&lt;a&gt;full list of new titles in the newsletter&lt;/a&gt;</td><td>Link text that still makes sense out of context. Screen reader users often pull up a list of all the links on a page.</td></tr>
+<tr><td>&lt;label for=&quot;email&quot;&gt;</td><td>A visible, always-present label. A placeholder disappears as you type and is not a label.</td></tr>
+<tr><td>aria-describedby=&quot;email-hint&quot;</td><td>Reads the hint after the label, so the user hears both when the field gets focus.</td></tr>
+<tr><td>&lt;button type=&quot;submit&quot;&gt;</td><td>A real button works with Enter, Space and Tab, and a screen reader knows it is a button. A div with onclick does none of that.</td></tr>
+<tr><td>&lt;header&gt; &lt;nav&gt; &lt;main&gt; &lt;footer&gt;</td><td>Landmarks let a screen reader jump straight to the main content or the navigation. Give a second nav its own aria-label.</td></tr>
+<tr><td>.skip { top: -4rem } .skip:focus { top: 0.5rem }</td><td>A skip link hides off screen until it gets keyboard focus, then jumps past the navigation to the main content.</td></tr>
+<tr><td>color: #4a5560 on white</td><td>Contrast of about 7 to 1. WCAG asks for at least 4.5 to 1 for normal text. The original #aaaaaa on white is about 2.3 to 1.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/09-accessibility/24-fix-the-inaccessible-page/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Open exercises/start.html in a browser, and write down every problem you can find before you read the hint.<details class="hint"><summary>Hint</summary><p>There are ten: lang, title, zoom blocked, heading levels, a missing alt (twice, one should be empty), &quot;click here&quot;, a placeholder instead of a label, low contrast, a div acting as a button, and no landmarks or skip link.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Repair a copy of start.html until every problem on your list is fixed, then open it and compare it with index.html.<details class="hint"><summary>Hint</summary><p>Work down your list one problem at a time and reload after each. Start with the page-level ones: lang, title and zoom.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Open your repaired page in Chrome, run the Lighthouse accessibility audit from dev tools, and read what it says is left.<details class="hint"><summary>Hint</summary><p>Lighthouse uses the axe-core engine to find contrast and naming problems.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Replace the opening hours list in index.html with a table that has a caption and header cells.<details class="hint"><summary>Hint</summary><p>th scope=&quot;col&quot; for the column headings and th scope=&quot;row&quot; for each day.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a required name field to the newsletter form, with a visible label, a hint tied with aria-describedby and the right autocomplete value.<details class="hint"><summary>Hint</summary><p>autocomplete=&quot;name&quot;. Copy the way the email field and its hint are written.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Add a short French greeting to the page and mark it so a screen reader switches voice.<details class="hint"><summary>Hint</summary><p>lang=&quot;fr&quot; on the element that holds the French text, such as a p or a span.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 4, 5 and 6 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>An image with no alt attribute</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-image-without-alt.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;img</span> src=<span class="n">"photo.png"</span> width=<span class="n">"100"</span> height=<span class="n">"100"</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>A screen reader falls back to the file name and reads &quot;photo dot p n g&quot;. Say what the image shows, or write alt=&quot;&quot; if it is only decoration.</p>
+        </div>
+        <div class="broken-item">
+          <h3>An h1 followed by an h4</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-skipped-heading-level.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;h1</span><span class="k">&gt;</span>Greenfield Library<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <span class="k">&lt;h4</span><span class="k">&gt;</span>Opening hours<span class="k">&lt;/h4</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>Screen reader users move between pages by heading level, so a jump from 1 to 4 makes it look as if three levels of content are missing.</p>
+        </div>
+        <div class="broken-item">
+          <h3>An input that has only a placeholder</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-input-without-label.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;input</span> type=<span class="n">"text"</span> name=<span class="n">"email"</span> placeholder=<span class="n">"Email address"</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>A placeholder disappears when you type, is often too pale to read and is not reliably announced. A real label is always visible and always read.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">09-accessibility/24-fix-the-inaccessible-page</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-23.html"><span class="k2">Previous</span><span class="v">23 SVG Icon Set</span></a>
+      <a class="navcard" href="project-25.html"><span class="k2">Next</span><span class="v">25 Keyboard Lab</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

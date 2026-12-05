@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Ticker</title>
+  <link rel="stylesheet" href="ex03.css">
+  <script src="../ticker.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Live Ticker</h1>
+  </header>
+  <main>
+    <p>A server pushes a new price five times a second. Start it with <code>node server.mjs</code> in this folder, then open this page.</p>
+
+    <p id="status" role="status">Connecting...</p>
+    <p class="row">
+      <button type="button" class="btn" id="pause">Pause</button>
+      <button type="button" class="btn secondary" id="resume">Resume</button>
+    </p>
+
+    <section aria-labelledby="h-now">
+      <h2 id="h-now">Now</h2>
+      <dl>
+        <dt>Price</dt><dd id="price">&ndash;</dd>
+        <dt>Ticks received</dt><dd id="count">0</dd>
+        <dt>Events missed</dt><dd id="missed">0</dd>
+      </dl>
+    </section>
+
+    <div class="cols">
+      <section aria-labelledby="h-log">
+        <h2 id="h-log">Latest ticks</h2>
+        <ol id="log"></ol>
+      </section>
+      <section aria-labelledby="h-notices">
+        <h2 id="h-notices">Notices</h2>
+        <ul id="notices"></ul>
+      </section>
+    </div>
+    <p class="hint">The list is not a live region on purpose. A screen reader that announced five updates a second would be unusable. The status line announces only the changes that matter.</p>
+  </main>
+</body>
+</html>

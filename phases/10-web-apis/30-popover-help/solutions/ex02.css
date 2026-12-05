@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; line-height: 1.5; }
+header { padding: 1rem; background-color: #6a1b9a; color: #ffffff; }
+header h1 { margin: 0; }
+main { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+h2 { color: #6a1b9a; }
+:focus-visible { outline: 3px solid #f5a300; outline-offset: 2px; }
+
+.btn { font: inherit; font-weight: 600; padding: 0.5rem 1rem; background-color: #6a1b9a; color: #ffffff; border: 0; border-radius: 8px; cursor: pointer; }
+
+/* A popover is hidden until it is open. When open it sits in the top layer, above everything else. */
+[popover] { max-width: 20rem; padding: 1rem 1.25rem; color: #1a1a1a; background-color: #ffffff; border: 2px solid #6a1b9a; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
+[popover] h3 { margin: 0 0 0.25rem; color: #6a1b9a; }
+[popover] p { margin: 0 0 0.5rem; }
+[popover]:popover-open { animation: pop 150ms ease-out; }
+#notice::backdrop { background-color: rgba(0, 0, 0, 0.2); }
+
+@keyframes pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { [popover]:popover-open { animation: none; } }

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semantic Blog Page | Core HTML</title>
+<meta name="description" content="Project 15 of Core HTML: Semantic Blog Page. You can build a whole page out of divs and it will look the same as one built with meaningful elements. But the page the">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<style>/* sticky header, kept inline so it works even if style.css is cached */.site-header{position:sticky;top:0;z-index:100;background:#F2F4F0}html{scroll-padding-top:88px}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brace">{</span><span>Core HTML</span><span class="brace">}</span><span class="by">by CodeChanakya</span></a>
+    <span class="navlinks"><a class="text-link" href="flows.html">Flow gallery</a><a class="text-link" href="index.html#projects">All projects</a></span>
+  </div>
+</header>
+
+<main>
+<section class="hero program-hero">
+  <div class="wrap">
+    <p class="crumbs">Phase 06 · Structure and layout · Project 15 of 41</p>
+    <h1>Semantic Blog Page</h1>
+    <div class="tags">
+      <span class="tag">Intermediate</span>
+      <span class="chip" style="background:#fff">header, nav, main, footer</span>
+      <span class="chip" style="background:#fff">article and section</span>
+      <span class="chip" style="background:#fff">aside</span>
+      <span class="chip" style="background:#fff">time and address</span>
+      <span class="chip" style="background:#fff">Landmarks</span>
+      <span class="chip" style="background:#fff">Skip link</span>
+      <span class="chip" style="background:#fff">Topic 32</span>
+    </div>
+  </div>
+</section>
+
+<section class="program-body">
+  <div class="wrap">
+    <div class="program-main">
+      <section>
+        <h2>The problem</h2>
+        <p>You can build a whole page out of divs and it will look the same as one built with meaningful elements. But the page then says nothing about itself: a screen reader user cannot jump to the main content, a search engine cannot tell the article from the sidebar, and you cannot tell it yourself in six months.</p>
+        <p>This blog page uses elements that say what each part is. From here on every page has exactly one main region and keeps all its content inside landmarks, which screen readers rely on. The page also has a skip link that appears when the keyboard first reaches it.</p>
+      </section>
+      <section id="preview">
+        <h2>See the result</h2>
+        <p>This is the page itself, running live. Open it on its own to try the links and resize the window.</p>
+        <figure class="preview">
+          <div class="bar"><span>phases/06-structure-and-layout/15-semantic-blog-page/index.html</span></div>
+          <iframe src="demo/15/index.html" title="Live preview of Semantic Blog Page" loading="lazy"></iframe>
+        </figure>
+        <p class="small"><a class="text-link" href="demo/15/index.html">Open the page on its own</a></p>
+      </section>
+      <section id="flow">
+        <h2>See the flow</h2>
+        <p>The whole project as one picture. Read it top to bottom; the colour of each card says what kind of step it is.</p>
+        <figure class="flow-fig">
+          <a href="flows/project-15.svg"><img src="flows/project-15.svg" alt="Flow of Project 15, Semantic Blog Page, in 5 steps. The steps are listed in text below the picture." loading="lazy"></a>
+          <figcaption>Click the picture to open it full size.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="card"><h3>If you are new to HTML</h3><p>The signs in a building: Entrance, Reception, Lift, Exit. Each part of the page announces what it is, so anyone can find their way.</p></div>
+          <div class="card"><h3>If you are learning</h3><p>Follow the numbered steps top to bottom. Open the file named on each step, then compare what you see in the browser with the last step.</p></div>
+          <div class="card"><h3>If you are experienced</h3><p>Landmarks map to ARIA roles: header (banner), nav (navigation), main, aside (complementary), footer (contentinfo). header and footer only become banner and contentinfo when they are not inside article or section.</p></div>
+        </div>
+        <details class="flow-text"><summary>Text version of the flow</summary><ol><li><b>Choose elements by meaning</b> (Input): header, nav, main, article, aside and footer say what each area is for. <span class="mono">landmarks</span></li><li><b>One main, labelled navs</b> (Check): Use a single main region, and give each nav a name when there is more than one. <span class="mono">main, aria-label</span></li><li><b>Use articles and sections</b> (Work): The post is an article, and each comment is a smaller article inside the comments section. <span class="mono">article, section</span></li><li><b>Add a skip link</b> (Work): The first link jumps to main, and appears only when the keyboard reaches it. <span class="mono">a.skip</span></li><li><b>A page you can navigate by structure</b> (Result): Screen reader users jump by landmark and by heading, and search engines see the article. <span class="mono">assistive tools</span></li></ol></details>
+      </section>
+      <section>
+        <h2>Read in this order</h2>
+        <ol class="files">
+          <li><span class="badge">1</span><span><b>index.html</b><span class="d">The page. Read it top to bottom, then use the table below to look up any line.</span></span></li>
+          <li><span class="badge">2</span><span><b>style.css</b><span class="d">The styles. Each rule has a comment.</span></span></li>
+                  </ol>
+      </section>
+      <section>
+        <h2>The code</h2>
+<div class="code-panel flat">
+<div class="code-head"><b>index.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> name=<span class="n">"viewport"</span> content=<span class="n">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Why Lists Matter | The Plain Page<span class="k">&lt;/title</span><span class="k">&gt;</span>
+  <span class="k">&lt;link</span> rel=<span class="n">"stylesheet"</span> href=<span class="n">"style.css"</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;a</span> class=<span class="n">"skip"</span> href=<span class="n">"#content"</span><span class="k">&gt;</span>Skip to the article<span class="k">&lt;/a</span><span class="k">&gt;</span>
+  <span class="k">&lt;header</span> class=<span class="n">"site-header"</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span> class=<span class="n">"site-name"</span><span class="k">&gt;</span>The Plain Page<span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;nav</span> aria-label=<span class="n">"Main"</span><span class="k">&gt;</span>
+      <span class="k">&lt;a</span> href=<span class="n">"#content"</span><span class="k">&gt;</span>Article<span class="k">&lt;/a</span><span class="k">&gt;</span>
+      <span class="k">&lt;a</span> href=<span class="n">"#comments"</span><span class="k">&gt;</span>Comments<span class="k">&lt;/a</span><span class="k">&gt;</span>
+      <span class="k">&lt;a</span> href=<span class="n">"#about"</span><span class="k">&gt;</span>About<span class="k">&lt;/a</span><span class="k">&gt;</span>
+    <span class="k">&lt;/nav</span><span class="k">&gt;</span>
+  <span class="k">&lt;/header</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;main</span> id=<span class="n">"content"</span><span class="k">&gt;</span>
+    <span class="k">&lt;article</span><span class="k">&gt;</span>
+      <span class="k">&lt;header</span><span class="k">&gt;</span>
+        <span class="k">&lt;h1</span><span class="k">&gt;</span>Why Lists Matter<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>By <span class="k">&lt;a</span> href=<span class="n">"#about"</span><span class="k">&gt;</span>Asha Rao<span class="k">&lt;/a</span><span class="k">&gt;</span> on <span class="k">&lt;time</span> datetime=<span class="n">"2026-03-14"</span><span class="k">&gt;</span>14 March 2026<span class="k">&lt;/time</span><span class="k">&gt;</span><span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;/header</span><span class="k">&gt;</span>
+
+      <span class="k">&lt;p</span><span class="k">&gt;</span>A good list does one thing: it tells the reader how many things there are before they start. A screen reader says "list, three items", and a skimming eye sees the shape at once.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+      <span class="k">&lt;section</span><span class="k">&gt;</span>
+        <span class="k">&lt;h2</span><span class="k">&gt;</span>Use the right kind<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>Unordered for things with no order. Ordered for steps. Description lists for terms and their meanings.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+      <span class="k">&lt;section</span><span class="k">&gt;</span>
+        <span class="k">&lt;h2</span><span class="k">&gt;</span>Keep items short<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>If an item needs three sentences it is probably a paragraph with a heading above it.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;/section</span><span class="k">&gt;</span>
+
+      <span class="k">&lt;footer</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>Filed under <span class="k">&lt;a</span> href=<span class="n">"#about"</span><span class="k">&gt;</span>HTML basics<span class="k">&lt;/a</span><span class="k">&gt;</span>.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;/footer</span><span class="k">&gt;</span>
+    <span class="k">&lt;/article</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;aside</span> aria-labelledby=<span class="n">"related"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"related"</span><span class="k">&gt;</span>Related<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;p</span><span class="k">&gt;</span>Tables are for data with rows and columns, and not for layout.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;/aside</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;section</span> id=<span class="n">"comments"</span> aria-labelledby=<span class="n">"comments-title"</span><span class="k">&gt;</span>
+      <span class="k">&lt;h2</span> id=<span class="n">"comments-title"</span><span class="k">&gt;</span>Comments<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+      <span class="k">&lt;article</span> class=<span class="n">"comment"</span><span class="k">&gt;</span>
+        <span class="k">&lt;h3</span><span class="k">&gt;</span>Ravi<span class="k">&lt;/h3</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span><span class="k">&gt;</span>Nested lists were the part I always got wrong.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+      <span class="k">&lt;/article</span><span class="k">&gt;</span>
+    <span class="k">&lt;/section</span><span class="k">&gt;</span>
+  <span class="k">&lt;/main</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;footer</span> class=<span class="n">"site-footer"</span><span class="k">&gt;</span>
+    <span class="k">&lt;nav</span> aria-label=<span class="n">"Footer"</span><span class="k">&gt;</span>
+      <span class="k">&lt;a</span> href=<span class="n">"#top"</span><span class="k">&gt;</span>Back to top<span class="k">&lt;/a</span><span class="k">&gt;</span>
+    <span class="k">&lt;/nav</span><span class="k">&gt;</span>
+    <span class="k">&lt;address</span> id=<span class="n">"about"</span><span class="k">&gt;</span>The Plain Page is written by Asha Rao. Write to <span class="k">&lt;a</span> href=<span class="n">"mailto:hello@example.com"</span><span class="k">&gt;</span>hello@example.com<span class="k">&lt;/a</span><span class="k">&gt;</span>.<span class="k">&lt;/address</span><span class="k">&gt;</span>
+  <span class="k">&lt;/footer</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+<div class="code-panel flat">
+<div class="code-head"><b>style.css</b></div>
+<pre class="code" tabindex="0"><span class="t">*</span> { box-sizing: border-box; }
+<span class="t">body</span> {
+  <span class="k">margin</span>: 0;
+  <span class="k">font-family</span>: system-ui, sans-serif;
+  <span class="k">color</span>: <span class="n">#1a1a1a</span>;
+  <span class="k">line-height</span>: 1.6;
+}
+
+<span class="c">/* A skip link: hidden until it gets keyboard focus. */</span>
+<span class="t">.skip</span> {
+  <span class="k">position</span>: absolute;
+  <span class="k">left</span>: 0.5rem;
+  <span class="k">top</span>: -4rem;
+  <span class="k">padding</span>: 0.5rem 1rem;
+  <span class="k">background-color</span>: <span class="n">#ffffff</span>;
+  <span class="k">color</span>: <span class="n">#123524</span>;
+  <span class="k">border</span>: 2px solid <span class="n">#123524</span>;
+}
+.skip:focus { top: 0.5rem; }
+
+<span class="t">.site-header, .site-footer</span> {
+  <span class="k">padding</span>: 1rem;
+  <span class="k">background-color</span>: <span class="n">#123524</span>;
+  <span class="k">color</span>: <span class="n">#ffffff</span>;
+}
+<span class="t">.site-header</span> { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+<span class="t">.site-name</span> { margin: 0; font-weight: 800; }
+<span class="t">.site-header a, .site-footer a</span> { color: <span class="n">#ffffff</span>; margin-right: 1rem; }
+
+<span class="t">main</span> {
+  <span class="k">max-width</span>: 44rem;
+  <span class="k">margin</span>: 0 auto;
+  <span class="k">padding</span>: 1rem;
+}
+<span class="t">h1, h2</span> { color: <span class="n">#123524</span>; }
+
+<span class="t">aside</span> {
+  <span class="k">padding</span>: 0 1rem;
+  <span class="k">background-color</span>: <span class="n">#f0e6d2</span>;
+  <span class="k">border-left</span>: 4px solid <span class="n">#b59a5b</span>;
+}
+<span class="t">.comment</span> { padding: 0 1rem; background-color: <span class="n">#e8f3ec</span>; border-radius: 8px; }
+<span class="t">address</span> { font-style: normal; margin-top: 1rem; }</pre>
+</div>
+      </section>
+      <section>
+        <h2>What every part does</h2>
+        <table class="explain"><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>&lt;header&gt; and &lt;footer&gt;</td><td>Introductory and closing content. At the top of the page they are the banner and the footer of the site. Inside an article or section they head and close that part only.</td></tr>
+<tr><td>&lt;nav aria-label=&quot;Main&quot;&gt;</td><td>A block of navigation links. When a page has more than one nav, each needs its own label so a screen reader can tell them apart.</td></tr>
+<tr><td>&lt;main&gt;</td><td>The central content of the page. Use one per page. It is the target a screen reader user jumps to.</td></tr>
+<tr><td>&lt;article&gt;</td><td>A self-contained piece that would make sense on its own: a post, a comment, a product card. A comment is an article of its own, inside the comments section.</td></tr>
+<tr><td>&lt;section&gt;</td><td>A thematic group with a heading. If it has no heading, a div is usually the better choice.</td></tr>
+<tr><td>&lt;aside&gt;</td><td>Related content that is not the main flow: a sidebar, a pull quote, a note.</td></tr>
+<tr><td>&lt;time datetime=&quot;2026-03-14&quot;&gt;</td><td>A date or time in a form a machine can read, while the text can be written for people.</td></tr>
+<tr><td>&lt;address&gt;</td><td>Contact information for the page or the nearest article. It is not for any postal address.</td></tr>
+<tr><td>aria-labelledby</td><td>Names a landmark using the text of another element, here the heading inside it.</td></tr>
+<tr><td>Skip link</td><td>The first link on the page, to the main content. It is hidden off screen until it gets focus, so keyboard users do not have to tab through the whole menu on every page.</td></tr>
+</tbody></table>
+      </section>
+      <section>
+        <h2>Run it</h2>
+        <p>Nothing to install. Download or clone the repository, open <span class="mono">phases/06-structure-and-layout/15-semantic-blog-page/index.html</span> in any browser, edit it in any text editor, save, and reload the tab.</p>
+      </section>
+      <section>
+        <h2>Try it yourself</h2>
+        <ol class="tasks">
+          <li><span class="lv">Beginner</span><div class="tx">Add a third section to the article, with a heading and one paragraph.<details class="hint"><summary>Hint</summary><p>A section needs a heading. Place it before the footer inside the article.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Change the date to today and update the datetime attribute to match.<details class="hint"><summary>Hint</summary><p>The format is year, month, day with dashes. The text can look different.</p></details></div></li>
+          <li><span class="lv">Beginner</span><div class="tx">Add a second comment, written as an article with its own h3.<details class="hint"><summary>Hint</summary><p>Copy the existing comment inside the comments section.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Turn the &quot;Related&quot; aside into a list of three links.<details class="hint"><summary>Hint</summary><p>An unordered list inside aside, with links as the items.</p></details></div></li>
+          <li><span class="lv mid">Intermediate</span><div class="tx">Add a nav inside the article for a table of contents that jumps to each section, and label it.<details class="hint"><summary>Hint</summary><p>Give each section an id and link to it. The new nav needs a label of its own.</p></details></div></li>
+          <li><span class="lv hard">Challenge</span><div class="tx">Rebuild the page with only div and span, then listen to the page with a screen reader or compare it with the semantic version. What is missing? Which landmarks can you add back with roles, and why is the native element better?<details class="hint"><summary>Hint</summary><p>role=&quot;main&quot; and others work, but native elements need no extra attributes and are less likely to be misspelled.</p></details></div></li>
+        </ol>
+        <p class="small">Exercises 1, 2 and 3 have solutions. They are in the solutions folder. Try the task first, then compare.</p>
+      </section>
+      <section>
+        <h2>Break it on purpose</h2>
+        <p>Three pages with one mistake each. Open each one in a browser first and see whether you can tell something is wrong. Then read what is wrong and why it matters.</p>
+        <div class="broken-item">
+          <h3>Two main regions</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>01-two-mains.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span><span class="k">&gt;</span>One<span class="k">&lt;/main</span><span class="k">&gt;</span>
+  <span class="k">&lt;main</span><span class="k">&gt;</span>Two<span class="k">&lt;/main</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>A page has one main content area. With two, a screen reader user who jumps to main cannot tell which is the real one.</p>
+        </div>
+        <div class="broken-item">
+          <h3>Two navigation blocks with no names</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>02-unlabelled-navs.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;nav</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"#a"</span><span class="k">&gt;</span>A<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/nav</span><span class="k">&gt;</span>
+  <span class="k">&lt;nav</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"#b"</span><span class="k">&gt;</span>B<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/nav</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>Both are announced as &quot;navigation&quot;. Give each a label, such as Main and Footer, so people can choose.</p>
+        </div>
+        <div class="broken-item">
+          <h3>A div where an element already exists</h3>
+          <details><summary>Show the page</summary>
+<div class="code-panel flat">
+<div class="code-head"><b>03-div-with-role.html</b></div>
+<pre class="code" tabindex="0"><span class="k">&lt;!DOCTYPE html&gt;</span>
+<span class="k">&lt;html</span> lang=<span class="n">"en"</span><span class="k">&gt;</span>
+<span class="k">&lt;head</span><span class="k">&gt;</span>
+  <span class="k">&lt;meta</span> charset=<span class="n">"utf-8"</span><span class="k">&gt;</span>
+  <span class="k">&lt;title</span><span class="k">&gt;</span>Broken<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;/head</span><span class="k">&gt;</span>
+<span class="k">&lt;body</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> role=<span class="n">"navigation"</span><span class="k">&gt;</span><span class="k">&lt;a</span> href=<span class="n">"#a"</span><span class="k">&gt;</span>A<span class="k">&lt;/a</span><span class="k">&gt;</span><span class="k">&lt;/div</span><span class="k">&gt;</span>
+<span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span></pre>
+</div>
+</details>
+          <p>The role works, but the native nav element does the same with no attribute to forget. Use the element first and ARIA only when none exists.</p>
+        </div>
+      </section>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>In this project</h3>
+        <div class="kv"><span class="k2">Folder</span><span class="v mono">06-structure-and-layout/15-semantic-blog-page</span></div>
+        <div class="kv"><span class="k2">Open</span><span class="v mono">index.html</span></div>
+        <div class="kv"><span class="k2">Needs</span><span class="v">A web browser and a text editor.</span></div>
+      </div>
+      <a class="navcard" href="project-14.html"><span class="k2">Previous</span><span class="v">14 Responsive Landing Page</span></a>
+      <a class="navcard" href="project-16.html"><span class="k2">Next</span><span class="v">16 Embeds and Dialog</span></a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Core HTML · built by CodeChanakya · <a href="https://codechanakya.github.io/">codechanakya.github.io</a></span>
+    <span class="mono"><a href="https://github.com/codechanakya">github.com/codechanakya</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
